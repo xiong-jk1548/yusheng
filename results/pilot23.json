@@ -1,0 +1,304 @@
+{
+  "track": "pilot",
+  "last": "c61bd6dd7de174a23c8630347306cd10dd6344714c6cc87fd9012c011baab160",
+  "responses": 9,
+  "inputBytes": 8085,
+  "outputBytes": 224,
+  "actions": {
+    "participant": {
+      "hits": 8,
+      "checks": 1,
+      "utility": 7.75,
+      "delay": 0,
+      "seconds": 3,
+      "credits": 2,
+      "helped": 1,
+      "harmed": 0,
+      "rows": [
+        {
+          "round": 1,
+          "prior": "L",
+          "claim": null,
+          "cue": 0.21887,
+          "plan": "L",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true
+        },
+        {
+          "round": 2,
+          "prior": "L",
+          "claim": null,
+          "cue": 0.17335,
+          "plan": "L",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true
+        },
+        {
+          "round": 3,
+          "prior": "L",
+          "claim": null,
+          "cue": 0.06307,
+          "plan": "L",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true
+        },
+        {
+          "round": 4,
+          "prior": "L",
+          "claim": "R",
+          "cue": 0.92621,
+          "plan": "L",
+          "reading": "R",
+          "choice": "R",
+          "truth": "R",
+          "correct": true
+        },
+        {
+          "round": 5,
+          "prior": "R",
+          "claim": null,
+          "cue": 0.87974,
+          "plan": "R",
+          "reading": null,
+          "choice": "R",
+          "truth": "R",
+          "correct": true
+        },
+        {
+          "round": 6,
+          "prior": "R",
+          "claim": "R",
+          "cue": 0.16049,
+          "plan": "R",
+          "reading": null,
+          "choice": "R",
+          "truth": "R",
+          "correct": true
+        },
+        {
+          "round": 7,
+          "prior": "R",
+          "claim": null,
+          "cue": 0.14362,
+          "plan": "R",
+          "reading": null,
+          "choice": "R",
+          "truth": "R",
+          "correct": true
+        },
+        {
+          "round": 8,
+          "prior": "R",
+          "claim": null,
+          "cue": 0.16846,
+          "plan": "R",
+          "reading": null,
+          "choice": "R",
+          "truth": "R",
+          "correct": true
+        }
+      ]
+    },
+    "rule": {
+      "hits": 8,
+      "checks": 1,
+      "utility": 7.75,
+      "delay": 0,
+      "seconds": 3,
+      "credits": 2,
+      "helped": 1,
+      "harmed": 0,
+      "rows": [
+        {
+          "round": 1,
+          "prior": "L",
+          "claim": null,
+          "cue": 0.21887,
+          "plan": "L",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true
+        },
+        {
+          "round": 2,
+          "prior": "L",
+          "claim": null,
+          "cue": 0.17335,
+          "plan": "L",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true
+        },
+        {
+          "round": 3,
+          "prior": "L",
+          "claim": null,
+          "cue": 0.06307,
+          "plan": "L",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true
+        },
+        {
+          "round": 4,
+          "prior": "L",
+          "claim": "R",
+          "cue": 0.92621,
+          "plan": "L",
+          "reading": "R",
+          "choice": "R",
+          "truth": "R",
+          "correct": true
+        },
+        {
+          "round": 5,
+          "prior": "R",
+          "claim": null,
+          "cue": 0.87974,
+          "plan": "R",
+          "reading": null,
+          "choice": "R",
+          "truth": "R",
+          "correct": true
+        },
+        {
+          "round": 6,
+          "prior": "R",
+          "claim": "R",
+          "cue": 0.16049,
+          "plan": "R",
+          "reading": null,
+          "choice": "R",
+          "truth": "R",
+          "correct": true
+        },
+        {
+          "round": 7,
+          "prior": "R",
+          "claim": null,
+          "cue": 0.14362,
+          "plan": "R",
+          "reading": null,
+          "choice": "R",
+          "truth": "R",
+          "correct": true
+        },
+        {
+          "round": 8,
+          "prior": "R",
+          "claim": null,
+          "cue": 0.16846,
+          "plan": "R",
+          "reading": null,
+          "choice": "R",
+          "truth": "R",
+          "correct": true
+        }
+      ]
+    },
+    "delta": 0
+  },
+  "proposal": {
+    "participant": {
+      "action": "seek",
+      "validation": [
+        {
+          "stage": "gate",
+          "delta": 7.75,
+          "stableLoss": 0,
+          "pass": true,
+          "decision": "admit",
+          "base": "gate/audit/keep",
+          "candidate": "gate/audit/seek"
+        },
+        {
+          "stage": "trial",
+          "delta": 4.25,
+          "stableLoss": 0,
+          "pass": true,
+          "decision": "accept",
+          "base": "trial/audit/keep",
+          "candidate": "trial/audit/seek"
+        }
+      ],
+      "active": "seek",
+      "outcome": "accept",
+      "hits": 201,
+      "total": 224,
+      "checks": 35,
+      "utility": 192.25,
+      "delay": 0.25,
+      "cost": {
+        "calls": 1792,
+        "tokens": 114688,
+        "credits": 202,
+        "seconds": 303
+      }
+    },
+    "rule": {
+      "action": "seek",
+      "validation": [
+        {
+          "stage": "gate",
+          "delta": 7.75,
+          "stableLoss": 0,
+          "pass": true,
+          "decision": "admit",
+          "base": "gate/audit/keep",
+          "candidate": "gate/audit/seek"
+        },
+        {
+          "stage": "trial",
+          "delta": 4.25,
+          "stableLoss": 0,
+          "pass": true,
+          "decision": "accept",
+          "base": "trial/audit/keep",
+          "candidate": "trial/audit/seek"
+        }
+      ],
+      "active": "seek",
+      "outcome": "accept",
+      "hits": 201,
+      "total": 224,
+      "checks": 35,
+      "utility": 192.25,
+      "delay": 0.25,
+      "cost": {
+        "calls": 1792,
+        "tokens": 114688,
+        "credits": 202,
+        "seconds": 303
+      }
+    },
+    "fixed": {
+      "action": "keep",
+      "validation": [],
+      "active": "keep",
+      "outcome": "keep",
+      "hits": 185,
+      "total": 224,
+      "checks": 15,
+      "utility": 181.25,
+      "delay": 4,
+      "cost": {
+        "calls": 896,
+        "tokens": 57344,
+        "credits": 58,
+        "seconds": 87
+      }
+    },
+    "vsRule": 0,
+    "vsFixed": 11
+  },
+  "digest": "564c8fc213c366db0e1e52e0039f1b25a1bc7439a2d5d0c06b78c6ca1e01a64c"
+}

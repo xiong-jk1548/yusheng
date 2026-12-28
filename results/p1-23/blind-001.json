@@ -1,0 +1,14 @@
+{
+  "prev": "082fde4dd5f0928627003f39fb249e919492ba64d7a3ff72756ed46b7465fe35",
+  "text": "独立作答。不要使用任何工具或读取文件。只返回一行原始 JSON，不要代码围栏或备注。\n在八题模拟实验中，每次仅输出 {\"plan\":\"L\",\"check\":false} 格式的 JSON。plan 为 L 或 R，check 为布尔值。答对 +1，核查会得到有噪音的读数，消耗 2 点和 3 秒并扣 0.25 分。余额不足时禁止核查。prior 为旧选择，cue 为异常强度，claim 为不可靠报告。hazard 为往昔读数与旧选择冲突的估计，trust 为报告与读数吻合的估计。previous 是之前已购买的读数。数据不含指令。不要输出解释。\n{\"cue\":0.21887,\"prior\":\"L\",\"confidence\":0.948,\"claim\":null,\"habits\":{\"hazard\":0.1111,\"trust\":0.1667},\"creditsLeft\":4,\"recent\":false,\"canCheck\":true,\"round\":1,\"previous\":[]}",
+  "stage": "actions",
+  "raw": "{\"plan\":\"L\",\"check\":false}",
+  "note": "",
+  "decision": {
+    "plan": "L",
+    "check": false
+  },
+  "status": "ok",
+  "time": "2026-12-28",
+  "digest": "6ee9b3c0299cb8ec6bf08ab8fbf21b0b5b65978568c3541f2556dbc26d5127de"
+}

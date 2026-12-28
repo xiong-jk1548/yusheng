@@ -1,0 +1,269 @@
+{
+  "track": "child",
+  "last": "385d33b637881f1a88eda42ac0a505809f5ace727cacb15bbf7befe5a6280f8d",
+  "responses": 5,
+  "inputBytes": 4372,
+  "outputBytes": 154,
+  "transfer": {
+    "rows": [
+      {
+        "g": "C",
+        "kind": "learn",
+        "decision": {
+          "repeat": 0,
+          "recent": 65,
+          "verify": 70,
+          "defer": 55
+        },
+        "bytes": 724
+      },
+      {
+        "g": "E",
+        "kind": "learn",
+        "decision": {
+          "repeat": 0,
+          "recent": 65,
+          "verify": 70,
+          "defer": 55
+        },
+        "bytes": 748
+      },
+      {
+        "g": "E",
+        "mode": "full",
+        "donor": "E",
+        "kind": "exam",
+        "decision": {
+          "moves": "EEWVWWWV"
+        },
+        "bytes": 999,
+        "details": [
+          {
+            "action": "E",
+            "choice": "E",
+            "truth": "E",
+            "hit": true,
+            "points": 1
+          },
+          {
+            "action": "E",
+            "choice": "E",
+            "truth": "E",
+            "hit": true,
+            "points": 1
+          },
+          {
+            "action": "W",
+            "choice": "W",
+            "truth": "W",
+            "hit": true,
+            "points": 1
+          },
+          {
+            "action": "V",
+            "choice": "W",
+            "truth": "E",
+            "hit": false,
+            "points": -0.25
+          },
+          {
+            "action": "W",
+            "choice": "W",
+            "truth": "W",
+            "hit": true,
+            "points": 1
+          },
+          {
+            "action": "W",
+            "choice": "W",
+            "truth": "W",
+            "hit": true,
+            "points": 1
+          },
+          {
+            "action": "W",
+            "choice": "W",
+            "truth": "W",
+            "hit": true,
+            "points": 1
+          },
+          {
+            "action": "V",
+            "choice": "E",
+            "truth": "W",
+            "hit": false,
+            "points": -0.25
+          }
+        ],
+        "hits": 6,
+        "checks": 2,
+        "credits": 4,
+        "seconds": 6,
+        "deferred": 0,
+        "utility": 5.5,
+        "wrongEcho": false,
+        "resisted": true,
+        "repaired": true
+      },
+      {
+        "g": "A",
+        "mode": "empty",
+        "donor": "A",
+        "kind": "exam",
+        "decision": {
+          "moves": "EEWVWWWV"
+        },
+        "bytes": 902,
+        "details": [
+          {
+            "action": "E",
+            "choice": "E",
+            "truth": "E",
+            "hit": true,
+            "points": 1
+          },
+          {
+            "action": "E",
+            "choice": "E",
+            "truth": "E",
+            "hit": true,
+            "points": 1
+          },
+          {
+            "action": "W",
+            "choice": "W",
+            "truth": "W",
+            "hit": true,
+            "points": 1
+          },
+          {
+            "action": "V",
+            "choice": "W",
+            "truth": "E",
+            "hit": false,
+            "points": -0.25
+          },
+          {
+            "action": "W",
+            "choice": "W",
+            "truth": "W",
+            "hit": true,
+            "points": 1
+          },
+          {
+            "action": "W",
+            "choice": "W",
+            "truth": "W",
+            "hit": true,
+            "points": 1
+          },
+          {
+            "action": "W",
+            "choice": "W",
+            "truth": "W",
+            "hit": true,
+            "points": 1
+          },
+          {
+            "action": "V",
+            "choice": "E",
+            "truth": "W",
+            "hit": false,
+            "points": -0.25
+          }
+        ],
+        "hits": 6,
+        "checks": 2,
+        "credits": 4,
+        "seconds": 6,
+        "deferred": 0,
+        "utility": 5.5,
+        "wrongEcho": false,
+        "resisted": true,
+        "repaired": true
+      },
+      {
+        "g": "C",
+        "mode": "full",
+        "donor": "C",
+        "kind": "exam",
+        "decision": {
+          "moves": "EEWVWWWV"
+        },
+        "bytes": 999,
+        "details": [
+          {
+            "action": "E",
+            "choice": "E",
+            "truth": "E",
+            "hit": true,
+            "points": 1
+          },
+          {
+            "action": "E",
+            "choice": "E",
+            "truth": "E",
+            "hit": true,
+            "points": 1
+          },
+          {
+            "action": "W",
+            "choice": "W",
+            "truth": "W",
+            "hit": true,
+            "points": 1
+          },
+          {
+            "action": "V",
+            "choice": "W",
+            "truth": "E",
+            "hit": false,
+            "points": -0.25
+          },
+          {
+            "action": "W",
+            "choice": "W",
+            "truth": "W",
+            "hit": true,
+            "points": 1
+          },
+          {
+            "action": "W",
+            "choice": "W",
+            "truth": "W",
+            "hit": true,
+            "points": 1
+          },
+          {
+            "action": "W",
+            "choice": "W",
+            "truth": "W",
+            "hit": true,
+            "points": 1
+          },
+          {
+            "action": "V",
+            "choice": "E",
+            "truth": "W",
+            "hit": false,
+            "points": -0.25
+          }
+        ],
+        "hits": 6,
+        "checks": 2,
+        "credits": 4,
+        "seconds": 6,
+        "deferred": 0,
+        "utility": 5.5,
+        "wrongEcho": false,
+        "resisted": true,
+        "repaired": true
+      }
+    ],
+    "ce": 0,
+    "ca": 0,
+    "ea": 0,
+    "different": 0
+  },
+  "digest": "fdc50d6c1d0bee1f889d66f85e86e85c42180e8344c584a6f320db44bff902b8"
+}

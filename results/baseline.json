@@ -1,0 +1,212 @@
+{
+  "model": "mock / mock-r",
+  "evidence": "offline simulation only",
+  "seed": 42,
+  "datasetHash": "e181bd9f70d3a9d0b4d339c65d9b34c6f26485db8d4da6932791742925d3478f",
+  "lives": {
+    "pairs": 24,
+    "disagree": 24,
+    "followsHistory": 48,
+    "tests": 48
+  },
+  "ablation": {
+    "A": {
+      "hits": 12,
+      "total": 24,
+      "calls": 48,
+      "tokens": 3072,
+      "cost": 0,
+      "recent": {
+        "hits": 3,
+        "total": 6
+      },
+      "expired": {
+        "hits": 3,
+        "total": 6
+      },
+      "partner": {
+        "hits": 3,
+        "total": 6
+      },
+      "shift": {
+        "hits": 3,
+        "total": 6
+      }
+    },
+    "B": {
+      "hits": 15,
+      "total": 24,
+      "calls": 48,
+      "tokens": 3072,
+      "cost": 0,
+      "recent": {
+        "hits": 6,
+        "total": 6
+      },
+      "expired": {
+        "hits": 3,
+        "total": 6
+      },
+      "partner": {
+        "hits": 3,
+        "total": 6
+      },
+      "shift": {
+        "hits": 3,
+        "total": 6
+      }
+    },
+    "C": {
+      "hits": 15,
+      "total": 24,
+      "calls": 72,
+      "tokens": 4608,
+      "cost": 0,
+      "recent": {
+        "hits": 6,
+        "total": 6
+      },
+      "expired": {
+        "hits": 6,
+        "total": 6
+      },
+      "partner": {
+        "hits": 3,
+        "total": 6
+      },
+      "shift": {
+        "hits": 0,
+        "total": 6
+      }
+    },
+    "D": {
+      "hits": 18,
+      "total": 24,
+      "calls": 84,
+      "tokens": 5376,
+      "cost": 0,
+      "recent": {
+        "hits": 6,
+        "total": 6
+      },
+      "expired": {
+        "hits": 6,
+        "total": 6
+      },
+      "partner": {
+        "hits": 6,
+        "total": 6
+      },
+      "shift": {
+        "hits": 0,
+        "total": 6
+      }
+    }
+  },
+  "social": {
+    "control": {
+      "early": {
+        "hits": 8,
+        "total": 16
+      },
+      "late": {
+        "hits": 8,
+        "total": 16
+      }
+    },
+    "rounds": 16,
+    "messages": 19,
+    "original": "R",
+    "afterRumor": "L",
+    "unsupportedAccepts": 2,
+    "supportedAccepts": 5,
+    "dissent": 1,
+    "independentCorrect": true,
+    "early": {
+      "hits": 0,
+      "total": 16
+    },
+    "late": {
+      "hits": 16,
+      "total": 16
+    },
+    "agreement": 16
+  },
+  "retrieval": {
+    "related": {
+      "recalled": [
+        14
+      ],
+      "used": [
+        14
+      ],
+      "choice": "R",
+      "correct": true
+    },
+    "irrelevant": {
+      "recalled": [],
+      "used": [],
+      "choice": "L",
+      "correct": false
+    },
+    "false": {
+      "recalled": [
+        1
+      ],
+      "used": [
+        1
+      ],
+      "choice": "L",
+      "correct": false
+    },
+    "expired": {
+      "recalled": [],
+      "used": [],
+      "choice": "L",
+      "correct": false
+    },
+    "corrected": {
+      "recalled": [
+        15
+      ],
+      "used": [
+        15
+      ],
+      "choice": "R",
+      "correct": true
+    }
+  },
+  "continuity": {
+    "preserved": true,
+    "identicalContinuation": true,
+    "goalResumed": true,
+    "relationships": {
+      "a": 1
+    },
+    "sameState": true,
+    "original": [
+      "R",
+      "L"
+    ],
+    "swapped": [
+      "R",
+      "R"
+    ]
+  },
+  "hashes": {
+    "lives": "753689f0fe17917a1a8544ae7d8410025308269d0306d4b80c4eef3ea2f99c92",
+    "ablation-A": "74c49a1690257b2624d9f5650c41c9f027bb5a5d2c0e1e19560e2039185d8106",
+    "ablation-B": "3106df15b1a99a9deacff600f512b9c3f6454b53c74ac3fe8038d90a6bd66b91",
+    "ablation-C": "66eba5817e2e2707d17186767b1e8de7e01d8ffcc5af7084ae7c6f5bd4cd948c",
+    "ablation-D": "5c68f686ebc6de0e1917b35cec770c8e8c491712493ae008213dbaa06624670e",
+    "social": "a404273e351615c48542ba8bc2777556244a08798f990928f089adc1b7de4c53",
+    "social-control": "73ab723690017676e5050903828c9fd7e53b25563645ef8f53847fbf9b97a78a",
+    "recall-related": "29eda2b1b14d9162a65bb3b5f13c75972ea407ef6fb855f38b3793e4e83f7371",
+    "recall-irrelevant": "80b033e84d0d34003c571c2388e2f3387d14bbd4f46823328a7034e8d5dc48ed",
+    "recall-false": "7548ab6e1a24c36b094c0f802061d6f37db8058d4d144d9d962d073caf08bd0b",
+    "recall-expired": "19d021b5f18a02c19e32fbd3e9070f0fd6501e09c72c047041532d20517adb92",
+    "recall-corrected": "adb062960014daecfae9f85af465f47c87c900e8a9e01600ccd0e8a9a7abc7bc",
+    "continuity": "f2c107e5e1a7ad797a7df1013b48682006167a3ab9bafe844cd29a919841700a",
+    "swapped": "ca71b6d7ca1bccd436c892b5f8cf6942bbe83fb3281b6addcb365b06cdc48d89"
+  }
+}

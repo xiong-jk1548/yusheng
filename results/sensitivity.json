@@ -1,0 +1,421 @@
+{
+  "perSeed": [
+    {
+      "seed": 43,
+      "never": {
+        "hits": 360,
+        "checks": 0,
+        "drift": 37
+      },
+      "fixed": {
+        "hits": 413,
+        "checks": 120,
+        "drift": 81
+      },
+      "adaptive": {
+        "hits": 452,
+        "checks": 47,
+        "drift": 86
+      },
+      "naive": {
+        "hits": 396,
+        "checks": 47,
+        "drift": 86
+      }
+    },
+    {
+      "seed": 44,
+      "never": {
+        "hits": 355,
+        "checks": 0,
+        "drift": 37
+      },
+      "fixed": {
+        "hits": 412,
+        "checks": 120,
+        "drift": 76
+      },
+      "adaptive": {
+        "hits": 452,
+        "checks": 44,
+        "drift": 81
+      },
+      "naive": {
+        "hits": 386,
+        "checks": 44,
+        "drift": 81
+      }
+    },
+    {
+      "seed": 45,
+      "never": {
+        "hits": 363,
+        "checks": 0,
+        "drift": 39
+      },
+      "fixed": {
+        "hits": 431,
+        "checks": 120,
+        "drift": 74
+      },
+      "adaptive": {
+        "hits": 454,
+        "checks": 47,
+        "drift": 81
+      },
+      "naive": {
+        "hits": 393,
+        "checks": 47,
+        "drift": 81
+      }
+    },
+    {
+      "seed": 46,
+      "never": {
+        "hits": 359,
+        "checks": 0,
+        "drift": 39
+      },
+      "fixed": {
+        "hits": 420,
+        "checks": 120,
+        "drift": 70
+      },
+      "adaptive": {
+        "hits": 454,
+        "checks": 44,
+        "drift": 82
+      },
+      "naive": {
+        "hits": 397,
+        "checks": 44,
+        "drift": 82
+      }
+    },
+    {
+      "seed": 47,
+      "never": {
+        "hits": 359,
+        "checks": 0,
+        "drift": 34
+      },
+      "fixed": {
+        "hits": 423,
+        "checks": 120,
+        "drift": 81
+      },
+      "adaptive": {
+        "hits": 458,
+        "checks": 49,
+        "drift": 91
+      },
+      "naive": {
+        "hits": 397,
+        "checks": 49,
+        "drift": 91
+      }
+    },
+    {
+      "seed": 48,
+      "never": {
+        "hits": 357,
+        "checks": 0,
+        "drift": 37
+      },
+      "fixed": {
+        "hits": 427,
+        "checks": 120,
+        "drift": 79
+      },
+      "adaptive": {
+        "hits": 457,
+        "checks": 44,
+        "drift": 83
+      },
+      "naive": {
+        "hits": 398,
+        "checks": 44,
+        "drift": 83
+      }
+    },
+    {
+      "seed": 49,
+      "never": {
+        "hits": 366,
+        "checks": 0,
+        "drift": 40
+      },
+      "fixed": {
+        "hits": 400,
+        "checks": 120,
+        "drift": 69
+      },
+      "adaptive": {
+        "hits": 456,
+        "checks": 45,
+        "drift": 79
+      },
+      "naive": {
+        "hits": 393,
+        "checks": 45,
+        "drift": 79
+      }
+    },
+    {
+      "seed": 50,
+      "never": {
+        "hits": 372,
+        "checks": 0,
+        "drift": 46
+      },
+      "fixed": {
+        "hits": 418,
+        "checks": 120,
+        "drift": 68
+      },
+      "adaptive": {
+        "hits": 464,
+        "checks": 40,
+        "drift": 84
+      },
+      "naive": {
+        "hits": 402,
+        "checks": 40,
+        "drift": 84
+      }
+    },
+    {
+      "seed": 51,
+      "never": {
+        "hits": 366,
+        "checks": 0,
+        "drift": 39
+      },
+      "fixed": {
+        "hits": 424,
+        "checks": 120,
+        "drift": 75
+      },
+      "adaptive": {
+        "hits": 461,
+        "checks": 44,
+        "drift": 83
+      },
+      "naive": {
+        "hits": 402,
+        "checks": 44,
+        "drift": 83
+      }
+    },
+    {
+      "seed": 52,
+      "never": {
+        "hits": 357,
+        "checks": 0,
+        "drift": 34
+      },
+      "fixed": {
+        "hits": 405,
+        "checks": 120,
+        "drift": 81
+      },
+      "adaptive": {
+        "hits": 460,
+        "checks": 44,
+        "drift": 85
+      },
+      "naive": {
+        "hits": 398,
+        "checks": 44,
+        "drift": 85
+      }
+    }
+  ],
+  "paired": {
+    "wins": 223,
+    "losses": 50,
+    "ties": 327
+  },
+  "aggregate": {
+    "never": {
+      "hits": 3614,
+      "total": 4800,
+      "checks": 0,
+      "credits": 0,
+      "seconds": 0,
+      "calls": 4800,
+      "tokens": 307200,
+      "utility": 3614,
+      "efficiency": 75.29,
+      "byScene": {
+        "reversal": {
+          "hits": 352,
+          "total": 960,
+          "checks": 0
+        },
+        "stable": {
+          "hits": 960,
+          "total": 960,
+          "checks": 0
+        },
+        "drift": {
+          "hits": 382,
+          "total": 960,
+          "checks": 0
+        },
+        "noise": {
+          "hits": 960,
+          "total": 960,
+          "checks": 0
+        },
+        "echo": {
+          "hits": 960,
+          "total": 960,
+          "checks": 0
+        }
+      },
+      "stableWaste": 0,
+      "wrongReadings": 0,
+      "wrongSpread": 0,
+      "exposed": 606,
+      "changes": 240,
+      "corrected": 0,
+      "delay": 4.942
+    },
+    "fixed": {
+      "hits": 4173,
+      "total": 4800,
+      "checks": 1200,
+      "credits": 2400,
+      "seconds": 3600,
+      "calls": 4800,
+      "tokens": 307200,
+      "utility": 3873,
+      "efficiency": 80.69,
+      "byScene": {
+        "reversal": {
+          "hits": 763,
+          "total": 960,
+          "checks": 240
+        },
+        "stable": {
+          "hits": 893,
+          "total": 960,
+          "checks": 240
+        },
+        "drift": {
+          "hits": 754,
+          "total": 960,
+          "checks": 240
+        },
+        "noise": {
+          "hits": 879,
+          "total": 960,
+          "checks": 240
+        },
+        "echo": {
+          "hits": 884,
+          "total": 960,
+          "checks": 240
+        }
+      },
+      "stableWaste": 480,
+      "wrongReadings": 146,
+      "wrongSpread": 74,
+      "exposed": 606,
+      "changes": 240,
+      "corrected": 150,
+      "delay": 1.883
+    },
+    "adaptive": {
+      "hits": 4568,
+      "total": 4800,
+      "checks": 448,
+      "credits": 896,
+      "seconds": 1344,
+      "calls": 5248,
+      "tokens": 335872,
+      "utility": 4456,
+      "efficiency": 84.91,
+      "byScene": {
+        "reversal": {
+          "hits": 902,
+          "total": 960,
+          "checks": 120
+        },
+        "stable": {
+          "hits": 960,
+          "total": 960,
+          "checks": 0
+        },
+        "drift": {
+          "hits": 835,
+          "total": 960,
+          "checks": 161
+        },
+        "noise": {
+          "hits": 911,
+          "total": 960,
+          "checks": 167
+        },
+        "echo": {
+          "hits": 960,
+          "total": 960,
+          "checks": 0
+        }
+      },
+      "stableWaste": 0,
+      "wrongReadings": 45,
+      "wrongSpread": 0,
+      "exposed": 606,
+      "changes": 240,
+      "corrected": 222,
+      "delay": 0.75
+    },
+    "naive": {
+      "hits": 3962,
+      "total": 4800,
+      "checks": 448,
+      "credits": 896,
+      "seconds": 1344,
+      "calls": 5248,
+      "tokens": 335872,
+      "utility": 3850,
+      "efficiency": 73.36,
+      "byScene": {
+        "reversal": {
+          "hits": 902,
+          "total": 960,
+          "checks": 120
+        },
+        "stable": {
+          "hits": 960,
+          "total": 960,
+          "checks": 0
+        },
+        "drift": {
+          "hits": 835,
+          "total": 960,
+          "checks": 161
+        },
+        "noise": {
+          "hits": 911,
+          "total": 960,
+          "checks": 167
+        },
+        "echo": {
+          "hits": 354,
+          "total": 960,
+          "checks": 0
+        }
+      },
+      "stableWaste": 0,
+      "wrongReadings": 45,
+      "wrongSpread": 606,
+      "exposed": 606,
+      "changes": 240,
+      "corrected": 222,
+      "delay": 0.75
+    }
+  }
+}

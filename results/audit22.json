@@ -1,0 +1,152 @@
+{
+  "samples": {
+    "policy": {
+      "rows": 473,
+      "reportCount": 464,
+      "accurateReports": 248,
+      "reportMatches": 251,
+      "disagree": 248,
+      "actualMisses": 183,
+      "confirmedDisagreement": 165
+    },
+    "lottery": {
+      "rows": 522,
+      "reportCount": 153,
+      "accurateReports": 96,
+      "reportMatches": 84,
+      "disagree": 118,
+      "actualMisses": 69,
+      "confirmedDisagreement": 56
+    },
+    "wouldSkip": {
+      "rows": 483,
+      "reportCount": 114,
+      "accurateReports": 76,
+      "reportMatches": 64,
+      "disagree": 102,
+      "actualMisses": 57,
+      "confirmedDisagreement": 44
+    }
+  },
+  "byScene": {
+    "stable": {
+      "hits": 1,
+      "checks": 0,
+      "net": 1
+    },
+    "reversal": {
+      "hits": 32,
+      "checks": 8,
+      "net": 30
+    },
+    "drift": {
+      "hits": 24,
+      "checks": 15,
+      "net": 20.25
+    },
+    "echo": {
+      "hits": 0,
+      "checks": 10,
+      "net": -2.5
+    },
+    "noise": {
+      "hits": -1,
+      "checks": 18,
+      "net": -5.5
+    },
+    "reliability": {
+      "hits": 3,
+      "checks": 6,
+      "net": 1.5
+    },
+    "falseEvidence": {
+      "hits": -52,
+      "checks": 12,
+      "net": -55
+    }
+  },
+  "bidirectional": [
+    {
+      "history": "rumor",
+      "direction": "recover",
+      "policy": [
+        71,
+        134
+      ],
+      "lottery": [
+        91,
+        175
+      ],
+      "zeroPolicyAfterChange": [
+        {
+          "seed": 2306,
+          "zero": [
+            "A"
+          ]
+        },
+        {
+          "seed": 2309,
+          "zero": [
+            "A"
+          ]
+        },
+        {
+          "seed": 2310,
+          "zero": [
+            "A"
+          ]
+        },
+        {
+          "seed": 2311,
+          "zero": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "dBeatsB": 6
+    },
+    {
+      "history": "rumor",
+      "direction": "decay",
+      "policy": [
+        74,
+        123
+      ],
+      "lottery": [
+        87,
+        175
+      ],
+      "zeroPolicyAfterChange": [],
+      "dBeatsB": 6
+    },
+    {
+      "history": "stable",
+      "direction": "recover",
+      "policy": [
+        103,
+        215
+      ],
+      "lottery": [
+        91,
+        175
+      ],
+      "zeroPolicyAfterChange": [],
+      "dBeatsB": 3
+    },
+    {
+      "history": "stable",
+      "direction": "decay",
+      "policy": [
+        97,
+        187
+      ],
+      "lottery": [
+        87,
+        175
+      ],
+      "zeroPolicyAfterChange": [],
+      "dBeatsB": 4
+    }
+  ]
+}

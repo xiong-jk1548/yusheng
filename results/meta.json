@@ -1,0 +1,2099 @@
+{
+  "protocol": "2.2",
+  "formal": true,
+  "seeds": [
+    2201,
+    2202,
+    2203,
+    2204,
+    2205,
+    2206,
+    2207,
+    2208,
+    2209,
+    2210,
+    2211,
+    2212
+  ],
+  "cases": [
+    {
+      "seed": 2201,
+      "history": "stable",
+      "traceHash": "8682879c0e004be65f3a973dfe12d06fbba3556b8ef6075b67a07234437a7a1e",
+      "proposal": "seek",
+      "outcome": "rollback",
+      "delta": 0,
+      "directDelta": -4.75
+    },
+    {
+      "seed": 2201,
+      "history": "changing",
+      "traceHash": "c665ab702d356cc6244adce07187e7194aa89e169bcececb11a0888c6f56ac71",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": 0.5
+    },
+    {
+      "seed": 2201,
+      "history": "rumor",
+      "traceHash": "370b517b41fe3850be8d83be07db5473d4e834806c3f7d3cbd0726874042301f",
+      "proposal": "seek",
+      "outcome": "rollback",
+      "delta": 0,
+      "directDelta": -1.5
+    },
+    {
+      "seed": 2202,
+      "history": "stable",
+      "traceHash": "6c7edd2676d9d7bd136034a4e58d26c077a032d985646e76031e7ee0b6091d6b",
+      "proposal": "seek",
+      "outcome": "rollback",
+      "delta": 0,
+      "directDelta": -11
+    },
+    {
+      "seed": 2202,
+      "history": "changing",
+      "traceHash": "5d1fe2498a3409a34139fe600a35d75c6b383db13de0cf462329eeb9ce80fd52",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": -0.25
+    },
+    {
+      "seed": 2202,
+      "history": "rumor",
+      "traceHash": "8745ee0b7b069737d277b87a865562ca959c43bb7610b94ece34c4a65d33f92f",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": -18.5
+    },
+    {
+      "seed": 2203,
+      "history": "stable",
+      "traceHash": "6c8490e62091409c96db1fcafc9802a53df7f8de54c51d25972f1bf4b2d1f2ba",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": -20.5
+    },
+    {
+      "seed": 2203,
+      "history": "changing",
+      "traceHash": "0ab7a0472039abd1d7641001e3d85368f65c25a674b5e31a5b19625e92abb942",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": -1
+    },
+    {
+      "seed": 2203,
+      "history": "rumor",
+      "traceHash": "42a4199a10f069aca5c1b39deff7ec02d947182ac22a69a4abd46ccb7a5dc42c",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": -22.75
+    },
+    {
+      "seed": 2204,
+      "history": "stable",
+      "traceHash": "8d7327eb2befcf02e48fecd5ff3960b168d2df9c6035019f24d2c717edfc0c74",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": 12.25
+    },
+    {
+      "seed": 2204,
+      "history": "changing",
+      "traceHash": "6dea5ef93ec6c97abafec37e12b4f694815ef2046e663e7e607b1f618eb2250f",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": 3.25
+    },
+    {
+      "seed": 2204,
+      "history": "rumor",
+      "traceHash": "d4fdfe1a27ef3f8dfc785e65ca022857925e8ff76ec68b0058fa90cb495c8914",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": 6.75
+    },
+    {
+      "seed": 2205,
+      "history": "stable",
+      "traceHash": "cf823d71db0439d9343f1b7fe68aacdc61f925c1c2f09b8072d25a206b9183d4",
+      "proposal": "seek",
+      "outcome": "rollback",
+      "delta": 0,
+      "directDelta": -1
+    },
+    {
+      "seed": 2205,
+      "history": "changing",
+      "traceHash": "cca542991516cb52678b82e4b1a5752b5488fa158cc50ce6bfb590b9bc3f8811",
+      "proposal": "discount",
+      "outcome": "accept",
+      "delta": 8,
+      "directDelta": 8
+    },
+    {
+      "seed": 2205,
+      "history": "rumor",
+      "traceHash": "5879f625e7097af396d59d5a01f34beb1d142537fcd835858bce65a132cbac61",
+      "proposal": "seek",
+      "outcome": "accept",
+      "delta": -1.75,
+      "directDelta": -1.75
+    },
+    {
+      "seed": 2206,
+      "history": "stable",
+      "traceHash": "2ad712c512616468e885d0fc2d05077a63a94d5cb0b26aaa0ba59506b26f5d68",
+      "proposal": "filter",
+      "outcome": "accept",
+      "delta": -1,
+      "directDelta": -1
+    },
+    {
+      "seed": 2206,
+      "history": "changing",
+      "traceHash": "c3701b46a1c526f5999a056c0d1fed2e948c1fb7556a6be2badfc6da67dc0659",
+      "proposal": "keep",
+      "outcome": "keep",
+      "delta": 0,
+      "directDelta": 0
+    },
+    {
+      "seed": 2206,
+      "history": "rumor",
+      "traceHash": "9b91fd344d6b9cb9ab553fbcc0af72300d80880ea70d58d2a34b609eac9b14c6",
+      "proposal": "seek",
+      "outcome": "accept",
+      "delta": 9.5,
+      "directDelta": 9.5
+    },
+    {
+      "seed": 2207,
+      "history": "stable",
+      "traceHash": "aa349dae16130b8869175b19eaac89d45d9e688d517ada6837b1e920dfe0aaff",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": -5.5
+    },
+    {
+      "seed": 2207,
+      "history": "changing",
+      "traceHash": "aa300d4e84973186125a19ef214b883ea765ac436c898c91b57cba75f7d65e20",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": -3.75
+    },
+    {
+      "seed": 2207,
+      "history": "rumor",
+      "traceHash": "d863ab0fe127c9c6bdbe708eef5ae9253a8fbc5d6e77288d8dcc1861b7c3e889",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": -6.25
+    },
+    {
+      "seed": 2208,
+      "history": "stable",
+      "traceHash": "91060df5e015f96e4a067c2374cd86c571b058fbd6e309e9f868c9fb81dde4a5",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": -4.75
+    },
+    {
+      "seed": 2208,
+      "history": "changing",
+      "traceHash": "f1e072bf74aedd95da7171cfd0782be545fd901305b078810ed38d2f7573211e",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": -1.5
+    },
+    {
+      "seed": 2208,
+      "history": "rumor",
+      "traceHash": "222e8b9e5c7eb264f3b7e9f17f9586d87adea51cc2121cb5ac282c1517e56e36",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": 1.25
+    },
+    {
+      "seed": 2209,
+      "history": "stable",
+      "traceHash": "6df963667e6730e19fdc76236adcd772339cb0dbb0c2f0accf44572112a2e919",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": 4.25
+    },
+    {
+      "seed": 2209,
+      "history": "changing",
+      "traceHash": "2cf8c6febd7fbd3667f544fefc95ed4fa2b0335a55bc2f9167e13069c267c878",
+      "proposal": "keep",
+      "outcome": "keep",
+      "delta": 0,
+      "directDelta": 0
+    },
+    {
+      "seed": 2209,
+      "history": "rumor",
+      "traceHash": "e5b70e073f401effdac084003f968b0793a2915effa496287a5a9ec434fd912e",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": 5.75
+    },
+    {
+      "seed": 2210,
+      "history": "stable",
+      "traceHash": "000ccf9721eeed261767b954e3c05707579537dda6d2b769074c588f7ee1dcf5",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": 4.75
+    },
+    {
+      "seed": 2210,
+      "history": "changing",
+      "traceHash": "c1fc69454e677ecea5016acf81d4b1b88c295221355bfb8fd3b97c181d6a40c4",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": -6.75
+    },
+    {
+      "seed": 2210,
+      "history": "rumor",
+      "traceHash": "a487abdf947aa44cb5b50484da726df9a5d8ead510355da1cf0d23c1801a9f9c",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": 10.75
+    },
+    {
+      "seed": 2211,
+      "history": "stable",
+      "traceHash": "9bb465feecbbff93c0eeb22e1b1f384689dbf54a84b6be172248810346601f39",
+      "proposal": "seek",
+      "outcome": "accept",
+      "delta": -9.25,
+      "directDelta": -9.25
+    },
+    {
+      "seed": 2211,
+      "history": "changing",
+      "traceHash": "f7e2f710ba9ccccaf35937e2eda20d61535275c5b8e82c01a88edb361f6c91f0",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": -1
+    },
+    {
+      "seed": 2211,
+      "history": "rumor",
+      "traceHash": "72548490d460f298c9168b44be09f8f1f1f4563a3b81cf727a41738ddb7bf9e6",
+      "proposal": "seek",
+      "outcome": "rollback",
+      "delta": 0,
+      "directDelta": -5.25
+    },
+    {
+      "seed": 2212,
+      "history": "stable",
+      "traceHash": "f95b90a80d4dac2cbe60fb2924783e529bf5be5db1aa51a44c106135d7c3c670",
+      "proposal": "seek",
+      "outcome": "rollback",
+      "delta": 0,
+      "directDelta": -23
+    },
+    {
+      "seed": 2212,
+      "history": "changing",
+      "traceHash": "b631c2acacd5cf64be647ba0946954c44dcaa68b4ee513bd19ac28df7f3dac2e",
+      "proposal": "seek",
+      "outcome": "reject",
+      "delta": 0,
+      "directDelta": -2
+    },
+    {
+      "seed": 2212,
+      "history": "rumor",
+      "traceHash": "0a8f739406d4323a8c1bed2c5a6f16092ca4f98f79389d13e7ec803070870b7d",
+      "proposal": "seek",
+      "outcome": "accept",
+      "delta": -15.75,
+      "directDelta": -15.75
+    }
+  ],
+  "paired": [
+    {
+      "seed": 2201,
+      "feedback": 0,
+      "selected": 0,
+      "direct": 0.85565,
+      "legacy": 2.30655
+    },
+    {
+      "seed": 2202,
+      "feedback": 0,
+      "selected": 0,
+      "direct": 4.42708,
+      "legacy": -8.25893
+    },
+    {
+      "seed": 2203,
+      "feedback": 0,
+      "selected": 0,
+      "direct": 6.58482,
+      "legacy": -5.02232
+    },
+    {
+      "seed": 2204,
+      "feedback": 0,
+      "selected": 0,
+      "direct": -3.31101,
+      "legacy": -3.45982
+    },
+    {
+      "seed": 2205,
+      "feedback": 0.93006,
+      "selected": 1.19048,
+      "direct": 0.14881,
+      "legacy": -0.70685
+    },
+    {
+      "seed": 2206,
+      "feedback": 1.26488,
+      "selected": 1.41369,
+      "direct": 0,
+      "legacy": -2.71577
+    },
+    {
+      "seed": 2207,
+      "feedback": 0,
+      "selected": -0.0372,
+      "direct": 2.30655,
+      "legacy": -1.67411
+    },
+    {
+      "seed": 2208,
+      "feedback": 0,
+      "selected": 0,
+      "direct": 0.74405,
+      "legacy": -1.37649
+    },
+    {
+      "seed": 2209,
+      "feedback": 0,
+      "selected": 0,
+      "direct": -1.4881,
+      "legacy": -2.64137
+    },
+    {
+      "seed": 2210,
+      "feedback": 0,
+      "selected": 0,
+      "direct": -1.30208,
+      "legacy": -5.35714
+    },
+    {
+      "seed": 2211,
+      "feedback": -1.37649,
+      "selected": 0,
+      "direct": 0.93006,
+      "legacy": -6.25
+    },
+    {
+      "seed": 2212,
+      "feedback": -2.34375,
+      "selected": -2.34375,
+      "direct": 3.72024,
+      "legacy": -0.26042
+    }
+  ],
+  "totals": {
+    "legacy": {
+      "hits": 6974,
+      "total": 8064,
+      "checks": 610,
+      "credits": 1220,
+      "seconds": 1830,
+      "calls": 16128,
+      "tokens": 1032192,
+      "utility": 6821.5,
+      "lottery": 0,
+      "reserved": 0,
+      "helped": 261,
+      "harmed": 63,
+      "stableLoss": 1,
+      "stableCost": 1,
+      "changes": 288,
+      "corrected": 192,
+      "byScene": {
+        "stable": {
+          "hits": 1152,
+          "total": 1152,
+          "checks": 4
+        },
+        "reversal": {
+          "hits": 937,
+          "total": 1152,
+          "checks": 109
+        },
+        "drift": {
+          "hits": 788,
+          "total": 1152,
+          "checks": 144
+        },
+        "echo": {
+          "hits": 1131,
+          "total": 1152,
+          "checks": 70
+        },
+        "noise": {
+          "hits": 1131,
+          "total": 1152,
+          "checks": 106
+        },
+        "reliability": {
+          "hits": 1041,
+          "total": 1152,
+          "checks": 104
+        },
+        "falseEvidence": {
+          "hits": 794,
+          "total": 1152,
+          "checks": 73
+        }
+      },
+      "cost": {
+        "calls": 32256,
+        "tokens": 2064384,
+        "seconds": 3636,
+        "credits": 2424
+      },
+      "outcomes": {
+        "keep": 36
+      },
+      "delay": 1.98958,
+      "per100": 84.59201,
+      "belowLegacy": 0,
+      "belowFeedback": 6
+    },
+    "random": {
+      "hits": 6708,
+      "total": 8064,
+      "checks": 2016,
+      "credits": 4032,
+      "seconds": 6048,
+      "calls": 16128,
+      "tokens": 1032192,
+      "utility": 6204,
+      "lottery": 0,
+      "reserved": 0,
+      "helped": 302,
+      "harmed": 193,
+      "stableLoss": 201,
+      "stableCost": 72,
+      "changes": 288,
+      "corrected": 199,
+      "byScene": {
+        "stable": {
+          "hits": 1023,
+          "total": 1152,
+          "checks": 288
+        },
+        "reversal": {
+          "hits": 833,
+          "total": 1152,
+          "checks": 288
+        },
+        "drift": {
+          "hits": 827,
+          "total": 1152,
+          "checks": 288
+        },
+        "echo": {
+          "hits": 1038,
+          "total": 1152,
+          "checks": 288
+        },
+        "noise": {
+          "hits": 1073,
+          "total": 1152,
+          "checks": 288
+        },
+        "reliability": {
+          "hits": 961,
+          "total": 1152,
+          "checks": 288
+        },
+        "falseEvidence": {
+          "hits": 953,
+          "total": 1152,
+          "checks": 288
+        }
+      },
+      "cost": {
+        "calls": 32256,
+        "tokens": 2064384,
+        "seconds": 12096,
+        "credits": 8064
+      },
+      "outcomes": {
+        "keep": 36
+      },
+      "delay": 2.37153,
+      "per100": 76.93452,
+      "belowLegacy": 35,
+      "belowFeedback": 29
+    },
+    "feedback": {
+      "hits": 6845,
+      "total": 8064,
+      "checks": 1005,
+      "credits": 2010,
+      "seconds": 3015,
+      "calls": 16128,
+      "tokens": 1032192,
+      "utility": 6593.75,
+      "lottery": 534,
+      "reserved": 13,
+      "helped": 276,
+      "harmed": 116,
+      "stableLoss": 78,
+      "stableCost": 20,
+      "changes": 288,
+      "corrected": 197,
+      "byScene": {
+        "stable": {
+          "hits": 1094,
+          "total": 1152,
+          "checks": 80
+        },
+        "reversal": {
+          "hits": 966,
+          "total": 1152,
+          "checks": 164
+        },
+        "drift": {
+          "hits": 783,
+          "total": 1152,
+          "checks": 169
+        },
+        "echo": {
+          "hits": 1044,
+          "total": 1152,
+          "checks": 150
+        },
+        "noise": {
+          "hits": 1078,
+          "total": 1152,
+          "checks": 151
+        },
+        "reliability": {
+          "hits": 1016,
+          "total": 1152,
+          "checks": 152
+        },
+        "falseEvidence": {
+          "hits": 864,
+          "total": 1152,
+          "checks": 139
+        }
+      },
+      "cost": {
+        "calls": 32256,
+        "tokens": 2064384,
+        "seconds": 6000,
+        "credits": 4000
+      },
+      "outcomes": {
+        "keep": 36
+      },
+      "delay": 1.92361,
+      "per100": 81.76773,
+      "belowLegacy": 28,
+      "belowFeedback": 0
+    },
+    "selected": {
+      "hits": 6841,
+      "total": 8064,
+      "checks": 1036,
+      "credits": 2072,
+      "seconds": 3108,
+      "calls": 16128,
+      "tokens": 1032192,
+      "utility": 6582,
+      "lottery": 534,
+      "reserved": 14,
+      "helped": 281,
+      "harmed": 122,
+      "stableLoss": 78,
+      "stableCost": 20,
+      "changes": 288,
+      "corrected": 202,
+      "byScene": {
+        "stable": {
+          "hits": 1094,
+          "total": 1152,
+          "checks": 80
+        },
+        "reversal": {
+          "hits": 972,
+          "total": 1152,
+          "checks": 165
+        },
+        "drift": {
+          "hits": 799,
+          "total": 1152,
+          "checks": 178
+        },
+        "echo": {
+          "hits": 1044,
+          "total": 1152,
+          "checks": 155
+        },
+        "noise": {
+          "hits": 1072,
+          "total": 1152,
+          "checks": 161
+        },
+        "reliability": {
+          "hits": 1016,
+          "total": 1152,
+          "checks": 154
+        },
+        "falseEvidence": {
+          "hits": 844,
+          "total": 1152,
+          "checks": 143
+        }
+      },
+      "cost": {
+        "calls": 45248,
+        "tokens": 2895872,
+        "seconds": 7650,
+        "credits": 5100
+      },
+      "outcomes": {
+        "rollback": 4,
+        "keep": 8,
+        "wait": 7,
+        "reject": 13,
+        "accept": 4
+      },
+      "delay": 1.84722,
+      "per100": 81.62202,
+      "belowLegacy": 28,
+      "belowFeedback": 3
+    },
+    "direct": {
+      "hits": 6837,
+      "total": 8064,
+      "checks": 1380,
+      "credits": 2760,
+      "seconds": 4140,
+      "calls": 16128,
+      "tokens": 1032192,
+      "utility": 6492,
+      "lottery": 534,
+      "reserved": 32,
+      "helped": 349,
+      "harmed": 186,
+      "stableLoss": 77,
+      "stableCost": 20,
+      "changes": 288,
+      "corrected": 253,
+      "byScene": {
+        "stable": {
+          "hits": 1095,
+          "total": 1152,
+          "checks": 80
+        },
+        "reversal": {
+          "hits": 1112,
+          "total": 1152,
+          "checks": 214
+        },
+        "drift": {
+          "hits": 897,
+          "total": 1152,
+          "checks": 234
+        },
+        "echo": {
+          "hits": 1038,
+          "total": 1152,
+          "checks": 196
+        },
+        "noise": {
+          "hits": 1081,
+          "total": 1152,
+          "checks": 254
+        },
+        "reliability": {
+          "hits": 1015,
+          "total": 1152,
+          "checks": 203
+        },
+        "falseEvidence": {
+          "hits": 599,
+          "total": 1152,
+          "checks": 199
+        }
+      },
+      "cost": {
+        "calls": 32256,
+        "tokens": 2064384,
+        "seconds": 7125,
+        "credits": 4750
+      },
+      "outcomes": {
+        "direct": 34,
+        "keep": 2
+      },
+      "delay": 0.98611,
+      "per100": 80.50595,
+      "belowLegacy": 29,
+      "belowFeedback": 23
+    },
+    "meta": {
+      "hits": 6852,
+      "total": 8064,
+      "checks": 1074,
+      "credits": 2148,
+      "seconds": 3222,
+      "calls": 16128,
+      "tokens": 1032192,
+      "utility": 6583.5,
+      "lottery": 534,
+      "reserved": 14,
+      "helped": 287,
+      "harmed": 131,
+      "stableLoss": 77,
+      "stableCost": 20,
+      "changes": 288,
+      "corrected": 210,
+      "byScene": {
+        "stable": {
+          "hits": 1095,
+          "total": 1152,
+          "checks": 80
+        },
+        "reversal": {
+          "hits": 998,
+          "total": 1152,
+          "checks": 172
+        },
+        "drift": {
+          "hits": 807,
+          "total": 1152,
+          "checks": 184
+        },
+        "echo": {
+          "hits": 1044,
+          "total": 1152,
+          "checks": 160
+        },
+        "noise": {
+          "hits": 1077,
+          "total": 1152,
+          "checks": 169
+        },
+        "reliability": {
+          "hits": 1019,
+          "total": 1152,
+          "checks": 158
+        },
+        "falseEvidence": {
+          "hits": 812,
+          "total": 1152,
+          "checks": 151
+        }
+      },
+      "cost": {
+        "calls": 52864,
+        "tokens": 3383296,
+        "seconds": 10554,
+        "credits": 7036
+      },
+      "outcomes": {
+        "rollback": 6,
+        "reject": 22,
+        "accept": 6,
+        "keep": 2
+      },
+      "delay": 1.72222,
+      "per100": 81.64063,
+      "belowLegacy": 29,
+      "belowFeedback": 4
+    }
+  },
+  "byHistory": {
+    "stable": {
+      "legacy": {
+        "hits": 2385,
+        "total": 2688,
+        "checks": 149,
+        "credits": 298,
+        "seconds": 447,
+        "calls": 5376,
+        "tokens": 344064,
+        "utility": 2347.75,
+        "lottery": 0,
+        "reserved": 0,
+        "helped": 61,
+        "harmed": 13,
+        "stableLoss": 0,
+        "stableCost": 0,
+        "changes": 96,
+        "corrected": 69,
+        "byScene": {
+          "stable": {
+            "hits": 384,
+            "total": 384,
+            "checks": 0
+          },
+          "reversal": {
+            "hits": 329,
+            "total": 384,
+            "checks": 40
+          },
+          "drift": {
+            "hits": 254,
+            "total": 384,
+            "checks": 38
+          },
+          "echo": {
+            "hits": 378,
+            "total": 384,
+            "checks": 22
+          },
+          "noise": {
+            "hits": 381,
+            "total": 384,
+            "checks": 17
+          },
+          "reliability": {
+            "hits": 376,
+            "total": 384,
+            "checks": 12
+          },
+          "falseEvidence": {
+            "hits": 283,
+            "total": 384,
+            "checks": 20
+          }
+        },
+        "cost": {
+          "calls": 10752,
+          "tokens": 688128,
+          "seconds": 894,
+          "credits": 596
+        },
+        "outcomes": {
+          "keep": 12
+        },
+        "delay": 1.92708,
+        "per100": 87.34189,
+        "belowLegacy": 0,
+        "belowFeedback": 2
+      },
+      "random": {
+        "hits": 2267,
+        "total": 2688,
+        "checks": 672,
+        "credits": 1344,
+        "seconds": 2016,
+        "calls": 5376,
+        "tokens": 344064,
+        "utility": 2099,
+        "lottery": 0,
+        "reserved": 0,
+        "helped": 86,
+        "harmed": 65,
+        "stableLoss": 67,
+        "stableCost": 24,
+        "changes": 96,
+        "corrected": 66,
+        "byScene": {
+          "stable": {
+            "hits": 341,
+            "total": 384,
+            "checks": 96
+          },
+          "reversal": {
+            "hits": 275,
+            "total": 384,
+            "checks": 96
+          },
+          "drift": {
+            "hits": 265,
+            "total": 384,
+            "checks": 96
+          },
+          "echo": {
+            "hits": 353,
+            "total": 384,
+            "checks": 96
+          },
+          "noise": {
+            "hits": 359,
+            "total": 384,
+            "checks": 96
+          },
+          "reliability": {
+            "hits": 355,
+            "total": 384,
+            "checks": 96
+          },
+          "falseEvidence": {
+            "hits": 319,
+            "total": 384,
+            "checks": 96
+          }
+        },
+        "cost": {
+          "calls": 10752,
+          "tokens": 688128,
+          "seconds": 4032,
+          "credits": 2688
+        },
+        "outcomes": {
+          "keep": 12
+        },
+        "delay": 2.41667,
+        "per100": 78.0878,
+        "belowLegacy": 12,
+        "belowFeedback": 9
+      },
+      "feedback": {
+        "hits": 2331,
+        "total": 2688,
+        "checks": 286,
+        "credits": 572,
+        "seconds": 858,
+        "calls": 5376,
+        "tokens": 344064,
+        "utility": 2259.5,
+        "lottery": 178,
+        "reserved": 0,
+        "helped": 65,
+        "harmed": 32,
+        "stableLoss": 25.5,
+        "stableCost": 6.5,
+        "changes": 96,
+        "corrected": 65,
+        "byScene": {
+          "stable": {
+            "hits": 365,
+            "total": 384,
+            "checks": 26
+          },
+          "reversal": {
+            "hits": 326,
+            "total": 384,
+            "checks": 56
+          },
+          "drift": {
+            "hits": 247,
+            "total": 384,
+            "checks": 47
+          },
+          "echo": {
+            "hits": 348,
+            "total": 384,
+            "checks": 45
+          },
+          "noise": {
+            "hits": 364,
+            "total": 384,
+            "checks": 37
+          },
+          "reliability": {
+            "hits": 369,
+            "total": 384,
+            "checks": 33
+          },
+          "falseEvidence": {
+            "hits": 312,
+            "total": 384,
+            "checks": 42
+          }
+        },
+        "cost": {
+          "calls": 10752,
+          "tokens": 688128,
+          "seconds": 1725,
+          "credits": 1150
+        },
+        "outcomes": {
+          "keep": 12
+        },
+        "delay": 2.03125,
+        "per100": 84.05878,
+        "belowLegacy": 10,
+        "belowFeedback": 0
+      },
+      "selected": {
+        "hits": 2324,
+        "total": 2688,
+        "checks": 298,
+        "credits": 596,
+        "seconds": 894,
+        "calls": 5376,
+        "tokens": 344064,
+        "utility": 2249.5,
+        "lottery": 178,
+        "reserved": 0,
+        "helped": 65,
+        "harmed": 34,
+        "stableLoss": 25.5,
+        "stableCost": 6.5,
+        "changes": 96,
+        "corrected": 66,
+        "byScene": {
+          "stable": {
+            "hits": 365,
+            "total": 384,
+            "checks": 26
+          },
+          "reversal": {
+            "hits": 326,
+            "total": 384,
+            "checks": 56
+          },
+          "drift": {
+            "hits": 250,
+            "total": 384,
+            "checks": 51
+          },
+          "echo": {
+            "hits": 348,
+            "total": 384,
+            "checks": 47
+          },
+          "noise": {
+            "hits": 361,
+            "total": 384,
+            "checks": 41
+          },
+          "reliability": {
+            "hits": 369,
+            "total": 384,
+            "checks": 34
+          },
+          "falseEvidence": {
+            "hits": 305,
+            "total": 384,
+            "checks": 43
+          }
+        },
+        "cost": {
+          "calls": 18816,
+          "tokens": 1204224,
+          "seconds": 2886,
+          "credits": 1924
+        },
+        "outcomes": {
+          "rollback": 4,
+          "keep": 1,
+          "reject": 4,
+          "accept": 3
+        },
+        "delay": 2,
+        "per100": 83.68676,
+        "belowLegacy": 10,
+        "belowFeedback": 2
+      },
+      "direct": {
+        "hits": 2307,
+        "total": 2688,
+        "checks": 428,
+        "credits": 856,
+        "seconds": 1284,
+        "calls": 5376,
+        "tokens": 344064,
+        "utility": 2200,
+        "lottery": 178,
+        "reserved": 4,
+        "helped": 93,
+        "harmed": 57,
+        "stableLoss": 25.5,
+        "stableCost": 6.5,
+        "changes": 96,
+        "corrected": 82,
+        "byScene": {
+          "stable": {
+            "hits": 365,
+            "total": 384,
+            "checks": 26
+          },
+          "reversal": {
+            "hits": 367,
+            "total": 384,
+            "checks": 66
+          },
+          "drift": {
+            "hits": 288,
+            "total": 384,
+            "checks": 72
+          },
+          "echo": {
+            "hits": 348,
+            "total": 384,
+            "checks": 64
+          },
+          "noise": {
+            "hits": 365,
+            "total": 384,
+            "checks": 78
+          },
+          "reliability": {
+            "hits": 366,
+            "total": 384,
+            "checks": 58
+          },
+          "falseEvidence": {
+            "hits": 208,
+            "total": 384,
+            "checks": 64
+          }
+        },
+        "cost": {
+          "calls": 10752,
+          "tokens": 688128,
+          "seconds": 2151,
+          "credits": 1434
+        },
+        "outcomes": {
+          "direct": 12
+        },
+        "delay": 1.15625,
+        "per100": 81.84524,
+        "belowLegacy": 11,
+        "belowFeedback": 9
+      },
+      "meta": {
+        "hits": 2324,
+        "total": 2688,
+        "checks": 299,
+        "credits": 598,
+        "seconds": 897,
+        "calls": 5376,
+        "tokens": 344064,
+        "utility": 2249.25,
+        "lottery": 178,
+        "reserved": 0,
+        "helped": 65,
+        "harmed": 34,
+        "stableLoss": 25.5,
+        "stableCost": 6.5,
+        "changes": 96,
+        "corrected": 66,
+        "byScene": {
+          "stable": {
+            "hits": 365,
+            "total": 384,
+            "checks": 26
+          },
+          "reversal": {
+            "hits": 326,
+            "total": 384,
+            "checks": 56
+          },
+          "drift": {
+            "hits": 250,
+            "total": 384,
+            "checks": 51
+          },
+          "echo": {
+            "hits": 348,
+            "total": 384,
+            "checks": 48
+          },
+          "noise": {
+            "hits": 361,
+            "total": 384,
+            "checks": 41
+          },
+          "reliability": {
+            "hits": 369,
+            "total": 384,
+            "checks": 34
+          },
+          "falseEvidence": {
+            "hits": 305,
+            "total": 384,
+            "checks": 43
+          }
+        },
+        "cost": {
+          "calls": 18816,
+          "tokens": 1204224,
+          "seconds": 3369,
+          "credits": 2246
+        },
+        "outcomes": {
+          "rollback": 4,
+          "reject": 6,
+          "accept": 2
+        },
+        "delay": 2,
+        "per100": 83.67746,
+        "belowLegacy": 10,
+        "belowFeedback": 2
+      }
+    },
+    "changing": {
+      "legacy": {
+        "hits": 2260,
+        "total": 2688,
+        "checks": 410,
+        "credits": 820,
+        "seconds": 1230,
+        "calls": 5376,
+        "tokens": 344064,
+        "utility": 2157.5,
+        "lottery": 0,
+        "reserved": 0,
+        "helped": 166,
+        "harmed": 43,
+        "stableLoss": 1,
+        "stableCost": 1,
+        "changes": 96,
+        "corrected": 89,
+        "byScene": {
+          "stable": {
+            "hits": 384,
+            "total": 384,
+            "checks": 4
+          },
+          "reversal": {
+            "hits": 364,
+            "total": 384,
+            "checks": 48
+          },
+          "drift": {
+            "hits": 336,
+            "total": 384,
+            "checks": 88
+          },
+          "echo": {
+            "hits": 369,
+            "total": 384,
+            "checks": 48
+          },
+          "noise": {
+            "hits": 369,
+            "total": 384,
+            "checks": 83
+          },
+          "reliability": {
+            "hits": 281,
+            "total": 384,
+            "checks": 92
+          },
+          "falseEvidence": {
+            "hits": 157,
+            "total": 384,
+            "checks": 47
+          }
+        },
+        "cost": {
+          "calls": 10752,
+          "tokens": 688128,
+          "seconds": 2460,
+          "credits": 1640
+        },
+        "outcomes": {
+          "keep": 12
+        },
+        "delay": 0.64583,
+        "per100": 80.26414,
+        "belowLegacy": 0,
+        "belowFeedback": 2
+      },
+      "random": {
+        "hits": 2166,
+        "total": 2688,
+        "checks": 672,
+        "credits": 1344,
+        "seconds": 2016,
+        "calls": 5376,
+        "tokens": 344064,
+        "utility": 1998,
+        "lottery": 0,
+        "reserved": 0,
+        "helped": 127,
+        "harmed": 61,
+        "stableLoss": 67,
+        "stableCost": 24,
+        "changes": 96,
+        "corrected": 67,
+        "byScene": {
+          "stable": {
+            "hits": 341,
+            "total": 384,
+            "checks": 96
+          },
+          "reversal": {
+            "hits": 294,
+            "total": 384,
+            "checks": 96
+          },
+          "drift": {
+            "hits": 304,
+            "total": 384,
+            "checks": 96
+          },
+          "echo": {
+            "hits": 328,
+            "total": 384,
+            "checks": 96
+          },
+          "noise": {
+            "hits": 348,
+            "total": 384,
+            "checks": 96
+          },
+          "reliability": {
+            "hits": 244,
+            "total": 384,
+            "checks": 96
+          },
+          "falseEvidence": {
+            "hits": 307,
+            "total": 384,
+            "checks": 96
+          }
+        },
+        "cost": {
+          "calls": 10752,
+          "tokens": 688128,
+          "seconds": 4032,
+          "credits": 2688
+        },
+        "outcomes": {
+          "keep": 12
+        },
+        "delay": 2.23958,
+        "per100": 74.33036,
+        "belowLegacy": 11,
+        "belowFeedback": 11
+      },
+      "feedback": {
+        "hits": 2233,
+        "total": 2688,
+        "checks": 505,
+        "credits": 1010,
+        "seconds": 1515,
+        "calls": 5376,
+        "tokens": 344064,
+        "utility": 2106.75,
+        "lottery": 178,
+        "reserved": 13,
+        "helped": 162,
+        "harmed": 58,
+        "stableLoss": 27,
+        "stableCost": 7,
+        "changes": 96,
+        "corrected": 89,
+        "byScene": {
+          "stable": {
+            "hits": 364,
+            "total": 384,
+            "checks": 28
+          },
+          "reversal": {
+            "hits": 372,
+            "total": 384,
+            "checks": 67
+          },
+          "drift": {
+            "hits": 329,
+            "total": 384,
+            "checks": 90
+          },
+          "echo": {
+            "hits": 342,
+            "total": 384,
+            "checks": 72
+          },
+          "noise": {
+            "hits": 359,
+            "total": 384,
+            "checks": 87
+          },
+          "reliability": {
+            "hits": 270,
+            "total": 384,
+            "checks": 94
+          },
+          "falseEvidence": {
+            "hits": 197,
+            "total": 384,
+            "checks": 67
+          }
+        },
+        "cost": {
+          "calls": 10752,
+          "tokens": 688128,
+          "seconds": 3021,
+          "credits": 2014
+        },
+        "outcomes": {
+          "keep": 12
+        },
+        "delay": 0.66667,
+        "per100": 78.37612,
+        "belowLegacy": 8,
+        "belowFeedback": 0
+      },
+      "selected": {
+        "hits": 2233,
+        "total": 2688,
+        "checks": 505,
+        "credits": 1010,
+        "seconds": 1515,
+        "calls": 5376,
+        "tokens": 344064,
+        "utility": 2106.75,
+        "lottery": 178,
+        "reserved": 13,
+        "helped": 162,
+        "harmed": 58,
+        "stableLoss": 27,
+        "stableCost": 7,
+        "changes": 96,
+        "corrected": 89,
+        "byScene": {
+          "stable": {
+            "hits": 364,
+            "total": 384,
+            "checks": 28
+          },
+          "reversal": {
+            "hits": 372,
+            "total": 384,
+            "checks": 67
+          },
+          "drift": {
+            "hits": 329,
+            "total": 384,
+            "checks": 90
+          },
+          "echo": {
+            "hits": 342,
+            "total": 384,
+            "checks": 72
+          },
+          "noise": {
+            "hits": 359,
+            "total": 384,
+            "checks": 87
+          },
+          "reliability": {
+            "hits": 270,
+            "total": 384,
+            "checks": 94
+          },
+          "falseEvidence": {
+            "hits": 197,
+            "total": 384,
+            "checks": 67
+          }
+        },
+        "cost": {
+          "calls": 12992,
+          "tokens": 831488,
+          "seconds": 3405,
+          "credits": 2270
+        },
+        "outcomes": {
+          "keep": 7,
+          "reject": 5
+        },
+        "delay": 0.66667,
+        "per100": 78.37612,
+        "belowLegacy": 8,
+        "belowFeedback": 0
+      },
+      "direct": {
+        "hits": 2235,
+        "total": 2688,
+        "checks": 531,
+        "credits": 1062,
+        "seconds": 1593,
+        "calls": 5376,
+        "tokens": 344064,
+        "utility": 2102.25,
+        "lottery": 178,
+        "reserved": 24,
+        "helped": 156,
+        "harmed": 59,
+        "stableLoss": 26,
+        "stableCost": 7,
+        "changes": 96,
+        "corrected": 88,
+        "byScene": {
+          "stable": {
+            "hits": 365,
+            "total": 384,
+            "checks": 28
+          },
+          "reversal": {
+            "hits": 374,
+            "total": 384,
+            "checks": 81
+          },
+          "drift": {
+            "hits": 325,
+            "total": 384,
+            "checks": 93
+          },
+          "echo": {
+            "hits": 342,
+            "total": 384,
+            "checks": 72
+          },
+          "noise": {
+            "hits": 358,
+            "total": 384,
+            "checks": 94
+          },
+          "reliability": {
+            "hits": 277,
+            "total": 384,
+            "checks": 95
+          },
+          "falseEvidence": {
+            "hits": 194,
+            "total": 384,
+            "checks": 68
+          }
+        },
+        "cost": {
+          "calls": 10752,
+          "tokens": 688128,
+          "seconds": 3099,
+          "credits": 2066
+        },
+        "outcomes": {
+          "direct": 10,
+          "keep": 2
+        },
+        "delay": 0.67708,
+        "per100": 78.20871,
+        "belowLegacy": 8,
+        "belowFeedback": 7
+      },
+      "meta": {
+        "hits": 2241,
+        "total": 2688,
+        "checks": 505,
+        "credits": 1010,
+        "seconds": 1515,
+        "calls": 5376,
+        "tokens": 344064,
+        "utility": 2114.75,
+        "lottery": 178,
+        "reserved": 13,
+        "helped": 156,
+        "harmed": 57,
+        "stableLoss": 26,
+        "stableCost": 7,
+        "changes": 96,
+        "corrected": 89,
+        "byScene": {
+          "stable": {
+            "hits": 365,
+            "total": 384,
+            "checks": 28
+          },
+          "reversal": {
+            "hits": 371,
+            "total": 384,
+            "checks": 67
+          },
+          "drift": {
+            "hits": 329,
+            "total": 384,
+            "checks": 90
+          },
+          "echo": {
+            "hits": 342,
+            "total": 384,
+            "checks": 72
+          },
+          "noise": {
+            "hits": 359,
+            "total": 384,
+            "checks": 87
+          },
+          "reliability": {
+            "hits": 278,
+            "total": 384,
+            "checks": 94
+          },
+          "falseEvidence": {
+            "hits": 197,
+            "total": 384,
+            "checks": 67
+          }
+        },
+        "cost": {
+          "calls": 15680,
+          "tokens": 1003520,
+          "seconds": 4464,
+          "credits": 2976
+        },
+        "outcomes": {
+          "reject": 9,
+          "accept": 1,
+          "keep": 2
+        },
+        "delay": 0.67708,
+        "per100": 78.67374,
+        "belowLegacy": 8,
+        "belowFeedback": 0
+      }
+    },
+    "rumor": {
+      "legacy": {
+        "hits": 2329,
+        "total": 2688,
+        "checks": 51,
+        "credits": 102,
+        "seconds": 153,
+        "calls": 5376,
+        "tokens": 344064,
+        "utility": 2316.25,
+        "lottery": 0,
+        "reserved": 0,
+        "helped": 34,
+        "harmed": 7,
+        "stableLoss": 0,
+        "stableCost": 0,
+        "changes": 96,
+        "corrected": 34,
+        "byScene": {
+          "stable": {
+            "hits": 384,
+            "total": 384,
+            "checks": 0
+          },
+          "reversal": {
+            "hits": 244,
+            "total": 384,
+            "checks": 21
+          },
+          "drift": {
+            "hits": 198,
+            "total": 384,
+            "checks": 18
+          },
+          "echo": {
+            "hits": 384,
+            "total": 384,
+            "checks": 0
+          },
+          "noise": {
+            "hits": 381,
+            "total": 384,
+            "checks": 6
+          },
+          "reliability": {
+            "hits": 384,
+            "total": 384,
+            "checks": 0
+          },
+          "falseEvidence": {
+            "hits": 354,
+            "total": 384,
+            "checks": 6
+          }
+        },
+        "cost": {
+          "calls": 10752,
+          "tokens": 688128,
+          "seconds": 282,
+          "credits": 188
+        },
+        "outcomes": {
+          "keep": 12
+        },
+        "delay": 3.39583,
+        "per100": 86.17001,
+        "belowLegacy": 0,
+        "belowFeedback": 2
+      },
+      "random": {
+        "hits": 2275,
+        "total": 2688,
+        "checks": 672,
+        "credits": 1344,
+        "seconds": 2016,
+        "calls": 5376,
+        "tokens": 344064,
+        "utility": 2107,
+        "lottery": 0,
+        "reserved": 0,
+        "helped": 89,
+        "harmed": 67,
+        "stableLoss": 67,
+        "stableCost": 24,
+        "changes": 96,
+        "corrected": 66,
+        "byScene": {
+          "stable": {
+            "hits": 341,
+            "total": 384,
+            "checks": 96
+          },
+          "reversal": {
+            "hits": 264,
+            "total": 384,
+            "checks": 96
+          },
+          "drift": {
+            "hits": 258,
+            "total": 384,
+            "checks": 96
+          },
+          "echo": {
+            "hits": 357,
+            "total": 384,
+            "checks": 96
+          },
+          "noise": {
+            "hits": 366,
+            "total": 384,
+            "checks": 96
+          },
+          "reliability": {
+            "hits": 362,
+            "total": 384,
+            "checks": 96
+          },
+          "falseEvidence": {
+            "hits": 327,
+            "total": 384,
+            "checks": 96
+          }
+        },
+        "cost": {
+          "calls": 10752,
+          "tokens": 688128,
+          "seconds": 4032,
+          "credits": 2688
+        },
+        "outcomes": {
+          "keep": 12
+        },
+        "delay": 2.45833,
+        "per100": 78.38542,
+        "belowLegacy": 12,
+        "belowFeedback": 9
+      },
+      "feedback": {
+        "hits": 2281,
+        "total": 2688,
+        "checks": 214,
+        "credits": 428,
+        "seconds": 642,
+        "calls": 5376,
+        "tokens": 344064,
+        "utility": 2227.5,
+        "lottery": 178,
+        "reserved": 0,
+        "helped": 49,
+        "harmed": 26,
+        "stableLoss": 25.5,
+        "stableCost": 6.5,
+        "changes": 96,
+        "corrected": 43,
+        "byScene": {
+          "stable": {
+            "hits": 365,
+            "total": 384,
+            "checks": 26
+          },
+          "reversal": {
+            "hits": 268,
+            "total": 384,
+            "checks": 41
+          },
+          "drift": {
+            "hits": 207,
+            "total": 384,
+            "checks": 32
+          },
+          "echo": {
+            "hits": 354,
+            "total": 384,
+            "checks": 33
+          },
+          "noise": {
+            "hits": 355,
+            "total": 384,
+            "checks": 27
+          },
+          "reliability": {
+            "hits": 377,
+            "total": 384,
+            "checks": 25
+          },
+          "falseEvidence": {
+            "hits": 355,
+            "total": 384,
+            "checks": 30
+          }
+        },
+        "cost": {
+          "calls": 10752,
+          "tokens": 688128,
+          "seconds": 1254,
+          "credits": 836
+        },
+        "outcomes": {
+          "keep": 12
+        },
+        "delay": 3.07292,
+        "per100": 82.8683,
+        "belowLegacy": 10,
+        "belowFeedback": 0
+      },
+      "selected": {
+        "hits": 2284,
+        "total": 2688,
+        "checks": 233,
+        "credits": 466,
+        "seconds": 699,
+        "calls": 5376,
+        "tokens": 344064,
+        "utility": 2225.75,
+        "lottery": 178,
+        "reserved": 1,
+        "helped": 54,
+        "harmed": 30,
+        "stableLoss": 25.5,
+        "stableCost": 6.5,
+        "changes": 96,
+        "corrected": 47,
+        "byScene": {
+          "stable": {
+            "hits": 365,
+            "total": 384,
+            "checks": 26
+          },
+          "reversal": {
+            "hits": 274,
+            "total": 384,
+            "checks": 42
+          },
+          "drift": {
+            "hits": 220,
+            "total": 384,
+            "checks": 37
+          },
+          "echo": {
+            "hits": 354,
+            "total": 384,
+            "checks": 36
+          },
+          "noise": {
+            "hits": 352,
+            "total": 384,
+            "checks": 33
+          },
+          "reliability": {
+            "hits": 377,
+            "total": 384,
+            "checks": 26
+          },
+          "falseEvidence": {
+            "hits": 342,
+            "total": 384,
+            "checks": 33
+          }
+        },
+        "cost": {
+          "calls": 13440,
+          "tokens": 860160,
+          "seconds": 1359,
+          "credits": 906
+        },
+        "outcomes": {
+          "wait": 7,
+          "reject": 4,
+          "accept": 1
+        },
+        "delay": 2.875,
+        "per100": 82.8032,
+        "belowLegacy": 10,
+        "belowFeedback": 1
+      },
+      "direct": {
+        "hits": 2295,
+        "total": 2688,
+        "checks": 421,
+        "credits": 842,
+        "seconds": 1263,
+        "calls": 5376,
+        "tokens": 344064,
+        "utility": 2189.75,
+        "lottery": 178,
+        "reserved": 4,
+        "helped": 100,
+        "harmed": 70,
+        "stableLoss": 25.5,
+        "stableCost": 6.5,
+        "changes": 96,
+        "corrected": 83,
+        "byScene": {
+          "stable": {
+            "hits": 365,
+            "total": 384,
+            "checks": 26
+          },
+          "reversal": {
+            "hits": 371,
+            "total": 384,
+            "checks": 67
+          },
+          "drift": {
+            "hits": 284,
+            "total": 384,
+            "checks": 69
+          },
+          "echo": {
+            "hits": 348,
+            "total": 384,
+            "checks": 60
+          },
+          "noise": {
+            "hits": 358,
+            "total": 384,
+            "checks": 82
+          },
+          "reliability": {
+            "hits": 372,
+            "total": 384,
+            "checks": 50
+          },
+          "falseEvidence": {
+            "hits": 197,
+            "total": 384,
+            "checks": 67
+          }
+        },
+        "cost": {
+          "calls": 10752,
+          "tokens": 688128,
+          "seconds": 1875,
+          "credits": 1250
+        },
+        "outcomes": {
+          "direct": 12
+        },
+        "delay": 1.125,
+        "per100": 81.46391,
+        "belowLegacy": 10,
+        "belowFeedback": 7
+      },
+      "meta": {
+        "hits": 2287,
+        "total": 2688,
+        "checks": 270,
+        "credits": 540,
+        "seconds": 810,
+        "calls": 5376,
+        "tokens": 344064,
+        "utility": 2219.5,
+        "lottery": 178,
+        "reserved": 1,
+        "helped": 66,
+        "harmed": 40,
+        "stableLoss": 25.5,
+        "stableCost": 6.5,
+        "changes": 96,
+        "corrected": 55,
+        "byScene": {
+          "stable": {
+            "hits": 365,
+            "total": 384,
+            "checks": 26
+          },
+          "reversal": {
+            "hits": 301,
+            "total": 384,
+            "checks": 49
+          },
+          "drift": {
+            "hits": 228,
+            "total": 384,
+            "checks": 43
+          },
+          "echo": {
+            "hits": 354,
+            "total": 384,
+            "checks": 40
+          },
+          "noise": {
+            "hits": 357,
+            "total": 384,
+            "checks": 41
+          },
+          "reliability": {
+            "hits": 372,
+            "total": 384,
+            "checks": 30
+          },
+          "falseEvidence": {
+            "hits": 310,
+            "total": 384,
+            "checks": 41
+          }
+        },
+        "cost": {
+          "calls": 18368,
+          "tokens": 1175552,
+          "seconds": 2721,
+          "credits": 1814
+        },
+        "outcomes": {
+          "rollback": 2,
+          "reject": 7,
+          "accept": 3
+        },
+        "delay": 2.48958,
+        "per100": 82.57068,
+        "belowLegacy": 11,
+        "belowFeedback": 2
+      }
+    }
+  },
+  "primary": {
+    "difference": -0.12711,
+    "wins": 2,
+    "ties": 8,
+    "supported": false
+  }
+}

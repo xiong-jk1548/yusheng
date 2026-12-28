@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>余生 · 人工盲测</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/blind.css" />
+    <script src="/blind.js" type="module"></script>
+  </head>
+  <body>
+    <main class="wrap">
+      <header><span>余生　/　认知的童年</span><span>V2.3　·　本机记录</span></header>
+      <section class="review-intro">
+        <div>
+          <span class="eyebrow" id="phase">准备</span>
+          <h1>人工盲测</h1>
+          <p id="hint"></p>
+        </div>
+        <span id="counter"></span>
+      </section>
+      <div id="progress"></div>
+      <section class="panel" id="setup" hidden>
+        <h2>记录会话条件</h2>
+        <p>
+          请关闭个性化和历史引用，使用全新临时会话。两段使用相同产品、模式和可选模型，分别开新会话。不要转发本页面、研究背景、截图或上一段的决策。
+        </p>
+        <form id="setup-form">
+          <label
+            >方案<select id="track">
+              <option value="pilot">完整小样 · 8 次行动 + 1 次提议</option>
+              <option value="actions">只做行动 · 8 次</option>
+              <option value="proposal">只做提议 · 1 次</option>
+              <option value="window">独立实验 · 自拟复核区间</option>
+              <option value="child">童年小样 · 五个新会话</option>
+              <option value="extended">扩展对照 · 23 个新会话</option>
+            </select></label
+          >
+          <label>产品<input id="product" maxlength="256" required placeholder="填写产品名称" /></label>
+          <label
+            >可见模型标识<input id="model" maxlength="256" required placeholder="不可见时填未知"
+          /></label>
+          <label
+            >模式与设置<input id="mode" maxlength="256" required placeholder="记录个性化、工具等设置"
+          /></label>
+          <label
+            >匿名会话代号<input id="sessions" maxlength="256" required placeholder="例如 S01、S02"
+          /></label>
+          <button class="go">生成第一份输入</button>
+        </form>
+      </section>
+      <section class="panel" id="turn" hidden>
+        <div class="topline">
+          <h2>只转发下框原文</h2>
+          <button id="copy">复制输入</button>
+        </div>
+        <textarea id="packet" aria-label="可见输入" readonly></textarea>
+        <h2>原样粘贴完整回答</h2>
+        <p>包括无效输出。请勿改写或重新生成。程序会保留本次原文，提交后无法撤回。</p>
+        <textarea
+          id="raw"
+          aria-label="模型回答"
+          spellcheck="false"
+          placeholder="在这里粘贴模型的第一份回答"
+        ></textarea>
+        <label
+          >异常或人为介入说明（选填，填写即终止本批）<input
+            id="note"
+            maxlength="1024"
+            placeholder="例如会话混用、拒答、人工提示"
+        /></label>
+        <button id="send" class="go">封存本轮并继续</button>
+      </section>
+      <section class="panel" id="closed" hidden>
+        <h2 id="outcome"></h2>
+        <button id="score" class="go">打开独立评分</button>
+        <p id="summary"></p>
+        <pre id="grade"></pre>
+      </section>
+      <p id="error" role="alert"></p>
+      <footer>不连接外部模型 · 不保存密钥 · 不要粘贴私人内容 · 刷新可恢复进度</footer>
+    </main>
+  </body>
+</html>

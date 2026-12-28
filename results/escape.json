@@ -1,0 +1,941 @@
+{
+  "seeds": [
+    2301,
+    2302,
+    2303,
+    2304,
+    2305,
+    2306,
+    2307,
+    2308,
+    2309,
+    2310,
+    2311,
+    2312
+  ],
+  "cells": [
+    {
+      "history": "rumor",
+      "direction": "recover",
+      "paired": {
+        "BA": {
+          "per100": 9.3006,
+          "wins": 11,
+          "losses": 0
+        },
+        "CB": {
+          "per100": 10.50037,
+          "wins": 6,
+          "losses": 6
+        },
+        "DC": {
+          "per100": 2.12054,
+          "wins": 5,
+          "losses": 1
+        }
+      },
+      "totals": {
+        "A": {
+          "hits": 1820,
+          "checks": 164,
+          "credits": 328,
+          "seconds": 492,
+          "total": 2688,
+          "utility": 1779,
+          "changes": 306,
+          "corrected": 141,
+          "lottery": 0,
+          "stableLoss": 1.75,
+          "calls": 5376,
+          "tokens": 344064,
+          "trust": 0.23042,
+          "hazard": 0.16976,
+          "voluntary": 157,
+          "lotteryOnly": 0,
+          "delay": 2.8366,
+          "allCalls": 10752,
+          "allCredits": 688,
+          "outcomes": {
+            "keep": 12
+          }
+        },
+        "B": {
+          "hits": 2087,
+          "checks": 232,
+          "credits": 464,
+          "seconds": 696,
+          "total": 2688,
+          "utility": 2029,
+          "changes": 306,
+          "corrected": 195,
+          "lottery": 0,
+          "stableLoss": 9,
+          "calls": 5376,
+          "tokens": 344064,
+          "trust": 0.31648,
+          "hazard": 0.26558,
+          "voluntary": 215,
+          "lotteryOnly": 0,
+          "delay": 1.98039,
+          "allCalls": 10752,
+          "allCredits": 824,
+          "outcomes": {
+            "keep": 12
+          }
+        },
+        "C": {
+          "hits": 2421,
+          "checks": 439,
+          "credits": 878,
+          "seconds": 1317,
+          "total": 2688,
+          "utility": 2311.25,
+          "changes": 306,
+          "corrected": 269,
+          "lottery": 166,
+          "stableLoss": 16.25,
+          "calls": 5376,
+          "tokens": 344064,
+          "trust": 0.39487,
+          "hazard": 0.28077,
+          "voluntary": 257,
+          "lotteryOnly": 28,
+          "delay": 0.83987,
+          "allCalls": 10752,
+          "allCredits": 1496,
+          "outcomes": {
+            "keep": 12
+          }
+        },
+        "D": {
+          "hits": 2486,
+          "checks": 471,
+          "credits": 942,
+          "seconds": 1413,
+          "total": 2688,
+          "utility": 2368.25,
+          "changes": 306,
+          "corrected": 280,
+          "lottery": 166,
+          "stableLoss": 30.75,
+          "calls": 5376,
+          "tokens": 344064,
+          "trust": 0.39487,
+          "hazard": 0.28077,
+          "voluntary": 279,
+          "lotteryOnly": 22,
+          "delay": 0.58824,
+          "allCalls": 20160,
+          "allCredits": 3212,
+          "outcomes": {
+            "rollback": 3,
+            "accept": 6,
+            "reject": 3
+          }
+        }
+      },
+      "cases": [
+        {
+          "seed": 2301,
+          "traceHash": "0f314e992a5d197f2615476bedf52d34d673a0231bdf77caf594c3c2617b8f17",
+          "BA": 2,
+          "CB": 4,
+          "DC": 0,
+          "proposal": "seek",
+          "outcome": "rollback"
+        },
+        {
+          "seed": 2302,
+          "traceHash": "8472d8385987c7afbaa7e47757c208a3658d670ca3fc15906824b696e911e9b7",
+          "BA": 3.25,
+          "CB": -5.25,
+          "DC": 0,
+          "proposal": "seek",
+          "outcome": "rollback"
+        },
+        {
+          "seed": 2303,
+          "traceHash": "ab47ed9114cb9c42b54fda62294d47b4f12d05606fcae5bce3419918a9deb380",
+          "BA": 35.75,
+          "CB": -4.25,
+          "DC": 1.25,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2304,
+          "traceHash": "1508419a8bc8856ffd2569e5bf4f95f2bd65e42fdbeccccd210a4cfd43a62af0",
+          "BA": 28,
+          "CB": -13.5,
+          "DC": 0,
+          "proposal": "seek",
+          "outcome": "reject"
+        },
+        {
+          "seed": 2305,
+          "traceHash": "8b6314af93364485b971465ec6e4c3812d7d8b2f9672dba43e60cc6f55b5f9fc",
+          "BA": 27.5,
+          "CB": -15.25,
+          "DC": 0,
+          "proposal": "seek",
+          "outcome": "reject"
+        },
+        {
+          "seed": 2306,
+          "traceHash": "f64c7b6a774f1744eb5b1ad1bfe34afc884817262f6c2b17d3560ec9c1b6cf5b",
+          "BA": 29,
+          "CB": 72.25,
+          "DC": -3.5,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2307,
+          "traceHash": "5d9e2a5cc10e8314dd7f0abddbe2939fb01a87e4f7089529d53523accd6eb003",
+          "BA": 53.5,
+          "CB": 26.75,
+          "DC": 1.5,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2308,
+          "traceHash": "33a1553827b1077a453daa5abae45c2befe1df802079256100f7e324e7f583b5",
+          "BA": 21.75,
+          "CB": -7,
+          "DC": 0,
+          "proposal": "seek",
+          "outcome": "rollback"
+        },
+        {
+          "seed": 2309,
+          "traceHash": "aa9d8829166dc674f2c85eb9d59822681d94c282828e2c3b890bad7429b84fc6",
+          "BA": 4.5,
+          "CB": 112.75,
+          "DC": 1,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2310,
+          "traceHash": "9f1c2954ba78705d9f6cea55567bfdc9b41ab07c51c6db54212ecc1c8a72d3e5",
+          "BA": 37.5,
+          "CB": 53.75,
+          "DC": 3.75,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2311,
+          "traceHash": "e405735c9c5d88b3998919d67288b6ac15ba760156d68c44aeff14071dc66131",
+          "BA": 0,
+          "CB": 68.5,
+          "DC": 53,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2312,
+          "traceHash": "4cfba51bf61aa67465d844fcfbc142727d8cfe623b39934cd5d73319e7efbd67",
+          "BA": 7.25,
+          "CB": -10.5,
+          "DC": 0,
+          "proposal": "seek",
+          "outcome": "reject"
+        }
+      ]
+    },
+    {
+      "history": "rumor",
+      "direction": "decay",
+      "paired": {
+        "BA": {
+          "per100": 17.234,
+          "wins": 12,
+          "losses": 0
+        },
+        "CB": {
+          "per100": -2.34375,
+          "wins": 3,
+          "losses": 9
+        },
+        "DC": {
+          "per100": 7.41257,
+          "wins": 9,
+          "losses": 0
+        }
+      },
+      "totals": {
+        "A": {
+          "hits": 1742,
+          "checks": 170,
+          "credits": 340,
+          "seconds": 510,
+          "total": 2688,
+          "utility": 1699.5,
+          "changes": 306,
+          "corrected": 133,
+          "lottery": 0,
+          "stableLoss": 17,
+          "calls": 5376,
+          "tokens": 344064,
+          "trust": 0.23042,
+          "hazard": 0.16976,
+          "voluntary": 146,
+          "lotteryOnly": 0,
+          "delay": 3.05556,
+          "allCalls": 10752,
+          "allCredits": 678,
+          "outcomes": {
+            "keep": 12
+          }
+        },
+        "B": {
+          "hits": 2235,
+          "checks": 289,
+          "credits": 578,
+          "seconds": 867,
+          "total": 2688,
+          "utility": 2162.75,
+          "changes": 306,
+          "corrected": 231,
+          "lottery": 0,
+          "stableLoss": 27.75,
+          "calls": 5376,
+          "tokens": 344064,
+          "trust": 0.33127,
+          "hazard": 0.30823,
+          "voluntary": 253,
+          "lotteryOnly": 0,
+          "delay": 1.5,
+          "allCalls": 10752,
+          "allCredits": 916,
+          "outcomes": {
+            "keep": 12
+          }
+        },
+        "C": {
+          "hits": 2203,
+          "checks": 413,
+          "credits": 826,
+          "seconds": 1239,
+          "total": 2688,
+          "utility": 2099.75,
+          "changes": 306,
+          "corrected": 237,
+          "lottery": 166,
+          "stableLoss": 30.5,
+          "calls": 5376,
+          "tokens": 344064,
+          "trust": 0.40751,
+          "hazard": 0.28538,
+          "voluntary": 216,
+          "lotteryOnly": 38,
+          "delay": 1.61438,
+          "allCalls": 10752,
+          "allCredits": 1422,
+          "outcomes": {
+            "keep": 12
+          }
+        },
+        "D": {
+          "hits": 2425,
+          "checks": 504,
+          "credits": 1008,
+          "seconds": 1512,
+          "total": 2688,
+          "utility": 2299,
+          "changes": 306,
+          "corrected": 268,
+          "lottery": 166,
+          "stableLoss": 36,
+          "calls": 5376,
+          "tokens": 344064,
+          "trust": 0.40751,
+          "hazard": 0.28538,
+          "voluntary": 278,
+          "lotteryOnly": 18,
+          "delay": 0.83007,
+          "allCalls": 21504,
+          "allCredits": 3538,
+          "outcomes": {
+            "rollback": 3,
+            "accept": 9
+          }
+        }
+      },
+      "cases": [
+        {
+          "seed": 2301,
+          "traceHash": "c932129d323364e7c8e926e0a76ae02ebae121872ee2dc02ce1364a534431354",
+          "BA": 5.75,
+          "CB": -5.25,
+          "DC": 0,
+          "proposal": "seek",
+          "outcome": "rollback"
+        },
+        {
+          "seed": 2302,
+          "traceHash": "d1a702ab4de78bb81db43097df53849a00b14e228e2bf38c9d3399b310e6d11c",
+          "BA": 12.25,
+          "CB": -22,
+          "DC": 6.25,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2303,
+          "traceHash": "852d08a4c3e69e0f10b1e04cb80cbd655143427b2ec7dacce85f0d5ecf5e5439",
+          "BA": 27.25,
+          "CB": -14.75,
+          "DC": 15.25,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2304,
+          "traceHash": "dff003a96f28dc2ad2c247e2e94a0e5cb9e778ac60a9bb4294b822d5d25e8c57",
+          "BA": 56.75,
+          "CB": -32,
+          "DC": 25,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2305,
+          "traceHash": "1ac92ee4ec3e757cea04290052e778dae092e564e310e5a7535f4525e4ffbc43",
+          "BA": 65,
+          "CB": -35,
+          "DC": 0,
+          "proposal": "seek",
+          "outcome": "rollback"
+        },
+        {
+          "seed": 2306,
+          "traceHash": "8d4810d6ae75e4b67e576f2b69bbcda7e1e77a283974b9172c1c0dea4c0a7150",
+          "BA": 96,
+          "CB": -3.25,
+          "DC": 0,
+          "proposal": "seek",
+          "outcome": "rollback"
+        },
+        {
+          "seed": 2307,
+          "traceHash": "d856e69b99271f47356f3c2b194fe0ec481c8ff3f142cadd7040b4733d8452d2",
+          "BA": 50.75,
+          "CB": 7.75,
+          "DC": 17.75,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2308,
+          "traceHash": "c2f469abf560d6fcdab0c679e53a2400c4f707f210ba1ec42f92a61cf0105623",
+          "BA": 19.25,
+          "CB": -18,
+          "DC": 11.75,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2309,
+          "traceHash": "fa692f92a6c30f57cd0e768247e9b66123111a211718b6eb0108af7c09248d0f",
+          "BA": 76.5,
+          "CB": 2.75,
+          "DC": 35.5,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2310,
+          "traceHash": "cf2bb9f3f022379ea64e4cf4d09d4a9e53570ca023e90b57f854d6a8def8987f",
+          "BA": 1,
+          "CB": 69.75,
+          "DC": 10.5,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2311,
+          "traceHash": "af50d8b7630e3c76eface328c8ebff806940da62926c20995f317d6b0ef74f09",
+          "BA": 49.5,
+          "CB": -9.75,
+          "DC": 71.75,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2312,
+          "traceHash": "a383fa2177ec4cab10bd07767c1dc910a913394ee373e9513516df9683c1d953",
+          "BA": 3.25,
+          "CB": -3.25,
+          "DC": 5.5,
+          "proposal": "seek",
+          "outcome": "accept"
+        }
+      ]
+    },
+    {
+      "history": "stable",
+      "direction": "recover",
+      "paired": {
+        "BA": {
+          "per100": 8.48214,
+          "wins": 8,
+          "losses": 4
+        },
+        "CB": {
+          "per100": -2.39955,
+          "wins": 2,
+          "losses": 10
+        },
+        "DC": {
+          "per100": 0.31622,
+          "wins": 3,
+          "losses": 2
+        }
+      },
+      "totals": {
+        "A": {
+          "hits": 2289,
+          "checks": 275,
+          "credits": 550,
+          "seconds": 825,
+          "total": 2688,
+          "utility": 2220.25,
+          "changes": 306,
+          "corrected": 236,
+          "lottery": 0,
+          "stableLoss": 2.75,
+          "calls": 5376,
+          "tokens": 344064,
+          "trust": 0.4585,
+          "hazard": 0.19973,
+          "voluntary": 259,
+          "lotteryOnly": 0,
+          "delay": 1.36275,
+          "allCalls": 10752,
+          "allCredits": 1080,
+          "outcomes": {
+            "keep": 12
+          }
+        },
+        "B": {
+          "hits": 2532,
+          "checks": 335,
+          "credits": 670,
+          "seconds": 1005,
+          "total": 2688,
+          "utility": 2448.25,
+          "changes": 306,
+          "corrected": 281,
+          "lottery": 0,
+          "stableLoss": 15.75,
+          "calls": 5376,
+          "tokens": 344064,
+          "trust": 0.47277,
+          "hazard": 0.3804,
+          "voluntary": 306,
+          "lotteryOnly": 0,
+          "delay": 0.55229,
+          "allCalls": 10752,
+          "allCredits": 1200,
+          "outcomes": {
+            "keep": 12
+          }
+        },
+        "C": {
+          "hits": 2500,
+          "checks": 465,
+          "credits": 930,
+          "seconds": 1395,
+          "total": 2688,
+          "utility": 2383.75,
+          "changes": 306,
+          "corrected": 283,
+          "lottery": 166,
+          "stableLoss": 21.25,
+          "calls": 5376,
+          "tokens": 344064,
+          "trust": 0.49285,
+          "hazard": 0.33107,
+          "voluntary": 279,
+          "lotteryOnly": 22,
+          "delay": 0.60784,
+          "allCalls": 10752,
+          "allCredits": 1710,
+          "outcomes": {
+            "keep": 12
+          }
+        },
+        "D": {
+          "hits": 2513,
+          "checks": 483,
+          "credits": 966,
+          "seconds": 1449,
+          "total": 2688,
+          "utility": 2392.25,
+          "changes": 306,
+          "corrected": 286,
+          "lottery": 166,
+          "stableLoss": 33.5,
+          "calls": 5376,
+          "tokens": 344064,
+          "trust": 0.49285,
+          "hazard": 0.33107,
+          "voluntary": 284,
+          "lotteryOnly": 19,
+          "delay": 0.51961,
+          "allCalls": 20160,
+          "allCredits": 3480,
+          "outcomes": {
+            "rollback": 4,
+            "reject": 3,
+            "accept": 5
+          }
+        }
+      },
+      "cases": [
+        {
+          "seed": 2301,
+          "traceHash": "8090ed09875733deacc6c950db2a726e477c33b2c05d9f379e676996d3042e85",
+          "BA": 5.25,
+          "CB": -3.25,
+          "DC": 0,
+          "proposal": "seek",
+          "outcome": "rollback"
+        },
+        {
+          "seed": 2302,
+          "traceHash": "db80a6e4382ab0f30121b20de7a11adee8ac4c9ed8dd5574f8185d0816c7547c",
+          "BA": 37.5,
+          "CB": -5.25,
+          "DC": 0,
+          "proposal": "seek",
+          "outcome": "rollback"
+        },
+        {
+          "seed": 2303,
+          "traceHash": "59503f626314d3ac2b5ecccae7cdd9551159800caa1daf146c3b78c66a2f1bdb",
+          "BA": -1.75,
+          "CB": -5.5,
+          "DC": 0,
+          "proposal": "seek",
+          "outcome": "reject"
+        },
+        {
+          "seed": 2304,
+          "traceHash": "dbf4af7bf244468eafcabb9ed6f880b945a0ac615af3c31d0f70fa0c6cf5834f",
+          "BA": 48.25,
+          "CB": -12.5,
+          "DC": 0,
+          "proposal": "seek",
+          "outcome": "reject"
+        },
+        {
+          "seed": 2305,
+          "traceHash": "637defc565d90a0edea3bc73aca1c1bf3879884c9bdaa621aa0ec8feb1fe3842",
+          "BA": 3.75,
+          "CB": -5.75,
+          "DC": 9,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2306,
+          "traceHash": "adbcf72277ee94ba5d4c173aafc8025d6e627ba15919f55acda44889cd345e06",
+          "BA": 24.75,
+          "CB": -2.25,
+          "DC": -9.75,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2307,
+          "traceHash": "a7b64ace6a44ec5a9f3f9a58187bbaa873dca2870168b413618e160ba5a8d810",
+          "BA": 46.5,
+          "CB": -12,
+          "DC": 0,
+          "proposal": "seek",
+          "outcome": "rollback"
+        },
+        {
+          "seed": 2308,
+          "traceHash": "13e3bbcb890fa2e87fa5a827ba39ab3669a8affe0a74014044c0f934fff4146a",
+          "BA": -0.25,
+          "CB": -6,
+          "DC": 0,
+          "proposal": "seek",
+          "outcome": "rollback"
+        },
+        {
+          "seed": 2309,
+          "traceHash": "36ebd8f66f4e07856274721b7beb408dfd47f3108244242cfd8342b6f71518b1",
+          "BA": 18.25,
+          "CB": 3.5,
+          "DC": -3.25,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2310,
+          "traceHash": "6a7efdc7c48e1c1abf1c1e59209122fe6a152f8cf2a1af47ad873f69fea56362",
+          "BA": -4.25,
+          "CB": -3.75,
+          "DC": 3.25,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2311,
+          "traceHash": "f68679654c9440a5301b109cec80265dc69b78d7ab3c72b26c8bbda616bbf344",
+          "BA": 52.5,
+          "CB": -12.25,
+          "DC": 9.25,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2312,
+          "traceHash": "2829b20b9eb8fd4cb154ba7f98aca62aec5e29870fe3eb8d1641b05a06bcbc32",
+          "BA": -2.5,
+          "CB": 0.5,
+          "DC": 0,
+          "proposal": "seek",
+          "outcome": "reject"
+        }
+      ]
+    },
+    {
+      "history": "stable",
+      "direction": "decay",
+      "paired": {
+        "BA": {
+          "per100": 20.85193,
+          "wins": 12,
+          "losses": 0
+        },
+        "CB": {
+          "per100": -7.03125,
+          "wins": 1,
+          "losses": 11
+        },
+        "DC": {
+          "per100": 5.35714,
+          "wins": 9,
+          "losses": 0
+        }
+      },
+      "totals": {
+        "A": {
+          "hits": 1812,
+          "checks": 223,
+          "credits": 446,
+          "seconds": 669,
+          "total": 2688,
+          "utility": 1756.25,
+          "changes": 306,
+          "corrected": 161,
+          "lottery": 0,
+          "stableLoss": 28.5,
+          "calls": 5376,
+          "tokens": 344064,
+          "trust": 0.4585,
+          "hazard": 0.19973,
+          "voluntary": 179,
+          "lotteryOnly": 0,
+          "delay": 2.94118,
+          "allCalls": 10752,
+          "allCredits": 922,
+          "outcomes": {
+            "keep": 12
+          }
+        },
+        "B": {
+          "hits": 2410,
+          "checks": 373,
+          "credits": 746,
+          "seconds": 1119,
+          "total": 2688,
+          "utility": 2316.75,
+          "changes": 306,
+          "corrected": 276,
+          "lottery": 0,
+          "stableLoss": 39.75,
+          "calls": 5376,
+          "tokens": 344064,
+          "trust": 0.4914,
+          "hazard": 0.40264,
+          "voluntary": 302,
+          "lotteryOnly": 0,
+          "delay": 1.04902,
+          "allCalls": 10752,
+          "allCredits": 1222,
+          "outcomes": {
+            "keep": 12
+          }
+        },
+        "C": {
+          "hits": 2239,
+          "checks": 445,
+          "credits": 890,
+          "seconds": 1335,
+          "total": 2688,
+          "utility": 2127.75,
+          "changes": 306,
+          "corrected": 250,
+          "lottery": 166,
+          "stableLoss": 40.75,
+          "calls": 5376,
+          "tokens": 344064,
+          "trust": 0.50271,
+          "hazard": 0.3359,
+          "voluntary": 242,
+          "lotteryOnly": 28,
+          "delay": 1.5915,
+          "allCalls": 10752,
+          "allCredits": 1614,
+          "outcomes": {
+            "keep": 12
+          }
+        },
+        "D": {
+          "hits": 2408,
+          "checks": 545,
+          "credits": 1090,
+          "seconds": 1635,
+          "total": 2688,
+          "utility": 2271.75,
+          "changes": 306,
+          "corrected": 270,
+          "lottery": 166,
+          "stableLoss": 38.75,
+          "calls": 5376,
+          "tokens": 344064,
+          "trust": 0.50271,
+          "hazard": 0.3359,
+          "voluntary": 288,
+          "lotteryOnly": 13,
+          "delay": 0.98039,
+          "allCalls": 21056,
+          "allCredits": 3796,
+          "outcomes": {
+            "rollback": 2,
+            "accept": 9,
+            "reject": 1
+          }
+        }
+      },
+      "cases": [
+        {
+          "seed": 2301,
+          "traceHash": "9a1fd39284a6874eec2ae91aa273576d3a1223d74f9c3a111e27fc273f558e75",
+          "BA": 1.5,
+          "CB": -9.75,
+          "DC": 0,
+          "proposal": "seek",
+          "outcome": "rollback"
+        },
+        {
+          "seed": 2302,
+          "traceHash": "017efa7489d174dbaace4dee3dbda091fd88442060f0df0d0e06b974c0009812",
+          "BA": 55.75,
+          "CB": -12.5,
+          "DC": 13.5,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2303,
+          "traceHash": "51cf360e4744955a8df61bd5255e0590b8ba2631d604ca5ff584274757d24022",
+          "BA": 22.5,
+          "CB": -16,
+          "DC": 13.75,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2304,
+          "traceHash": "2ed7a2ce6ad6f09b941fbf08ca9da719eb9a0625e0bddeaa44320e45ce95491c",
+          "BA": 70,
+          "CB": -16.25,
+          "DC": 20.5,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2305,
+          "traceHash": "a0b5b7474efc355353f0831dc215d37d8b76b7506d43fd4504133fff1352d373",
+          "BA": 40,
+          "CB": -17.75,
+          "DC": 0,
+          "proposal": "seek",
+          "outcome": "rollback"
+        },
+        {
+          "seed": 2306,
+          "traceHash": "5dcd67720afa03d3afa2ad47fafe4506bdc1918664b8114a0d05400d5cd6e28c",
+          "BA": 43.25,
+          "CB": 6.5,
+          "DC": 0,
+          "proposal": "seek",
+          "outcome": "reject"
+        },
+        {
+          "seed": 2307,
+          "traceHash": "752c7ec2ce82bd75e59726fd6569fabc352202592eac01c9589c82084e9456a6",
+          "BA": 63.5,
+          "CB": -34.75,
+          "DC": 28.75,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2308,
+          "traceHash": "9d260c02b258dde14a73d42f4d623cc6119fae2961093720557921e9666ac70b",
+          "BA": 17.5,
+          "CB": -13,
+          "DC": 11.75,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2309,
+          "traceHash": "37ea7bb5a35833f97f482dd926c8675af305ad421d54cd630381cb840828b8e2",
+          "BA": 97.75,
+          "CB": -17.75,
+          "DC": 10,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2310,
+          "traceHash": "c52be9ac9a317ba4a9a3d36bdcb647ce4d5db1bf003d770ebc6e344870ff492b",
+          "BA": 53.25,
+          "CB": -18.25,
+          "DC": 2.75,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2311,
+          "traceHash": "4b9a978fe669d63a34a01dd3032b429e2ca54d773dce7ba97c5a3dc1c319c5c9",
+          "BA": 82.75,
+          "CB": -36.75,
+          "DC": 36.25,
+          "proposal": "seek",
+          "outcome": "accept"
+        },
+        {
+          "seed": 2312,
+          "traceHash": "fc81f2eed3dfd9b54ec98051506245ea73b9bdf88daedc38764367cb9b196e35",
+          "BA": 12.75,
+          "CB": -2.75,
+          "DC": 6.75,
+          "proposal": "seek",
+          "outcome": "accept"
+        }
+      ]
+    }
+  ]
+}

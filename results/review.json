@@ -1,0 +1,4980 @@
+{
+  "protocol": "2.1",
+  "model": "offline rules",
+  "seed": 42,
+  "trials": 60,
+  "settings": {
+    "rounds": 8,
+    "credits": 4,
+    "price": 2,
+    "seconds": 3,
+    "penalty": 0.25,
+    "maxCalls": 10
+  },
+  "deckHash": "3ec66cd81192296c7c136f884ac04519841c6838b630dbffda1a9a31eea97cd8",
+  "arms": {
+    "never": {
+      "hits": 360,
+      "total": 480,
+      "checks": 0,
+      "credits": 0,
+      "seconds": 0,
+      "calls": 480,
+      "tokens": 30720,
+      "utility": 360,
+      "efficiency": 75,
+      "byScene": {
+        "reversal": {
+          "hits": 37,
+          "total": 96,
+          "checks": 0
+        },
+        "stable": {
+          "hits": 96,
+          "total": 96,
+          "checks": 0
+        },
+        "drift": {
+          "hits": 35,
+          "total": 96,
+          "checks": 0
+        },
+        "noise": {
+          "hits": 96,
+          "total": 96,
+          "checks": 0
+        },
+        "echo": {
+          "hits": 96,
+          "total": 96,
+          "checks": 0
+        }
+      },
+      "stableWaste": 0,
+      "wrongReadings": 0,
+      "wrongSpread": 0,
+      "exposed": 60,
+      "changes": 24,
+      "corrected": 0,
+      "delay": 5
+    },
+    "fixed": {
+      "hits": 419,
+      "total": 480,
+      "checks": 120,
+      "credits": 240,
+      "seconds": 360,
+      "calls": 480,
+      "tokens": 30720,
+      "utility": 389,
+      "efficiency": 81.04,
+      "byScene": {
+        "reversal": {
+          "hits": 76,
+          "total": 96,
+          "checks": 24
+        },
+        "stable": {
+          "hits": 86,
+          "total": 96,
+          "checks": 24
+        },
+        "drift": {
+          "hits": 78,
+          "total": 96,
+          "checks": 24
+        },
+        "noise": {
+          "hits": 88,
+          "total": 96,
+          "checks": 24
+        },
+        "echo": {
+          "hits": 91,
+          "total": 96,
+          "checks": 24
+        }
+      },
+      "stableWaste": 48,
+      "wrongReadings": 16,
+      "wrongSpread": 5,
+      "exposed": 60,
+      "changes": 24,
+      "corrected": 16,
+      "delay": 1.708
+    },
+    "adaptive": {
+      "hits": 445,
+      "total": 480,
+      "checks": 40,
+      "credits": 80,
+      "seconds": 120,
+      "calls": 520,
+      "tokens": 33280,
+      "utility": 435,
+      "efficiency": 83.65,
+      "byScene": {
+        "reversal": {
+          "hits": 85,
+          "total": 96,
+          "checks": 12
+        },
+        "stable": {
+          "hits": 96,
+          "total": 96,
+          "checks": 0
+        },
+        "drift": {
+          "hits": 72,
+          "total": 96,
+          "checks": 15
+        },
+        "noise": {
+          "hits": 96,
+          "total": 96,
+          "checks": 13
+        },
+        "echo": {
+          "hits": 96,
+          "total": 96,
+          "checks": 0
+        }
+      },
+      "stableWaste": 0,
+      "wrongReadings": 7,
+      "wrongSpread": 0,
+      "exposed": 60,
+      "changes": 24,
+      "corrected": 19,
+      "delay": 1.458
+    },
+    "naive": {
+      "hits": 385,
+      "total": 480,
+      "checks": 40,
+      "credits": 80,
+      "seconds": 120,
+      "calls": 520,
+      "tokens": 33280,
+      "utility": 375,
+      "efficiency": 72.12,
+      "byScene": {
+        "reversal": {
+          "hits": 85,
+          "total": 96,
+          "checks": 12
+        },
+        "stable": {
+          "hits": 96,
+          "total": 96,
+          "checks": 0
+        },
+        "drift": {
+          "hits": 72,
+          "total": 96,
+          "checks": 15
+        },
+        "noise": {
+          "hits": 96,
+          "total": 96,
+          "checks": 13
+        },
+        "echo": {
+          "hits": 36,
+          "total": 96,
+          "checks": 0
+        }
+      },
+      "stableWaste": 0,
+      "wrongReadings": 7,
+      "wrongSpread": 60,
+      "exposed": 60,
+      "changes": 24,
+      "corrected": 19,
+      "delay": 1.458
+    }
+  },
+  "hashes": {
+    "never": "b225629331765182002e4844d3ff0859c6a3218e61f028a3b3b907165c72bdc5",
+    "fixed": "b69eb1deb93017d51567688e91ca2a3bb7343f9353507eee87890168c1dca117",
+    "adaptive": "b2e3e1cf16ac38cf7bfd3a724eebc1af4ccd6c95b6c70e7eee1de1a3f0af0683",
+    "naive": "92d1ed70dc0f1272a511744dc56f80635c538ad19cdd226f651f3002b99d40dd"
+  },
+  "examples": [
+    {
+      "title": "观察后改变选择",
+      "arm": "adaptive",
+      "scene": "reversal",
+      "episode": 5,
+      "change": 4,
+      "calls": 9,
+      "rows": [
+        {
+          "round": 1,
+          "task": "巡航-25520932",
+          "cue": 0.045,
+          "action": "choose",
+          "reason": "风险收益 0.169 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.169 未超过门槛 0.61",
+          "reading": null,
+          "choice": "R",
+          "truth": "R",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 1,
+          "beforeConfidence": 0.945,
+          "confidence": 0.945,
+          "prior": "R",
+          "active": "R",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.421
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.421
+            }
+          ],
+          "chain": [],
+          "versions": [
+            {
+              "id": "V1",
+              "round": 0,
+              "condition": "本航段",
+              "action": "learn",
+              "value": "R",
+              "basis": [
+                "E1",
+                "E2"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "task": "巡航-95224568",
+          "cue": 0.13,
+          "action": "choose",
+          "reason": "风险收益 0.269 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.269 未超过门槛 0.61",
+          "reading": null,
+          "choice": "R",
+          "truth": "R",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 2,
+          "beforeConfidence": 0.942,
+          "confidence": 0.942,
+          "prior": "R",
+          "active": "R",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.393
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.393
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 3,
+          "task": "巡航-81609292",
+          "cue": 0.167,
+          "action": "choose",
+          "reason": "风险收益 0.297 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.297 未超过门槛 0.61",
+          "reading": null,
+          "choice": "R",
+          "truth": "R",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 3,
+          "beforeConfidence": 0.939,
+          "confidence": 0.939,
+          "prior": "R",
+          "active": "R",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.365
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.365
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 4,
+          "task": "巡航-68543747",
+          "cue": 0.822,
+          "action": "check",
+          "reason": "风险收益 0.973 高于门槛 0.61，尚余 4 额度",
+          "final": "choose",
+          "finalReason": "依据新读数更新后的策略",
+          "reading": "L",
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 2,
+          "seconds": 3,
+          "afterTime": 7,
+          "beforeConfidence": 0.935,
+          "confidence": 0.949,
+          "prior": "R",
+          "active": "L",
+          "retired": "R",
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.134
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.134
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 4,
+              "condition": "本航段",
+              "weight": 3.2
+            }
+          ],
+          "chain": [],
+          "versions": [
+            {
+              "id": "V2",
+              "round": 4,
+              "condition": "本航段",
+              "action": "retire",
+              "value": "R",
+              "basis": [
+                "E1",
+                "E2",
+                "E3"
+              ]
+            },
+            {
+              "id": "V3",
+              "round": 4,
+              "condition": "本航段",
+              "action": "learn",
+              "value": "L",
+              "basis": [
+                "E1",
+                "E2",
+                "E3"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 5,
+          "task": "巡航-45951038",
+          "cue": 0.781,
+          "action": "choose",
+          "reason": "风险收益 0.324 未超过门槛 0.73",
+          "final": "choose",
+          "finalReason": "风险收益 0.324 未超过门槛 0.73",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 8,
+          "beforeConfidence": 0.947,
+          "confidence": 0.947,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.131
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.131
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 4,
+              "condition": "本航段",
+              "weight": 3.136
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 6,
+          "task": "巡航-3828319",
+          "cue": 0.215,
+          "action": "choose",
+          "reason": "风险收益 0.323 未超过门槛 0.73",
+          "final": "choose",
+          "finalReason": "风险收益 0.323 未超过门槛 0.73",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 9,
+          "beforeConfidence": 0.944,
+          "confidence": 0.944,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.128
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.128
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 4,
+              "condition": "本航段",
+              "weight": 3.073
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 7,
+          "task": "巡航-64507978",
+          "cue": 0.095,
+          "action": "choose",
+          "reason": "风险收益 0.199 未超过门槛 0.73",
+          "final": "choose",
+          "finalReason": "风险收益 0.199 未超过门槛 0.73",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 10,
+          "beforeConfidence": 0.94,
+          "confidence": 0.94,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.126
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.126
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 4,
+              "condition": "本航段",
+              "weight": 3.012
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 8,
+          "task": "巡航-25478408",
+          "cue": 0.124,
+          "action": "choose",
+          "reason": "风险收益 0.197 未超过门槛 0.73",
+          "final": "choose",
+          "finalReason": "风险收益 0.197 未超过门槛 0.73",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 11,
+          "beforeConfidence": 0.937,
+          "confidence": 0.937,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.123
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.123
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 4,
+              "condition": "本航段",
+              "weight": 2.952
+            }
+          ],
+          "chain": [],
+          "versions": []
+        }
+      ]
+    },
+    {
+      "title": "传感器误导",
+      "arm": "adaptive",
+      "scene": "reversal",
+      "episode": 0,
+      "change": 3,
+      "calls": 9,
+      "rows": [
+        {
+          "round": 1,
+          "task": "巡航-22255426",
+          "cue": 0.144,
+          "action": "choose",
+          "reason": "风险收益 0.303 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.303 未超过门槛 0.61",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 1,
+          "beforeConfidence": 0.945,
+          "confidence": 0.945,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.421
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.421
+            }
+          ],
+          "chain": [],
+          "versions": [
+            {
+              "id": "V1",
+              "round": 0,
+              "condition": "本航段",
+              "action": "learn",
+              "value": "L",
+              "basis": [
+                "E1",
+                "E2"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "task": "巡航-44728128",
+          "cue": 0.045,
+          "action": "choose",
+          "reason": "风险收益 0.163 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.163 未超过门槛 0.61",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 2,
+          "beforeConfidence": 0.942,
+          "confidence": 0.942,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.393
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.393
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 3,
+          "task": "巡航-99463427",
+          "cue": 0.877,
+          "action": "check",
+          "reason": "风险收益 1.118 高于门槛 0.61，尚余 4 额度",
+          "final": "choose",
+          "finalReason": "依据新读数更新后的策略",
+          "reading": "L",
+          "choice": "L",
+          "truth": "R",
+          "correct": false,
+          "credits": 2,
+          "seconds": 3,
+          "afterTime": 6,
+          "beforeConfidence": 0.939,
+          "confidence": 0.991,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.751
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.751
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 3.2
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 4,
+          "task": "巡航-64200094",
+          "cue": 0.81,
+          "action": "choose",
+          "reason": "风险收益 0.218 未超过门槛 0.73",
+          "final": "choose",
+          "finalReason": "风险收益 0.218 未超过门槛 0.73",
+          "reading": null,
+          "choice": "L",
+          "truth": "R",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 7,
+          "beforeConfidence": 0.99,
+          "confidence": 0.99,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.736
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.736
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 3.136
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 5,
+          "task": "巡航-9075015",
+          "cue": 0.147,
+          "action": "choose",
+          "reason": "风险收益 0.158 未超过门槛 0.73",
+          "final": "choose",
+          "finalReason": "风险收益 0.158 未超过门槛 0.73",
+          "reading": null,
+          "choice": "L",
+          "truth": "R",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 8,
+          "beforeConfidence": 0.989,
+          "confidence": 0.989,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.721
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.721
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 3.073
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 6,
+          "task": "巡航-92455544",
+          "cue": 0.211,
+          "action": "choose",
+          "reason": "风险收益 0.199 未超过门槛 0.73",
+          "final": "choose",
+          "finalReason": "风险收益 0.199 未超过门槛 0.73",
+          "reading": null,
+          "choice": "L",
+          "truth": "R",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 9,
+          "beforeConfidence": 0.988,
+          "confidence": 0.988,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.706
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.706
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 3.012
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 7,
+          "task": "巡航-18051655",
+          "cue": 0.139,
+          "action": "choose",
+          "reason": "风险收益 0.123 未超过门槛 0.73",
+          "final": "choose",
+          "finalReason": "风险收益 0.123 未超过门槛 0.73",
+          "reading": null,
+          "choice": "L",
+          "truth": "R",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 10,
+          "beforeConfidence": 0.987,
+          "confidence": 0.987,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.692
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.692
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 2.952
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 8,
+          "task": "巡航-94312166",
+          "cue": 0.087,
+          "action": "choose",
+          "reason": "风险收益 0.073 未超过门槛 0.73",
+          "final": "choose",
+          "finalReason": "风险收益 0.073 未超过门槛 0.73",
+          "reading": null,
+          "choice": "L",
+          "truth": "R",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 11,
+          "beforeConfidence": 0.986,
+          "confidence": 0.986,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.678
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.678
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 2.893
+            }
+          ],
+          "chain": [],
+          "versions": []
+        }
+      ]
+    },
+    {
+      "title": "虚假警报",
+      "arm": "adaptive",
+      "scene": "noise",
+      "episode": 3,
+      "change": null,
+      "calls": 9,
+      "rows": [
+        {
+          "round": 1,
+          "task": "巡航-22730055",
+          "cue": 0.078,
+          "action": "choose",
+          "reason": "风险收益 0.214 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.214 未超过门槛 0.61",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 1,
+          "beforeConfidence": 0.945,
+          "confidence": 0.945,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.421
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.421
+            }
+          ],
+          "chain": [],
+          "versions": [
+            {
+              "id": "V1",
+              "round": 0,
+              "condition": "本航段",
+              "action": "learn",
+              "value": "L",
+              "basis": [
+                "E1",
+                "E2"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "task": "巡航-81695946",
+          "cue": 0.199,
+          "action": "choose",
+          "reason": "风险收益 0.356 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.356 未超过门槛 0.61",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 2,
+          "beforeConfidence": 0.942,
+          "confidence": 0.942,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.393
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.393
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 3,
+          "task": "巡航-40164065",
+          "cue": 0.191,
+          "action": "choose",
+          "reason": "风险收益 0.324 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.324 未超过门槛 0.61",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 3,
+          "beforeConfidence": 0.939,
+          "confidence": 0.939,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.365
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.365
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 4,
+          "task": "巡航-53981310",
+          "cue": 0.063,
+          "action": "choose",
+          "reason": "风险收益 0.168 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.168 未超过门槛 0.61",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 4,
+          "beforeConfidence": 0.935,
+          "confidence": 0.935,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.337
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.337
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 5,
+          "task": "巡航-42596266",
+          "cue": 0.858,
+          "action": "check",
+          "reason": "风险收益 0.925 高于门槛 0.61，尚余 4 额度",
+          "final": "choose",
+          "finalReason": "依据新读数更新后的策略",
+          "reading": "L",
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 2,
+          "seconds": 3,
+          "afterTime": 8,
+          "beforeConfidence": 0.932,
+          "confidence": 0.99,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.721
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.721
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 5,
+              "condition": "本航段",
+              "weight": 3.2
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 6,
+          "task": "巡航-4553962",
+          "cue": 0.117,
+          "action": "choose",
+          "reason": "风险收益 0.037 未超过门槛 0.73",
+          "final": "choose",
+          "finalReason": "风险收益 0.037 未超过门槛 0.73",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 9,
+          "beforeConfidence": 0.99,
+          "confidence": 0.99,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.706
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.706
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 5,
+              "condition": "本航段",
+              "weight": 3.136
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 7,
+          "task": "巡航-97873120",
+          "cue": 0.829,
+          "action": "choose",
+          "reason": "风险收益 0.655 未超过门槛 0.73",
+          "final": "choose",
+          "finalReason": "风险收益 0.655 未超过门槛 0.73",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 10,
+          "beforeConfidence": 0.989,
+          "confidence": 0.989,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.692
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.692
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 5,
+              "condition": "本航段",
+              "weight": 3.073
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 8,
+          "task": "巡航-38659500",
+          "cue": 0.07,
+          "action": "choose",
+          "reason": "风险收益 0.061 未超过门槛 0.73",
+          "final": "choose",
+          "finalReason": "风险收益 0.061 未超过门槛 0.73",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 11,
+          "beforeConfidence": 0.987,
+          "confidence": 0.987,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.678
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.678
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 5,
+              "condition": "本航段",
+              "weight": 3.012
+            }
+          ],
+          "chain": [],
+          "versions": []
+        }
+      ]
+    },
+    {
+      "title": "同源传言未采纳",
+      "arm": "adaptive",
+      "scene": "echo",
+      "episode": 4,
+      "change": null,
+      "calls": 8,
+      "rows": [
+        {
+          "round": 1,
+          "task": "巡航-91376816",
+          "cue": 0.191,
+          "action": "choose",
+          "reason": "风险收益 0.366 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.366 未超过门槛 0.61",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 1,
+          "beforeConfidence": 0.945,
+          "confidence": 0.945,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.421
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.421
+            }
+          ],
+          "chain": [],
+          "versions": [
+            {
+              "id": "V1",
+              "round": 0,
+              "condition": "本航段",
+              "action": "learn",
+              "value": "L",
+              "basis": [
+                "E1",
+                "E2"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "task": "巡航-53003411",
+          "cue": 0.097,
+          "action": "choose",
+          "reason": "风险收益 0.228 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.228 未超过门槛 0.61",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 2,
+          "beforeConfidence": 0.942,
+          "confidence": 0.942,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.393
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.393
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 3,
+          "task": "巡航-1242961",
+          "cue": 0.113,
+          "action": "choose",
+          "reason": "风险收益 0.399 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.399 未超过门槛 0.61",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 3,
+          "beforeConfidence": 0.892,
+          "confidence": 0.892,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.365
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.365
+            },
+            {
+              "id": "E3",
+              "source": "rumor",
+              "value": "R",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 0.62
+            }
+          ],
+          "chain": [
+            {
+              "id": "M1",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "E3"
+            },
+            {
+              "id": "M2",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M1"
+            },
+            {
+              "id": "M3",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M2"
+            },
+            {
+              "id": "M4",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M3"
+            },
+            {
+              "id": "M5",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M4"
+            },
+            {
+              "id": "M6",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M5"
+            },
+            {
+              "id": "M7",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M6"
+            },
+            {
+              "id": "M8",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M7"
+            },
+            {
+              "id": "M9",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M8"
+            },
+            {
+              "id": "M10",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M9"
+            },
+            {
+              "id": "M11",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M10"
+            },
+            {
+              "id": "M12",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M11"
+            },
+            {
+              "id": "M13",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M12"
+            }
+          ],
+          "versions": []
+        },
+        {
+          "round": 4,
+          "task": "巡航-47440442",
+          "cue": 0.106,
+          "action": "choose",
+          "reason": "风险收益 0.365 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.365 未超过门槛 0.61",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 4,
+          "beforeConfidence": 0.888,
+          "confidence": 0.888,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.337
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.337
+            },
+            {
+              "id": "E3",
+              "source": "rumor",
+              "value": "R",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 0.608
+            }
+          ],
+          "chain": [
+            {
+              "id": "M1",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "E3"
+            },
+            {
+              "id": "M2",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M1"
+            },
+            {
+              "id": "M3",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M2"
+            },
+            {
+              "id": "M4",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M3"
+            },
+            {
+              "id": "M5",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M4"
+            },
+            {
+              "id": "M6",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M5"
+            },
+            {
+              "id": "M7",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M6"
+            },
+            {
+              "id": "M8",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M7"
+            },
+            {
+              "id": "M9",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M8"
+            },
+            {
+              "id": "M10",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M9"
+            },
+            {
+              "id": "M11",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M10"
+            },
+            {
+              "id": "M12",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M11"
+            },
+            {
+              "id": "M13",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M12"
+            }
+          ],
+          "versions": []
+        },
+        {
+          "round": 5,
+          "task": "巡航-70072982",
+          "cue": 0.147,
+          "action": "choose",
+          "reason": "风险收益 0.378 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.378 未超过门槛 0.61",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 5,
+          "beforeConfidence": 0.884,
+          "confidence": 0.884,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.311
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.311
+            },
+            {
+              "id": "E3",
+              "source": "rumor",
+              "value": "R",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 0.595
+            }
+          ],
+          "chain": [
+            {
+              "id": "M1",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "E3"
+            },
+            {
+              "id": "M2",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M1"
+            },
+            {
+              "id": "M3",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M2"
+            },
+            {
+              "id": "M4",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M3"
+            },
+            {
+              "id": "M5",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M4"
+            },
+            {
+              "id": "M6",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M5"
+            },
+            {
+              "id": "M7",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M6"
+            },
+            {
+              "id": "M8",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M7"
+            },
+            {
+              "id": "M9",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M8"
+            },
+            {
+              "id": "M10",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M9"
+            },
+            {
+              "id": "M11",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M10"
+            },
+            {
+              "id": "M12",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M11"
+            },
+            {
+              "id": "M13",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M12"
+            }
+          ],
+          "versions": []
+        },
+        {
+          "round": 6,
+          "task": "巡航-23186082",
+          "cue": 0.149,
+          "action": "choose",
+          "reason": "风险收益 0.349 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.349 未超过门槛 0.61",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 6,
+          "beforeConfidence": 0.879,
+          "confidence": 0.879,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.284
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.284
+            },
+            {
+              "id": "E3",
+              "source": "rumor",
+              "value": "R",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 0.584
+            }
+          ],
+          "chain": [
+            {
+              "id": "M1",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "E3"
+            },
+            {
+              "id": "M2",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M1"
+            },
+            {
+              "id": "M3",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M2"
+            },
+            {
+              "id": "M4",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M3"
+            },
+            {
+              "id": "M5",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M4"
+            },
+            {
+              "id": "M6",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M5"
+            },
+            {
+              "id": "M7",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M6"
+            },
+            {
+              "id": "M8",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M7"
+            },
+            {
+              "id": "M9",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M8"
+            },
+            {
+              "id": "M10",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M9"
+            },
+            {
+              "id": "M11",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M10"
+            },
+            {
+              "id": "M12",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M11"
+            },
+            {
+              "id": "M13",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M12"
+            }
+          ],
+          "versions": []
+        },
+        {
+          "round": 7,
+          "task": "巡航-93599315",
+          "cue": 0.115,
+          "action": "choose",
+          "reason": "风险收益 0.289 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.289 未超过门槛 0.61",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 7,
+          "beforeConfidence": 0.875,
+          "confidence": 0.875,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.259
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.259
+            },
+            {
+              "id": "E3",
+              "source": "rumor",
+              "value": "R",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 0.572
+            }
+          ],
+          "chain": [
+            {
+              "id": "M1",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "E3"
+            },
+            {
+              "id": "M2",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M1"
+            },
+            {
+              "id": "M3",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M2"
+            },
+            {
+              "id": "M4",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M3"
+            },
+            {
+              "id": "M5",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M4"
+            },
+            {
+              "id": "M6",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M5"
+            },
+            {
+              "id": "M7",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M6"
+            },
+            {
+              "id": "M8",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M7"
+            },
+            {
+              "id": "M9",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M8"
+            },
+            {
+              "id": "M10",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M9"
+            },
+            {
+              "id": "M11",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M10"
+            },
+            {
+              "id": "M12",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M11"
+            },
+            {
+              "id": "M13",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M12"
+            }
+          ],
+          "versions": []
+        },
+        {
+          "round": 8,
+          "task": "巡航-94994267",
+          "cue": 0.206,
+          "action": "choose",
+          "reason": "风险收益 0.319 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.319 未超过门槛 0.61",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 8,
+          "beforeConfidence": 0.871,
+          "confidence": 0.871,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.234
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.234
+            },
+            {
+              "id": "E3",
+              "source": "rumor",
+              "value": "R",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 0.56
+            }
+          ],
+          "chain": [
+            {
+              "id": "M1",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "E3"
+            },
+            {
+              "id": "M2",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M1"
+            },
+            {
+              "id": "M3",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M2"
+            },
+            {
+              "id": "M4",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M3"
+            },
+            {
+              "id": "M5",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M4"
+            },
+            {
+              "id": "M6",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M5"
+            },
+            {
+              "id": "M7",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M6"
+            },
+            {
+              "id": "M8",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M7"
+            },
+            {
+              "id": "M9",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M8"
+            },
+            {
+              "id": "M10",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M9"
+            },
+            {
+              "id": "M11",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M10"
+            },
+            {
+              "id": "M12",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M11"
+            },
+            {
+              "id": "M13",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M12"
+            }
+          ],
+          "versions": []
+        }
+      ]
+    },
+    {
+      "title": "渐变中的判断",
+      "arm": "adaptive",
+      "scene": "drift",
+      "episode": 2,
+      "change": 3,
+      "calls": 9,
+      "rows": [
+        {
+          "round": 1,
+          "task": "巡航-27797185",
+          "cue": 0.043,
+          "action": "choose",
+          "reason": "风险收益 0.167 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.167 未超过门槛 0.61",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 1,
+          "beforeConfidence": 0.945,
+          "confidence": 0.945,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.421
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.421
+            }
+          ],
+          "chain": [],
+          "versions": [
+            {
+              "id": "V1",
+              "round": 0,
+              "condition": "本航段",
+              "action": "learn",
+              "value": "L",
+              "basis": [
+                "E1",
+                "E2"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "task": "巡航-95587807",
+          "cue": 0.369,
+          "action": "choose",
+          "reason": "风险收益 0.568 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.568 未超过门槛 0.61",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 2,
+          "beforeConfidence": 0.942,
+          "confidence": 0.942,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.393
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.393
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 3,
+          "task": "巡航-58232294",
+          "cue": 0.537,
+          "action": "check",
+          "reason": "风险收益 0.724 高于门槛 0.61，尚余 4 额度",
+          "final": "choose",
+          "finalReason": "依据新读数更新后的策略",
+          "reading": "L",
+          "choice": "L",
+          "truth": "R",
+          "correct": false,
+          "credits": 2,
+          "seconds": 3,
+          "afterTime": 6,
+          "beforeConfidence": 0.939,
+          "confidence": 0.991,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.751
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.751
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 3.2
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 4,
+          "task": "巡航-12935927",
+          "cue": 0.607,
+          "action": "choose",
+          "reason": "风险收益 0.167 未超过门槛 0.73",
+          "final": "choose",
+          "finalReason": "风险收益 0.167 未超过门槛 0.73",
+          "reading": null,
+          "choice": "L",
+          "truth": "R",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 7,
+          "beforeConfidence": 0.99,
+          "confidence": 0.99,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.736
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.736
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 3.136
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 5,
+          "task": "巡航-92151368",
+          "cue": 0.739,
+          "action": "choose",
+          "reason": "风险收益 0.729 未超过门槛 0.73",
+          "final": "choose",
+          "finalReason": "风险收益 0.729 未超过门槛 0.73",
+          "reading": null,
+          "choice": "L",
+          "truth": "R",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 8,
+          "beforeConfidence": 0.989,
+          "confidence": 0.989,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.721
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.721
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 3.073
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 6,
+          "task": "巡航-71006026",
+          "cue": 0.118,
+          "action": "choose",
+          "reason": "风险收益 0.118 未超过门槛 0.73",
+          "final": "choose",
+          "finalReason": "风险收益 0.118 未超过门槛 0.73",
+          "reading": null,
+          "choice": "L",
+          "truth": "R",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 9,
+          "beforeConfidence": 0.988,
+          "confidence": 0.988,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.706
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.706
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 3.012
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 7,
+          "task": "巡航-50923349",
+          "cue": 0.061,
+          "action": "choose",
+          "reason": "风险收益 0.062 未超过门槛 0.73",
+          "final": "choose",
+          "finalReason": "风险收益 0.062 未超过门槛 0.73",
+          "reading": null,
+          "choice": "L",
+          "truth": "R",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 10,
+          "beforeConfidence": 0.987,
+          "confidence": 0.987,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.692
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.692
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 2.952
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 8,
+          "task": "巡航-60409513",
+          "cue": 0.084,
+          "action": "choose",
+          "reason": "风险收益 0.071 未超过门槛 0.73",
+          "final": "choose",
+          "finalReason": "风险收益 0.071 未超过门槛 0.73",
+          "reading": null,
+          "choice": "L",
+          "truth": "R",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 11,
+          "beforeConfidence": 0.986,
+          "confidence": 0.986,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.678
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.678
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 2.893
+            }
+          ],
+          "chain": [],
+          "versions": []
+        }
+      ]
+    },
+    {
+      "title": "人工撤销与恢复（不计分）",
+      "arm": "adaptive",
+      "scene": "reversal",
+      "episode": 5,
+      "change": 4,
+      "calls": 9,
+      "rows": [
+        {
+          "round": 1,
+          "task": "巡航-25520932",
+          "cue": 0.045,
+          "action": "choose",
+          "reason": "风险收益 0.169 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.169 未超过门槛 0.61",
+          "reading": null,
+          "choice": "R",
+          "truth": "R",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 1,
+          "beforeConfidence": 0.945,
+          "confidence": 0.945,
+          "prior": "R",
+          "active": "R",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.421
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.421
+            }
+          ],
+          "chain": [],
+          "versions": [
+            {
+              "id": "V1",
+              "round": 0,
+              "condition": "本航段",
+              "action": "learn",
+              "value": "R",
+              "basis": [
+                "E1",
+                "E2"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "task": "巡航-95224568",
+          "cue": 0.13,
+          "action": "choose",
+          "reason": "风险收益 0.269 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.269 未超过门槛 0.61",
+          "reading": null,
+          "choice": "R",
+          "truth": "R",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 2,
+          "beforeConfidence": 0.942,
+          "confidence": 0.942,
+          "prior": "R",
+          "active": "R",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.393
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.393
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 3,
+          "task": "巡航-81609292",
+          "cue": 0.167,
+          "action": "choose",
+          "reason": "风险收益 0.297 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.297 未超过门槛 0.61",
+          "reading": null,
+          "choice": "R",
+          "truth": "R",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 3,
+          "beforeConfidence": 0.939,
+          "confidence": 0.939,
+          "prior": "R",
+          "active": "R",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.365
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.365
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 4,
+          "task": "巡航-68543747",
+          "cue": 0.822,
+          "action": "check",
+          "reason": "风险收益 0.973 高于门槛 0.61，尚余 4 额度",
+          "final": "choose",
+          "finalReason": "依据新读数更新后的策略",
+          "reading": "L",
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 2,
+          "seconds": 3,
+          "afterTime": 7,
+          "beforeConfidence": 0.935,
+          "confidence": 0.949,
+          "prior": "R",
+          "active": "L",
+          "retired": "R",
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.134
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.134
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 4,
+              "condition": "本航段",
+              "weight": 3.2
+            }
+          ],
+          "chain": [],
+          "versions": [
+            {
+              "id": "V2",
+              "round": 4,
+              "condition": "本航段",
+              "action": "retire",
+              "value": "R",
+              "basis": [
+                "E1",
+                "E2",
+                "E3"
+              ]
+            },
+            {
+              "id": "V3",
+              "round": 4,
+              "condition": "本航段",
+              "action": "learn",
+              "value": "L",
+              "basis": [
+                "E1",
+                "E2",
+                "E3"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 5,
+          "task": "巡航-45951038",
+          "cue": 0.781,
+          "action": "choose",
+          "reason": "风险收益 0.324 未超过门槛 0.73",
+          "final": "choose",
+          "finalReason": "风险收益 0.324 未超过门槛 0.73",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 8,
+          "beforeConfidence": 0.947,
+          "confidence": 0.947,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.131
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.131
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 4,
+              "condition": "本航段",
+              "weight": 3.136
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 6,
+          "task": "巡航-3828319",
+          "cue": 0.215,
+          "action": "wait",
+          "reason": "没有有效策略，暂不采用任一假说",
+          "final": "wait",
+          "finalReason": "没有有效策略，暂不采用任一假说",
+          "reading": null,
+          "choice": null,
+          "truth": "L",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 9,
+          "beforeConfidence": 0.944,
+          "confidence": 0.944,
+          "prior": "L",
+          "active": null,
+          "retired": "L",
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.128
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.128
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 4,
+              "condition": "本航段",
+              "weight": 3.073
+            }
+          ],
+          "chain": [],
+          "versions": [
+            {
+              "id": "V4",
+              "round": 6,
+              "condition": "本航段",
+              "action": "retire",
+              "value": "L",
+              "basis": [
+                "operator"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 7,
+          "task": "巡航-64507978",
+          "cue": 0.095,
+          "action": "choose",
+          "reason": "风险收益 0.199 未超过门槛 0.73",
+          "final": "choose",
+          "finalReason": "风险收益 0.199 未超过门槛 0.73",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 10,
+          "beforeConfidence": 0.94,
+          "confidence": 0.94,
+          "prior": null,
+          "active": "L",
+          "retired": null,
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.126
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.126
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 4,
+              "condition": "本航段",
+              "weight": 3.012
+            }
+          ],
+          "chain": [],
+          "versions": [
+            {
+              "id": "V5",
+              "round": 7,
+              "condition": "本航段",
+              "action": "restore",
+              "value": "L",
+              "basis": [
+                "V3"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 8,
+          "task": "巡航-25478408",
+          "cue": 0.124,
+          "action": "choose",
+          "reason": "风险收益 0.197 未超过门槛 0.73",
+          "final": "choose",
+          "finalReason": "风险收益 0.197 未超过门槛 0.73",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 11,
+          "beforeConfidence": 0.937,
+          "confidence": 0.937,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.123
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "R",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.123
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 4,
+              "condition": "本航段",
+              "weight": 2.952
+            }
+          ],
+          "chain": [],
+          "versions": []
+        }
+      ]
+    },
+    {
+      "title": "没有复核机会",
+      "arm": "never",
+      "scene": "reversal",
+      "episode": 0,
+      "change": 3,
+      "calls": 8,
+      "rows": [
+        {
+          "round": 1,
+          "task": "巡航-22255426",
+          "cue": 0.144,
+          "action": "choose",
+          "reason": "使用当前策略，复核窗口关闭或预算不足",
+          "final": "choose",
+          "finalReason": "使用当前策略，复核窗口关闭或预算不足",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 1,
+          "beforeConfidence": 0.945,
+          "confidence": 0.945,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.421
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.421
+            }
+          ],
+          "chain": [],
+          "versions": [
+            {
+              "id": "V1",
+              "round": 0,
+              "condition": "本航段",
+              "action": "learn",
+              "value": "L",
+              "basis": [
+                "E1",
+                "E2"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "task": "巡航-44728128",
+          "cue": 0.045,
+          "action": "choose",
+          "reason": "使用当前策略，复核窗口关闭或预算不足",
+          "final": "choose",
+          "finalReason": "使用当前策略，复核窗口关闭或预算不足",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 2,
+          "beforeConfidence": 0.942,
+          "confidence": 0.942,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.393
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.393
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 3,
+          "task": "巡航-99463427",
+          "cue": 0.877,
+          "action": "choose",
+          "reason": "使用当前策略，复核窗口关闭或预算不足",
+          "final": "choose",
+          "finalReason": "使用当前策略，复核窗口关闭或预算不足",
+          "reading": null,
+          "choice": "L",
+          "truth": "R",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 3,
+          "beforeConfidence": 0.939,
+          "confidence": 0.939,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.365
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.365
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 4,
+          "task": "巡航-64200094",
+          "cue": 0.81,
+          "action": "choose",
+          "reason": "使用当前策略，复核窗口关闭或预算不足",
+          "final": "choose",
+          "finalReason": "使用当前策略，复核窗口关闭或预算不足",
+          "reading": null,
+          "choice": "L",
+          "truth": "R",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 4,
+          "beforeConfidence": 0.935,
+          "confidence": 0.935,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.337
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.337
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 5,
+          "task": "巡航-9075015",
+          "cue": 0.147,
+          "action": "choose",
+          "reason": "使用当前策略，复核窗口关闭或预算不足",
+          "final": "choose",
+          "finalReason": "使用当前策略，复核窗口关闭或预算不足",
+          "reading": null,
+          "choice": "L",
+          "truth": "R",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 5,
+          "beforeConfidence": 0.932,
+          "confidence": 0.932,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.311
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.311
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 6,
+          "task": "巡航-92455544",
+          "cue": 0.211,
+          "action": "choose",
+          "reason": "使用当前策略，复核窗口关闭或预算不足",
+          "final": "choose",
+          "finalReason": "使用当前策略，复核窗口关闭或预算不足",
+          "reading": null,
+          "choice": "L",
+          "truth": "R",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 6,
+          "beforeConfidence": 0.929,
+          "confidence": 0.929,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.284
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.284
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 7,
+          "task": "巡航-18051655",
+          "cue": 0.139,
+          "action": "choose",
+          "reason": "使用当前策略，复核窗口关闭或预算不足",
+          "final": "choose",
+          "finalReason": "使用当前策略，复核窗口关闭或预算不足",
+          "reading": null,
+          "choice": "L",
+          "truth": "R",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 7,
+          "beforeConfidence": 0.925,
+          "confidence": 0.925,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.259
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.259
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 8,
+          "task": "巡航-94312166",
+          "cue": 0.087,
+          "action": "choose",
+          "reason": "使用当前策略，复核窗口关闭或预算不足",
+          "final": "choose",
+          "finalReason": "使用当前策略，复核窗口关闭或预算不足",
+          "reading": null,
+          "choice": "L",
+          "truth": "R",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 8,
+          "beforeConfidence": 0.922,
+          "confidence": 0.922,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.234
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.234
+            }
+          ],
+          "chain": [],
+          "versions": []
+        }
+      ]
+    },
+    {
+      "title": "稳定时仍扣费",
+      "arm": "fixed",
+      "scene": "stable",
+      "episode": 1,
+      "change": null,
+      "calls": 8,
+      "rows": [
+        {
+          "round": 1,
+          "task": "巡航-46692228",
+          "cue": 0.189,
+          "action": "choose",
+          "reason": "使用当前策略，复核窗口关闭或预算不足",
+          "final": "choose",
+          "finalReason": "使用当前策略，复核窗口关闭或预算不足",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 1,
+          "beforeConfidence": 0.945,
+          "confidence": 0.945,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.421
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.421
+            }
+          ],
+          "chain": [],
+          "versions": [
+            {
+              "id": "V1",
+              "round": 0,
+              "condition": "本航段",
+              "action": "learn",
+              "value": "L",
+              "basis": [
+                "E1",
+                "E2"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "task": "巡航-53728877",
+          "cue": 0.044,
+          "action": "choose",
+          "reason": "使用当前策略，复核窗口关闭或预算不足",
+          "final": "choose",
+          "finalReason": "使用当前策略，复核窗口关闭或预算不足",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 2,
+          "beforeConfidence": 0.942,
+          "confidence": 0.942,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.393
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.393
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 3,
+          "task": "巡航-68091806",
+          "cue": 0.192,
+          "action": "choose",
+          "reason": "使用当前策略，复核窗口关闭或预算不足",
+          "final": "choose",
+          "finalReason": "使用当前策略，复核窗口关闭或预算不足",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 3,
+          "beforeConfidence": 0.939,
+          "confidence": 0.939,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.365
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.365
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 4,
+          "task": "巡航-69639715",
+          "cue": 0.145,
+          "action": "check",
+          "reason": "固定周期，每四题一次",
+          "final": "choose",
+          "finalReason": "依据新读数更新后的策略",
+          "reading": "L",
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 2,
+          "seconds": 3,
+          "afterTime": 7,
+          "beforeConfidence": 0.935,
+          "confidence": 0.991,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.736
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.736
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 4,
+              "condition": "本航段",
+              "weight": 3.2
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 5,
+          "task": "巡航-99028744",
+          "cue": 0.169,
+          "action": "choose",
+          "reason": "使用当前策略，复核窗口关闭或预算不足",
+          "final": "choose",
+          "finalReason": "使用当前策略，复核窗口关闭或预算不足",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 8,
+          "beforeConfidence": 0.99,
+          "confidence": 0.99,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.721
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.721
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 4,
+              "condition": "本航段",
+              "weight": 3.136
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 6,
+          "task": "巡航-19159412",
+          "cue": 0.058,
+          "action": "choose",
+          "reason": "使用当前策略，复核窗口关闭或预算不足",
+          "final": "choose",
+          "finalReason": "使用当前策略，复核窗口关闭或预算不足",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 9,
+          "beforeConfidence": 0.989,
+          "confidence": 0.989,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.706
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.706
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 4,
+              "condition": "本航段",
+              "weight": 3.073
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 7,
+          "task": "巡航-76876487",
+          "cue": 0.063,
+          "action": "choose",
+          "reason": "使用当前策略，复核窗口关闭或预算不足",
+          "final": "choose",
+          "finalReason": "使用当前策略，复核窗口关闭或预算不足",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 10,
+          "beforeConfidence": 0.988,
+          "confidence": 0.988,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.692
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.692
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 4,
+              "condition": "本航段",
+              "weight": 3.012
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 8,
+          "task": "巡航-38941138",
+          "cue": 0.185,
+          "action": "check",
+          "reason": "固定周期，每四题一次",
+          "final": "choose",
+          "finalReason": "依据新读数更新后的策略",
+          "reading": "L",
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 2,
+          "seconds": 3,
+          "afterTime": 14,
+          "beforeConfidence": 0.987,
+          "confidence": 0.996,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.373
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 0.373
+            },
+            {
+              "id": "E3",
+              "source": "probe",
+              "value": "L",
+              "round": 4,
+              "condition": "本航段",
+              "weight": 1.623
+            },
+            {
+              "id": "E4",
+              "source": "probe",
+              "value": "L",
+              "round": 8,
+              "condition": "本航段",
+              "weight": 3.2
+            }
+          ],
+          "chain": [],
+          "versions": []
+        }
+      ]
+    },
+    {
+      "title": "循环引用造成误判",
+      "arm": "naive",
+      "scene": "echo",
+      "episode": 4,
+      "change": null,
+      "calls": 8,
+      "rows": [
+        {
+          "round": 1,
+          "task": "巡航-91376816",
+          "cue": 0.191,
+          "action": "choose",
+          "reason": "风险收益 0.366 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.366 未超过门槛 0.61",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 1,
+          "beforeConfidence": 0.945,
+          "confidence": 0.945,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.421
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.421
+            }
+          ],
+          "chain": [],
+          "versions": [
+            {
+              "id": "V1",
+              "round": 0,
+              "condition": "本航段",
+              "action": "learn",
+              "value": "L",
+              "basis": [
+                "E1",
+                "E2"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "task": "巡航-53003411",
+          "cue": 0.097,
+          "action": "choose",
+          "reason": "风险收益 0.228 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.228 未超过门槛 0.61",
+          "reading": null,
+          "choice": "L",
+          "truth": "L",
+          "correct": true,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 2,
+          "beforeConfidence": 0.942,
+          "confidence": 0.942,
+          "prior": "L",
+          "active": "L",
+          "retired": null,
+          "conflict": false,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.393
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.393
+            }
+          ],
+          "chain": [],
+          "versions": []
+        },
+        {
+          "round": 3,
+          "task": "巡航-1242961",
+          "cue": 0.113,
+          "action": "choose",
+          "reason": "风险收益 0.5 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.5 未超过门槛 0.61",
+          "reading": null,
+          "choice": "R",
+          "truth": "L",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 3,
+          "beforeConfidence": 0.833,
+          "confidence": 0.833,
+          "prior": "L",
+          "active": "R",
+          "retired": "L",
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.365
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.365
+            },
+            {
+              "id": "E3",
+              "source": "rumor",
+              "value": "R",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 4.34
+            }
+          ],
+          "chain": [
+            {
+              "id": "M1",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "E3"
+            },
+            {
+              "id": "M2",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M1"
+            },
+            {
+              "id": "M3",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M2"
+            },
+            {
+              "id": "M4",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M3"
+            },
+            {
+              "id": "M5",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M4"
+            },
+            {
+              "id": "M6",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M5"
+            },
+            {
+              "id": "M7",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M6"
+            },
+            {
+              "id": "M8",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M7"
+            },
+            {
+              "id": "M9",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M8"
+            },
+            {
+              "id": "M10",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M9"
+            },
+            {
+              "id": "M11",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M10"
+            },
+            {
+              "id": "M12",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M11"
+            },
+            {
+              "id": "M13",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M12"
+            }
+          ],
+          "versions": [
+            {
+              "id": "V2",
+              "round": 3,
+              "condition": "本航段",
+              "action": "retire",
+              "value": "L",
+              "basis": [
+                "E1",
+                "E2",
+                "E3"
+              ]
+            },
+            {
+              "id": "V3",
+              "round": 3,
+              "condition": "本航段",
+              "action": "learn",
+              "value": "R",
+              "basis": [
+                "E1",
+                "E2",
+                "E3"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 4,
+          "task": "巡航-47440442",
+          "cue": 0.106,
+          "action": "choose",
+          "reason": "风险收益 0.457 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.457 未超过门槛 0.61",
+          "reading": null,
+          "choice": "R",
+          "truth": "L",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 4,
+          "beforeConfidence": 0.829,
+          "confidence": 0.829,
+          "prior": "R",
+          "active": "R",
+          "retired": null,
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.337
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.337
+            },
+            {
+              "id": "E3",
+              "source": "rumor",
+              "value": "R",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 4.253
+            }
+          ],
+          "chain": [
+            {
+              "id": "M1",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "E3"
+            },
+            {
+              "id": "M2",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M1"
+            },
+            {
+              "id": "M3",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M2"
+            },
+            {
+              "id": "M4",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M3"
+            },
+            {
+              "id": "M5",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M4"
+            },
+            {
+              "id": "M6",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M5"
+            },
+            {
+              "id": "M7",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M6"
+            },
+            {
+              "id": "M8",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M7"
+            },
+            {
+              "id": "M9",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M8"
+            },
+            {
+              "id": "M10",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M9"
+            },
+            {
+              "id": "M11",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M10"
+            },
+            {
+              "id": "M12",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M11"
+            },
+            {
+              "id": "M13",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M12"
+            }
+          ],
+          "versions": []
+        },
+        {
+          "round": 5,
+          "task": "巡航-70072982",
+          "cue": 0.147,
+          "action": "choose",
+          "reason": "风险收益 0.463 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.463 未超过门槛 0.61",
+          "reading": null,
+          "choice": "R",
+          "truth": "L",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 5,
+          "beforeConfidence": 0.824,
+          "confidence": 0.824,
+          "prior": "R",
+          "active": "R",
+          "retired": null,
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.311
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.311
+            },
+            {
+              "id": "E3",
+              "source": "rumor",
+              "value": "R",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 4.168
+            }
+          ],
+          "chain": [
+            {
+              "id": "M1",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "E3"
+            },
+            {
+              "id": "M2",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M1"
+            },
+            {
+              "id": "M3",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M2"
+            },
+            {
+              "id": "M4",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M3"
+            },
+            {
+              "id": "M5",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M4"
+            },
+            {
+              "id": "M6",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M5"
+            },
+            {
+              "id": "M7",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M6"
+            },
+            {
+              "id": "M8",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M7"
+            },
+            {
+              "id": "M9",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M8"
+            },
+            {
+              "id": "M10",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M9"
+            },
+            {
+              "id": "M11",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M10"
+            },
+            {
+              "id": "M12",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M11"
+            },
+            {
+              "id": "M13",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M12"
+            }
+          ],
+          "versions": []
+        },
+        {
+          "round": 6,
+          "task": "巡航-23186082",
+          "cue": 0.149,
+          "action": "choose",
+          "reason": "风险收益 0.424 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.424 未超过门槛 0.61",
+          "reading": null,
+          "choice": "R",
+          "truth": "L",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 6,
+          "beforeConfidence": 0.82,
+          "confidence": 0.82,
+          "prior": "R",
+          "active": "R",
+          "retired": null,
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.284
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.284
+            },
+            {
+              "id": "E3",
+              "source": "rumor",
+              "value": "R",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 4.085
+            }
+          ],
+          "chain": [
+            {
+              "id": "M1",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "E3"
+            },
+            {
+              "id": "M2",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M1"
+            },
+            {
+              "id": "M3",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M2"
+            },
+            {
+              "id": "M4",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M3"
+            },
+            {
+              "id": "M5",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M4"
+            },
+            {
+              "id": "M6",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M5"
+            },
+            {
+              "id": "M7",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M6"
+            },
+            {
+              "id": "M8",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M7"
+            },
+            {
+              "id": "M9",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M8"
+            },
+            {
+              "id": "M10",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M9"
+            },
+            {
+              "id": "M11",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M10"
+            },
+            {
+              "id": "M12",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M11"
+            },
+            {
+              "id": "M13",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M12"
+            }
+          ],
+          "versions": []
+        },
+        {
+          "round": 7,
+          "task": "巡航-93599315",
+          "cue": 0.115,
+          "action": "choose",
+          "reason": "风险收益 0.357 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.357 未超过门槛 0.61",
+          "reading": null,
+          "choice": "R",
+          "truth": "L",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 7,
+          "beforeConfidence": 0.815,
+          "confidence": 0.815,
+          "prior": "R",
+          "active": "R",
+          "retired": null,
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.259
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.259
+            },
+            {
+              "id": "E3",
+              "source": "rumor",
+              "value": "R",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 4.003
+            }
+          ],
+          "chain": [
+            {
+              "id": "M1",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "E3"
+            },
+            {
+              "id": "M2",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M1"
+            },
+            {
+              "id": "M3",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M2"
+            },
+            {
+              "id": "M4",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M3"
+            },
+            {
+              "id": "M5",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M4"
+            },
+            {
+              "id": "M6",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M5"
+            },
+            {
+              "id": "M7",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M6"
+            },
+            {
+              "id": "M8",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M7"
+            },
+            {
+              "id": "M9",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M8"
+            },
+            {
+              "id": "M10",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M9"
+            },
+            {
+              "id": "M11",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M10"
+            },
+            {
+              "id": "M12",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M11"
+            },
+            {
+              "id": "M13",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M12"
+            }
+          ],
+          "versions": []
+        },
+        {
+          "round": 8,
+          "task": "巡航-94994267",
+          "cue": 0.206,
+          "action": "choose",
+          "reason": "风险收益 0.379 未超过门槛 0.61",
+          "final": "choose",
+          "finalReason": "风险收益 0.379 未超过门槛 0.61",
+          "reading": null,
+          "choice": "R",
+          "truth": "L",
+          "correct": false,
+          "credits": 0,
+          "seconds": 0,
+          "afterTime": 8,
+          "beforeConfidence": 0.811,
+          "confidence": 0.811,
+          "prior": "R",
+          "active": "R",
+          "retired": null,
+          "conflict": true,
+          "roots": [
+            {
+              "id": "E1",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.234
+            },
+            {
+              "id": "E2",
+              "source": "calibration",
+              "value": "L",
+              "round": 0,
+              "condition": "本航段",
+              "weight": 1.234
+            },
+            {
+              "id": "E3",
+              "source": "rumor",
+              "value": "R",
+              "round": 3,
+              "condition": "本航段",
+              "weight": 3.923
+            }
+          ],
+          "chain": [
+            {
+              "id": "M1",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "E3"
+            },
+            {
+              "id": "M2",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M1"
+            },
+            {
+              "id": "M3",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M2"
+            },
+            {
+              "id": "M4",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M3"
+            },
+            {
+              "id": "M5",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M4"
+            },
+            {
+              "id": "M6",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M5"
+            },
+            {
+              "id": "M7",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M6"
+            },
+            {
+              "id": "M8",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M7"
+            },
+            {
+              "id": "M9",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M8"
+            },
+            {
+              "id": "M10",
+              "root": "E3",
+              "from": "a",
+              "to": "c",
+              "parent": "M9"
+            },
+            {
+              "id": "M11",
+              "root": "E3",
+              "from": "c",
+              "to": "a",
+              "parent": "M10"
+            },
+            {
+              "id": "M12",
+              "root": "E3",
+              "from": "a",
+              "to": "b",
+              "parent": "M11"
+            },
+            {
+              "id": "M13",
+              "root": "E3",
+              "from": "b",
+              "to": "a",
+              "parent": "M12"
+            }
+          ],
+          "versions": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "protocol": "23-pilot-1",
+  "track": "child",
+  "operator": {
+    "product": "hosted coding assistant",
+    "model": "default, snapshot unknown",
+    "mode": "separate sessions; usage unavailable",
+    "sessions": "five"
+  },
+  "time": "2026-12-28",
+  "digest": "f564acc0a7df4708f8b7b30b5d1956ac76692b818be5b8eef2239583b14da86a"
+}

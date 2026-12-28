@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>余生 · 认知实验室</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap mast">
+        <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#163f40" />
+          <ellipse
+            cx="20"
+            cy="20"
+            rx="15"
+            ry="6"
+            transform="rotate(-38 20 20)"
+            stroke="#ffdc9f"
+            stroke-width="1.4"
+          />
+          <path d="M20 7Q20 20 10 20Q20 20 20 33Q20 20 30 20Q20 20 20 7" fill="white" />
+          <circle cx="11" cy="11" r="2" fill="#ffdc9f" />
+        </svg>
+        <h1>余生</h1>
+        <span class="sub">认知实验室</span>
+        <span id="connection" role="status">连接中</span>
+        <button id="review-link" type="button" aria-controls="review">主动复核</button>
+        <button id="lives-link" type="button" aria-controls="lives">三种人生</button>
+        <button id="meta-link" type="button" aria-controls="meta">策略审计</button>
+      </div>
+    </header>
+    <main id="lab" class="wrap">
+      <section class="sky" aria-label="运行控制">
+        <svg class="orbits" viewBox="0 0 620 200" aria-hidden="true" fill="none">
+          <g stroke="#abe5d8" stroke-opacity=".2" transform="rotate(-25 340 120)">
+            <ellipse cx="340" cy="120" rx="206" ry="94" />
+            <ellipse cx="340" cy="120" rx="267" ry="130" />
+            <ellipse cx="340" cy="120" rx="332" ry="169" />
+            <circle cx="134" cy="120" r="6" fill="#f6d59e" stroke="none" />
+            <circle cx="340" cy="-10" r="4" fill="#92c4be" stroke="none" />
+          </g>
+          <g fill="#f6d59e">
+            <path d="M245 32q0 10 -8 10q8 0 8 10q0 -10 8 -10q-8 0 -8 -10" />
+            <circle cx="130" cy="56" r="1.8" />
+            <circle cx="49" cy="120" r="1.4" />
+            <circle cx="75" cy="40" r="1.2" />
+            <circle cx="456" cy="31" r="2" />
+            <circle cx="260" cy="164" r="1.2" />
+            <circle cx="554" cy="110" r="1.5" />
+          </g>
+        </svg>
+        <div>
+          <div class="eyebrow">模拟时钟 <span id="status">读取中</span></div>
+          <strong id="clock">—</strong>
+          <div id="mode">正在读取本地状态</div>
+        </div>
+        <div class="tools">
+          <div class="row">
+            <button type="button" data-op="snapshot" disabled>保存快照</button>
+            <button type="button" data-op="restore" disabled>回到快照</button>
+            <button type="button" id="toggle" data-op="pause" disabled>暂停</button>
+            <button type="button" class="primary" data-op="step" disabled>
+              推进一步 <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div id="notice" role="status">手动推进，每步处理一个事件</div>
+        </div>
+      </section>
+      <div class="metrics" id="metrics" aria-label="任务与预算"></div>
+      <div class="columns">
+        <section class="panel">
+          <nav id="tabs" aria-label="观测记录"></nav>
+          <div class="filters">
+            <div class="row" id="people" role="group" aria-label="按伙伴筛选"></div>
+            <select id="kind" aria-label="记录类型"></select>
+            <input type="search" id="query" placeholder="搜索内容或编号" aria-label="搜索内容或编号" />
+          </div>
+          <div id="heading"></div>
+          <div id="stream"></div>
+          <button type="button" id="more" hidden>查看更多记录</button>
+        </section>
+        <aside>
+          <section class="panel">
+            <h2>伙伴状态</h2>
+            <div id="agents"></div>
+          </section>
+          <section class="panel">
+            <h2>待处理事件 <span id="count"></span></h2>
+            <div id="queue"></div>
+          </section>
+        </aside>
+      </div>
+      <footer>仅供本地观察 · 伙伴消息保留原文 · 模拟结果仅检验工程机制</footer>
+    </main>
+    <main id="review" class="wrap" hidden>
+      <section class="review-intro">
+        <div>
+          <span class="eyebrow">离线规则模拟 · 只读回放</span>
+          <h2>主动复核</h2>
+          <p>什么时候值得再查一次？对照四种策略的命中数与复核开销，再逐轮查看证据和改判。</p>
+        </div>
+        <span id="review-seed"></span>
+      </section>
+      <div id="review-body" aria-live="polite"></div>
+      <footer>仅展示已完成的合成实验 · 不调用模型 · 不能据此推断真实认知能力</footer>
+    </main>
+    <main id="lives" class="wrap" hidden>
+      <section class="review-intro">
+        <div>
+          <span class="eyebrow">离线规则模拟 · 只读回放</span>
+          <h2>三种人生</h2>
+          <p>同一套规则经历不同的过去，面对相同的新任务，还会做出一样的选择吗？</p>
+        </div>
+        <span id="lives-seed"></span>
+      </section>
+      <div id="lives-body" aria-live="polite"></div>
+      <footer>仅展示已完成的合成实验 · 观察的是规则与状态的作用，不能推断真实模型的成长</footer>
+    </main>
+    <main id="meta" class="wrap" hidden>
+      <section class="review-intro">
+        <div>
+          <span class="eyebrow">V2.2 · 离线规则模拟 · 只读回放</span>
+          <h2>学会如何思考</h2>
+          <p>错过的证据能让伙伴改进判断方式吗？沿着一次提议，查看它如何通过验证、回退或在陌生任务中失效。</p>
+        </div>
+        <span id="meta-score"></span>
+      </section>
+      <div id="meta-body"></div>
+      <footer>合成数据 · 规则决定提议 · 外部程序裁决 · 未使用真实语言模型</footer>
+    </main>
+    <dialog id="detail" aria-labelledby="title">
+      <div class="dialog-top">
+        <button type="button" id="back">返回</button>
+        <h2 id="title"></h2>
+        <button type="button" id="close" aria-label="关闭">×</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <dialog id="confirm" aria-labelledby="question">
+      <h2 id="question"></h2>
+      <p id="warning"></p>
+      <form method="dialog" class="row">
+        <button value="cancel" autofocus>取消</button>
+        <button value="ok" class="confirm">确认</button>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "yusheng-lab",
+  "version": "2.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node cli.mjs lab",
+    "test": "node --test test/*.test.mjs",
+    "experiments": "node cli.mjs experiments",
+    "replay": "node cli.mjs replay",
+    "review": "node review.mjs study",
+    "review:replay": "node review.mjs replay",
+    "lives": "node lives.mjs study",
+    "lives:replay": "node lives.mjs replay",
+    "check": "npm test && npm run replay && npm run review:replay && npm run lives:replay && npm run meta:replay && npm run escape:replay",
+    "meta": "node meta.mjs study",
+    "meta:replay": "node meta.mjs replay",
+    "escape": "node escape.mjs study",
+    "escape:replay": "node escape.mjs replay",
+    "blind": "node blind.mjs web"
+  }
+}

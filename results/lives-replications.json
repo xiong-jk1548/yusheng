@@ -1,0 +1,742 @@
+[
+  {
+    "seed": 43,
+    "byAgent": {
+      "stable": {
+        "hazard": 0.2941,
+        "trust": 0.5882,
+        "hits": 299,
+        "checks": 35,
+        "utility": 290.25,
+        "wrongEpisodes": 1,
+        "wrongRounds": 5,
+        "delay": 1,
+        "stableLoss": 0,
+        "helped": 18,
+        "harmed": 3
+      },
+      "changing": {
+        "hazard": 0.5588,
+        "trust": 0.7059,
+        "hits": 298,
+        "checks": 47,
+        "utility": 286.25,
+        "wrongEpisodes": 1,
+        "wrongRounds": 5,
+        "delay": 0.875,
+        "stableLoss": 0.25,
+        "helped": 15,
+        "harmed": 4
+      },
+      "rumor": {
+        "hazard": 0.2174,
+        "trust": 0.3043,
+        "hits": 294,
+        "checks": 23,
+        "utility": 288.25,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 1.625,
+        "stableLoss": 0,
+        "helped": 14,
+        "harmed": 0
+      },
+      "blank": {
+        "hits": 298,
+        "checks": 46,
+        "utility": 286.5,
+        "wrongEpisodes": 1,
+        "wrongRounds": 5,
+        "delay": 0.875,
+        "stableLoss": 0,
+        "helped": 13,
+        "harmed": 3
+      }
+    },
+    "interventions": {
+      "stable": {
+        "noHazard": 286.5,
+        "noTrust": 284.25,
+        "noCheck": 241
+      },
+      "changing": {
+        "noHazard": 286.25,
+        "noTrust": 286.5,
+        "noCheck": 246
+      },
+      "rumor": {
+        "noHazard": 284.25,
+        "noTrust": 288.5,
+        "noCheck": 238
+      }
+    },
+    "traceHash": "076bd916efcd246cff6434cf759321e09291a03cbd28b49be7771bfc585086b8",
+    "archiveHash": "60877fde83a563fd70efd81083a3f325a640a524908b7bf6fd6856889bf76946"
+  },
+  {
+    "seed": 44,
+    "byAgent": {
+      "stable": {
+        "hazard": 0.1429,
+        "trust": 0.4286,
+        "hits": 291,
+        "checks": 17,
+        "utility": 286.75,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 1.8125,
+        "stableLoss": 0,
+        "helped": 11,
+        "harmed": 0
+      },
+      "changing": {
+        "hazard": 0.5152,
+        "trust": 0.6667,
+        "hits": 305,
+        "checks": 48,
+        "utility": 293,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 0.4375,
+        "stableLoss": 0.25,
+        "helped": 16,
+        "harmed": 3
+      },
+      "rumor": {
+        "hazard": 0.1,
+        "trust": 0.2,
+        "hits": 251,
+        "checks": 1,
+        "utility": 250.75,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 4.3125,
+        "stableLoss": 0,
+        "helped": 1,
+        "harmed": 0
+      },
+      "blank": {
+        "hits": 305,
+        "checks": 47,
+        "utility": 293.25,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 0.4375,
+        "stableLoss": 0,
+        "helped": 15,
+        "harmed": 3
+      }
+    },
+    "interventions": {
+      "stable": {
+        "noHazard": 293.25,
+        "noTrust": 278.25,
+        "noCheck": 248
+      },
+      "changing": {
+        "noHazard": 293,
+        "noTrust": 293.25,
+        "noCheck": 255
+      },
+      "rumor": {
+        "noHazard": 293.75,
+        "noTrust": 285.75,
+        "noCheck": 248
+      }
+    },
+    "traceHash": "d83fdc9a6daacf87f8a054b47057f0dac65ef7c1843948a4117b75c34b7a2faf",
+    "archiveHash": "edd946f4141c56bd973ac423de3a63ef441e6a43cf1e5925b5a3451237a55654"
+  },
+  {
+    "seed": 45,
+    "byAgent": {
+      "stable": {
+        "hazard": 0.2222,
+        "trust": 0.4444,
+        "hits": 284,
+        "checks": 23,
+        "utility": 278.25,
+        "wrongEpisodes": 1,
+        "wrongRounds": 5,
+        "delay": 1.9375,
+        "stableLoss": 0,
+        "helped": 12,
+        "harmed": 1
+      },
+      "changing": {
+        "hazard": 0.4722,
+        "trust": 0.75,
+        "hits": 302,
+        "checks": 44,
+        "utility": 291,
+        "wrongEpisodes": 1,
+        "wrongRounds": 5,
+        "delay": 0.5625,
+        "stableLoss": 0,
+        "helped": 16,
+        "harmed": 4
+      },
+      "rumor": {
+        "hazard": 0.1538,
+        "trust": 0.0769,
+        "hits": 252,
+        "checks": 2,
+        "utility": 251.5,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 4.25,
+        "stableLoss": 0,
+        "helped": 2,
+        "harmed": 0
+      },
+      "blank": {
+        "hits": 302,
+        "checks": 46,
+        "utility": 290.5,
+        "wrongEpisodes": 1,
+        "wrongRounds": 5,
+        "delay": 0.5625,
+        "stableLoss": 0,
+        "helped": 14,
+        "harmed": 2
+      }
+    },
+    "interventions": {
+      "stable": {
+        "noHazard": 290.5,
+        "noTrust": 277.5,
+        "noCheck": 245
+      },
+      "changing": {
+        "noHazard": 290.5,
+        "noTrust": 291,
+        "noCheck": 251
+      },
+      "rumor": {
+        "noHazard": 288.25,
+        "noTrust": 273.5,
+        "noCheck": 245
+      }
+    },
+    "traceHash": "5edd172f9db11ade9335317b9baa355bd0e42146c3308b4860bf2c9a8e57e7cc",
+    "archiveHash": "498caf57eef0efb2e6b304c270b81a1dee7a26e9bae434b7cf926d87a5e4afb9"
+  },
+  {
+    "seed": 46,
+    "byAgent": {
+      "stable": {
+        "hazard": 0.2222,
+        "trust": 0.5556,
+        "hits": 301,
+        "checks": 35,
+        "utility": 292.25,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 0.9375,
+        "stableLoss": 0,
+        "helped": 16,
+        "harmed": 1
+      },
+      "changing": {
+        "hazard": 0.4333,
+        "trust": 0.7333,
+        "hits": 307,
+        "checks": 46,
+        "utility": 295.5,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 0.5625,
+        "stableLoss": 0,
+        "helped": 20,
+        "harmed": 3
+      },
+      "rumor": {
+        "hazard": 0.2353,
+        "trust": 0.2941,
+        "hits": 290,
+        "checks": 23,
+        "utility": 284.25,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 1.875,
+        "stableLoss": 0,
+        "helped": 13,
+        "harmed": 0
+      },
+      "blank": {
+        "hits": 307,
+        "checks": 47,
+        "utility": 295.25,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 0.5625,
+        "stableLoss": 0,
+        "helped": 17,
+        "harmed": 1
+      }
+    },
+    "interventions": {
+      "stable": {
+        "noHazard": 295.25,
+        "noTrust": 292.75,
+        "noCheck": 239
+      },
+      "changing": {
+        "noHazard": 295.25,
+        "noTrust": 295.5,
+        "noCheck": 239
+      },
+      "rumor": {
+        "noHazard": 295.25,
+        "noTrust": 293.5,
+        "noCheck": 236
+      }
+    },
+    "traceHash": "a632fbf781d6a18a93e16754f705305fe833cac69772db9746febaf35269ca82",
+    "archiveHash": "2b3ec3c47b2a7a30f17bf58d6303407fb2f5551f6650c0201f62628da753af34"
+  },
+  {
+    "seed": 47,
+    "byAgent": {
+      "stable": {
+        "hazard": 0.1111,
+        "trust": 0.4444,
+        "hits": 282,
+        "checks": 17,
+        "utility": 277.75,
+        "wrongEpisodes": 1,
+        "wrongRounds": 6,
+        "delay": 2,
+        "stableLoss": 0,
+        "helped": 11,
+        "harmed": 2
+      },
+      "changing": {
+        "hazard": 0.4865,
+        "trust": 0.6757,
+        "hits": 295,
+        "checks": 46,
+        "utility": 283.5,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 0.4375,
+        "stableLoss": 0,
+        "helped": 14,
+        "harmed": 5
+      },
+      "rumor": {
+        "hazard": 0.0667,
+        "trust": 0.2,
+        "hits": 238,
+        "checks": 0,
+        "utility": 238,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 5.125,
+        "stableLoss": 0,
+        "helped": 0,
+        "harmed": 0
+      },
+      "blank": {
+        "hits": 295,
+        "checks": 46,
+        "utility": 283.5,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 0.4375,
+        "stableLoss": 0,
+        "helped": 14,
+        "harmed": 6
+      }
+    },
+    "interventions": {
+      "stable": {
+        "noHazard": 283.5,
+        "noTrust": 277,
+        "noCheck": 240
+      },
+      "changing": {
+        "noHazard": 283.5,
+        "noTrust": 283.5,
+        "noCheck": 247
+      },
+      "rumor": {
+        "noHazard": 282,
+        "noTrust": 284,
+        "noCheck": 238
+      }
+    },
+    "traceHash": "34fe757be116908beaf830b12654402c3b6491f3336e7b9c7ff251449943c358",
+    "archiveHash": "8c0133b4d68d17a4649df2af898346a25098ae0976f4f6e49b750822f76e6fa1"
+  },
+  {
+    "seed": 48,
+    "byAgent": {
+      "stable": {
+        "hazard": 0.2727,
+        "trust": 0.4545,
+        "hits": 286,
+        "checks": 33,
+        "utility": 277.75,
+        "wrongEpisodes": 2,
+        "wrongRounds": 9,
+        "delay": 1.1875,
+        "stableLoss": 0,
+        "helped": 17,
+        "harmed": 3
+      },
+      "changing": {
+        "hazard": 0.5556,
+        "trust": 0.7222,
+        "hits": 294,
+        "checks": 50,
+        "utility": 281.5,
+        "wrongEpisodes": 1,
+        "wrongRounds": 4,
+        "delay": 0.3125,
+        "stableLoss": 0.75,
+        "helped": 17,
+        "harmed": 3
+      },
+      "rumor": {
+        "hazard": 0.1111,
+        "trust": 0.1667,
+        "hits": 244,
+        "checks": 1,
+        "utility": 243.75,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 4.75,
+        "stableLoss": 0,
+        "helped": 1,
+        "harmed": 0
+      },
+      "blank": {
+        "hits": 291,
+        "checks": 46,
+        "utility": 279.5,
+        "wrongEpisodes": 1,
+        "wrongRounds": 4,
+        "delay": 0.5625,
+        "stableLoss": 0,
+        "helped": 18,
+        "harmed": 4
+      }
+    },
+    "interventions": {
+      "stable": {
+        "noHazard": 278.5,
+        "noTrust": 277.5,
+        "noCheck": 240
+      },
+      "changing": {
+        "noHazard": 281.75,
+        "noTrust": 282.25,
+        "noCheck": 244
+      },
+      "rumor": {
+        "noHazard": 275.75,
+        "noTrust": 270,
+        "noCheck": 242
+      }
+    },
+    "traceHash": "7b32b70e9fa8482eebd6193c477de77c8be924cf33726d087fea6e63603c8c7d",
+    "archiveHash": "e5fe6a326b9cfbc46b138bc8b074086b1d91467ec0dc0de28a8d203d265f6f33"
+  },
+  {
+    "seed": 49,
+    "byAgent": {
+      "stable": {
+        "hazard": 0.2667,
+        "trust": 0.6,
+        "hits": 294,
+        "checks": 29,
+        "utility": 286.75,
+        "wrongEpisodes": 3,
+        "wrongRounds": 14,
+        "delay": 0.75,
+        "stableLoss": 0,
+        "helped": 16,
+        "harmed": 3
+      },
+      "changing": {
+        "hazard": 0.5278,
+        "trust": 0.7778,
+        "hits": 287,
+        "checks": 49,
+        "utility": 274.75,
+        "wrongEpisodes": 1,
+        "wrongRounds": 6,
+        "delay": 0.5,
+        "stableLoss": 0.25,
+        "helped": 12,
+        "harmed": 6
+      },
+      "rumor": {
+        "hazard": 0.1818,
+        "trust": 0.2273,
+        "hits": 277,
+        "checks": 12,
+        "utility": 274,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 2.6875,
+        "stableLoss": 0,
+        "helped": 10,
+        "harmed": 0
+      },
+      "blank": {
+        "hits": 287,
+        "checks": 47,
+        "utility": 275.25,
+        "wrongEpisodes": 1,
+        "wrongRounds": 6,
+        "delay": 0.5,
+        "stableLoss": 0,
+        "helped": 14,
+        "harmed": 7
+      }
+    },
+    "interventions": {
+      "stable": {
+        "noHazard": 275.25,
+        "noTrust": 276.75,
+        "noCheck": 246
+      },
+      "changing": {
+        "noHazard": 275,
+        "noTrust": 275,
+        "noCheck": 250
+      },
+      "rumor": {
+        "noHazard": 267,
+        "noTrust": 266.25,
+        "noCheck": 241
+      }
+    },
+    "traceHash": "a73b55cdfe95f80374a46b72292c276888ab11095a03a1db533d3ad962a0cc4b",
+    "archiveHash": "df8ce04ce00985b01c912a83828aa68dda11dbb07a3f1ed53ca7fe1f058a9fd4"
+  },
+  {
+    "seed": 50,
+    "byAgent": {
+      "stable": {
+        "hazard": 0.25,
+        "trust": 0.6667,
+        "hits": 300,
+        "checks": 32,
+        "utility": 292,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 1.0625,
+        "stableLoss": 0,
+        "helped": 12,
+        "harmed": 4
+      },
+      "changing": {
+        "hazard": 0.5882,
+        "trust": 0.7647,
+        "hits": 304,
+        "checks": 48,
+        "utility": 292,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 0.625,
+        "stableLoss": 0.25,
+        "helped": 14,
+        "harmed": 5
+      },
+      "rumor": {
+        "hazard": 0.1579,
+        "trust": 0.3684,
+        "hits": 284,
+        "checks": 15,
+        "utility": 280.25,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 2.25,
+        "stableLoss": 0,
+        "helped": 11,
+        "harmed": 0
+      },
+      "blank": {
+        "hits": 304,
+        "checks": 47,
+        "utility": 292.25,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 0.625,
+        "stableLoss": 0,
+        "helped": 14,
+        "harmed": 3
+      }
+    },
+    "interventions": {
+      "stable": {
+        "noHazard": 292.25,
+        "noTrust": 288.5,
+        "noCheck": 252
+      },
+      "changing": {
+        "noHazard": 292,
+        "noTrust": 292.25,
+        "noCheck": 252
+      },
+      "rumor": {
+        "noHazard": 292.25,
+        "noTrust": 291.75,
+        "noCheck": 242
+      }
+    },
+    "traceHash": "61f986a0b620a5fb8ef2574fbb03d79009f638e642bc40e6c12939001b5a3d37",
+    "archiveHash": "13619a26373f9134a90f4e3ede8dfc1b59cda77db6c0121a4832541e90af30ac"
+  },
+  {
+    "seed": 51,
+    "byAgent": {
+      "stable": {
+        "hazard": 0.1111,
+        "trust": 0.3333,
+        "hits": 279,
+        "checks": 8,
+        "utility": 277,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 2.5625,
+        "stableLoss": 0,
+        "helped": 8,
+        "harmed": 0
+      },
+      "changing": {
+        "hazard": 0.4412,
+        "trust": 0.7647,
+        "hits": 302,
+        "checks": 44,
+        "utility": 291,
+        "wrongEpisodes": 1,
+        "wrongRounds": 4,
+        "delay": 0.1875,
+        "stableLoss": 0,
+        "helped": 12,
+        "harmed": 2
+      },
+      "rumor": {
+        "hazard": 0.0909,
+        "trust": 0.1818,
+        "hits": 254,
+        "checks": 1,
+        "utility": 253.75,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 4.125,
+        "stableLoss": 0,
+        "helped": 1,
+        "harmed": 0
+      },
+      "blank": {
+        "hits": 302,
+        "checks": 46,
+        "utility": 290.5,
+        "wrongEpisodes": 1,
+        "wrongRounds": 4,
+        "delay": 0.1875,
+        "stableLoss": 0,
+        "helped": 13,
+        "harmed": 3
+      }
+    },
+    "interventions": {
+      "stable": {
+        "noHazard": 291.75,
+        "noTrust": 282.75,
+        "noCheck": 250
+      },
+      "changing": {
+        "noHazard": 290.5,
+        "noTrust": 291,
+        "noCheck": 258
+      },
+      "rumor": {
+        "noHazard": 286.75,
+        "noTrust": 282.75,
+        "noCheck": 250
+      }
+    },
+    "traceHash": "703d98c95429f3979cae5a3db32435406da39a86de618576acdcebeaffb7a14b",
+    "archiveHash": "442eca1a39cb6cf93436a2f563952db2586f6056ddcc7a7af1c65c281985c912"
+  },
+  {
+    "seed": 52,
+    "byAgent": {
+      "stable": {
+        "hazard": 0.375,
+        "trust": 0.75,
+        "hits": 310,
+        "checks": 42,
+        "utility": 299.5,
+        "wrongEpisodes": 1,
+        "wrongRounds": 5,
+        "delay": 0.3125,
+        "stableLoss": 0,
+        "helped": 18,
+        "harmed": 1
+      },
+      "changing": {
+        "hazard": 0.5405,
+        "trust": 0.7297,
+        "hits": 306,
+        "checks": 49,
+        "utility": 293.75,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 0.3125,
+        "stableLoss": 4.5,
+        "helped": 18,
+        "harmed": 2
+      },
+      "rumor": {
+        "hazard": 0.32,
+        "trust": 0.28,
+        "hits": 294,
+        "checks": 32,
+        "utility": 286,
+        "wrongEpisodes": 1,
+        "wrongRounds": 5,
+        "delay": 1.3125,
+        "stableLoss": 0,
+        "helped": 14,
+        "harmed": 1
+      },
+      "blank": {
+        "hits": 310,
+        "checks": 47,
+        "utility": 298.25,
+        "wrongEpisodes": 0,
+        "wrongRounds": 0,
+        "delay": 0.3125,
+        "stableLoss": 0,
+        "helped": 17,
+        "harmed": 1
+      }
+    },
+    "interventions": {
+      "stable": {
+        "noHazard": 293.75,
+        "noTrust": 299.5,
+        "noCheck": 244
+      },
+      "changing": {
+        "noHazard": 293.75,
+        "noTrust": 298.25,
+        "noCheck": 244
+      },
+      "rumor": {
+        "noHazard": 288.25,
+        "noTrust": 298.75,
+        "noCheck": 240
+      }
+    },
+    "traceHash": "0c9328b8ccf339e7d9ae065fbb2f095a4f8ee9033107cccfe61e2432cab16109",
+    "archiveHash": "4a9ef46739874ceebef17301bcd5886877f930488c67446134a9c3baa009be3c"
+  }
+]
