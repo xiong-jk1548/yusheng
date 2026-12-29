@@ -1,3 +1,4 @@
+import { gardenCell } from './garden.mjs'
 // A separate state domain. The original two-player protocols are immutable controls.
 import { random } from './scenario.mjs'
 import { hash } from './review-study.mjs'
@@ -348,7 +349,7 @@ function proposal(s, id, d, source, model) {
   if (d) {
     shape(d, 'base context action bias evidence')
     check(
-      d.base === last && contexts.includes(d.context) && actions.includes(d.action),
+      d.base === last && ((contexts.includes(d.context) && actions.includes(d.action)) || (s.host && a.garden && gardenCell(d.context,d.action))),
       '版本过期或范围无效',
     )
     check(
@@ -662,4 +663,4 @@ export function replay(s) {
 
 // Internal primitives for the server-owned world. The CLI and browser command
 // allowlists above do not expose these functions to an operator or participant.
-export const householdEvents = { event, route, gesture, settle }
+export const householdEvents = { advance, retire, event, route, gesture, settle }

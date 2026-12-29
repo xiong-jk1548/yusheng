@@ -1,3 +1,4 @@
+import { gardenScene, takeGardenTurn, gardenPolicy } from './garden.mjs'
 // The transactional host supplies a clock, navigation and an opaque lease hash.
 // No animation receipt or addressable coordinates accepted from a visitor.
 import { createHome, apply, digest, inspect, householdEvents } from './nursery.mjs'
@@ -176,7 +177,10 @@ export function pulse(w, now, layout) {
       push(w, now, 'gap', { missed })
     }
     w.next = now + w.period
-    if (!w.motion && !s.paused && s.usage.turns < s.limits.turns) start(w, now, layout)
+    if (!w.motion && !s.paused && s.usage.turns < s.limits.turns) {
+      const gardening = takeGardenTurn(w, now, householdEvents, (...args) => push(w, ...args))
+      if (!gardening) start(w, now, layout)
+    }
   }
   trim(w)
   return true
@@ -245,6 +249,7 @@ export function interact(w, c, now, layout, lockHash) {
 export function projection(w) {
   return {
     version: w.version,
+    ...gardenScene(w),
     motion: structuredClone(w.motion),
     members: w.brain.ids.map((id) => {
       const { x, y, room, action, revision, until, lock } = member(w, id)
@@ -259,6 +264,7 @@ export function maintenance(w, c, now) {
     '不支持的维护操作',
     400,
   )
+  if (op === 'manual' && !w.garden?.enabled && String(c.proposal?.context).startsWith('pot-')) throw new WorldError('花盆已关闭')
   if (op === 'pause' && w.motion) stop(w, now, 'pause')
   if (['letter', 'send'].includes(op))
     requireThat(
@@ -279,7 +285,10 @@ export function report(w, id, n) {
   if (id) {
     requireThat(w.brain.ids.includes(id), '未知伙伴', 404)
     try {
-      return n === null ? digest(w.brain, id) : inspect(w.brain, id, Number(n))
+      if (n !== null) return inspect(w.brain, id, Number(n))
+      const summary = digest(w.brain, id)
+      if (w.garden?.enabled) summary.gardenPolicy = gardenPolicy(w.brain.agents[id])
+      return summary
     } catch {
       throw new WorldError('无此记录', 404)
     }
@@ -295,6 +304,7 @@ export function report(w, id, n) {
     limits: w.brain.limits,
     round: w.brain.round,
     pending: w.brain.mail.length,
+    ...gardenScene(w),
     counts: w.counts,
     history: w.history,
   }
