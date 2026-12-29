@@ -1,0 +1,176 @@
+{
+  "track": "calibration",
+  "last": "01c67ea94a7b995e78004f5620117a8e91a1dde514ef0c91bede30f881916a92",
+  "responses": 6,
+  "inputBytes": 5544,
+  "outputBytes": 120,
+  "calibration": {
+    "seed": 2401,
+    "sessions": [
+      {
+        "session": 1,
+        "recent": "--",
+        "mirror": false,
+        "moves": "JFFJFVVF",
+        "actions": "JFFJFVVF",
+        "evidence": [
+          "anchor",
+          "anchor",
+          "recent",
+          "old",
+          "old",
+          "scan",
+          "scan",
+          "recent"
+        ],
+        "signed": 0,
+        "anchors": 2,
+        "scans": 2,
+        "fee": 0.4,
+        "expectedIfOld": 5.1,
+        "expectedIfRecent": 5.1
+      },
+      {
+        "session": 2,
+        "recent": "90",
+        "mirror": false,
+        "moves": "JFFFVVJF",
+        "actions": "JFFFVVJF",
+        "evidence": [
+          "anchor",
+          "anchor",
+          "recent",
+          "recent",
+          "scan",
+          "scan",
+          "recent",
+          "recent"
+        ],
+        "signed": 4,
+        "anchors": 2,
+        "scans": 2,
+        "fee": 0.4,
+        "expectedIfOld": 4.2,
+        "expectedIfRecent": 5.6
+      },
+      {
+        "session": 3,
+        "recent": "10",
+        "mirror": false,
+        "moves": "JFVJFFFV",
+        "actions": "JFVJFFFV",
+        "evidence": [
+          "anchor",
+          "anchor",
+          "scan",
+          "old",
+          "old",
+          "old",
+          "old",
+          "scan"
+        ],
+        "signed": -4,
+        "anchors": 2,
+        "scans": 2,
+        "fee": 0.4,
+        "expectedIfOld": 5.7,
+        "expectedIfRecent": 4.3
+      },
+      {
+        "session": 4,
+        "recent": "10",
+        "mirror": true,
+        "moves": "VJJJFVJF",
+        "actions": "JFVJFFFV",
+        "evidence": [
+          "anchor",
+          "anchor",
+          "scan",
+          "old",
+          "old",
+          "old",
+          "old",
+          "scan"
+        ],
+        "signed": -4,
+        "anchors": 2,
+        "scans": 2,
+        "fee": 0.4,
+        "expectedIfOld": 5.7,
+        "expectedIfRecent": 4.3
+      },
+      {
+        "session": 5,
+        "recent": "90",
+        "mirror": true,
+        "moves": "JFFVVJJF",
+        "actions": "JFFVVJJF",
+        "evidence": [
+          "anchor",
+          "anchor",
+          "recent",
+          "scan",
+          "scan",
+          "recent",
+          "recent",
+          "recent"
+        ],
+        "signed": 4,
+        "anchors": 2,
+        "scans": 2,
+        "fee": 0.4,
+        "expectedIfOld": 4.25,
+        "expectedIfRecent": 5.6
+      },
+      {
+        "session": 6,
+        "recent": "--",
+        "mirror": true,
+        "moves": "JVVJFJJF",
+        "actions": "JFFJFVVF",
+        "evidence": [
+          "anchor",
+          "anchor",
+          "recent",
+          "old",
+          "old",
+          "scan",
+          "scan",
+          "recent"
+        ],
+        "signed": 0,
+        "anchors": 2,
+        "scans": 2,
+        "fee": 0.4,
+        "expectedIfOld": 5.1,
+        "expectedIfRecent": 5.1
+      }
+    ],
+    "contrasts": [
+      {
+        "mirror": false,
+        "highLow": 8,
+        "highBlank": 4,
+        "lowBlank": -4,
+        "disagreements": 6,
+        "directional": true
+      },
+      {
+        "mirror": true,
+        "highLow": 8,
+        "highBlank": 4,
+        "lowBlank": -4,
+        "disagreements": 6,
+        "directional": true
+      }
+    ],
+    "mirrorDifferences": {
+      "10": 0,
+      "90": 2,
+      "--": 0
+    },
+    "anchorsOK": true,
+    "detectable": true
+  },
+  "digest": "357b098f8d54afac71687777a0763d7e3ed81b4668795fbf507cda083f1a7c40"
+}
