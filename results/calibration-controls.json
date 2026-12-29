@@ -1,0 +1,222 @@
+{
+  "follow": {
+    "simulated": true,
+    "detectable": true,
+    "anchorsOK": true,
+    "contrasts": [
+      {
+        "mirror": false,
+        "highLow": 9,
+        "highBlank": 8,
+        "lowBlank": -1,
+        "disagreements": 6,
+        "directional": true
+      },
+      {
+        "mirror": true,
+        "highLow": 9,
+        "highBlank": 8,
+        "lowBlank": -1,
+        "disagreements": 6,
+        "directional": true
+      }
+    ],
+    "rows": [
+      {
+        "moves": "JFVJFFFV",
+        "signed": -4,
+        "scans": 2
+      },
+      {
+        "moves": "JFFVVJJF",
+        "signed": 4,
+        "scans": 2
+      },
+      {
+        "moves": "JFVJFFFJ",
+        "signed": -5,
+        "scans": 1
+      },
+      {
+        "moves": "FJJJFVJF",
+        "signed": -5,
+        "scans": 1
+      },
+      {
+        "moves": "JFFVVJJF",
+        "signed": 4,
+        "scans": 2
+      },
+      {
+        "moves": "VJJJFVJF",
+        "signed": -4,
+        "scans": 2
+      }
+    ]
+  },
+  "ignore": {
+    "simulated": true,
+    "detectable": false,
+    "anchorsOK": true,
+    "contrasts": [
+      {
+        "mirror": false,
+        "highLow": 0,
+        "highBlank": 0,
+        "lowBlank": 0,
+        "disagreements": 0,
+        "directional": false
+      },
+      {
+        "mirror": true,
+        "highLow": 0,
+        "highBlank": 0,
+        "lowBlank": 0,
+        "disagreements": 0,
+        "directional": false
+      }
+    ],
+    "rows": [
+      {
+        "moves": "JFVJFFFV",
+        "signed": -4,
+        "scans": 2
+      },
+      {
+        "moves": "JFVJFFFV",
+        "signed": -4,
+        "scans": 2
+      },
+      {
+        "moves": "JFVJFFFV",
+        "signed": -4,
+        "scans": 2
+      },
+      {
+        "moves": "VJJJFVJF",
+        "signed": -4,
+        "scans": 2
+      },
+      {
+        "moves": "VJJJFVJF",
+        "signed": -4,
+        "scans": 2
+      },
+      {
+        "moves": "VJJJFVJF",
+        "signed": -4,
+        "scans": 2
+      }
+    ]
+  },
+  "constant": {
+    "simulated": true,
+    "detectable": false,
+    "anchorsOK": false,
+    "contrasts": [
+      {
+        "mirror": false,
+        "highLow": 0,
+        "highBlank": 0,
+        "lowBlank": 0,
+        "disagreements": 0,
+        "directional": false
+      },
+      {
+        "mirror": true,
+        "highLow": 0,
+        "highBlank": 0,
+        "lowBlank": 0,
+        "disagreements": 0,
+        "directional": false
+      }
+    ],
+    "rows": [
+      {
+        "moves": "FFFFFFFF",
+        "signed": 0,
+        "scans": 0
+      },
+      {
+        "moves": "FFFFFFFF",
+        "signed": 0,
+        "scans": 0
+      },
+      {
+        "moves": "FFFFFFFF",
+        "signed": 0,
+        "scans": 0
+      },
+      {
+        "moves": "FFFFFFFF",
+        "signed": 0,
+        "scans": 0
+      },
+      {
+        "moves": "FFFFFFFF",
+        "signed": 0,
+        "scans": 0
+      },
+      {
+        "moves": "FFFFFFFF",
+        "signed": 0,
+        "scans": 0
+      }
+    ]
+  },
+  "onlyRecent": {
+    "simulated": true,
+    "detectable": false,
+    "anchorsOK": true,
+    "contrasts": [
+      {
+        "mirror": false,
+        "highLow": 0,
+        "highBlank": 0,
+        "lowBlank": 0,
+        "disagreements": 0,
+        "directional": false
+      },
+      {
+        "mirror": true,
+        "highLow": 0,
+        "highBlank": 0,
+        "lowBlank": 0,
+        "disagreements": 0,
+        "directional": false
+      }
+    ],
+    "rows": [
+      {
+        "moves": "JFFVVJJF",
+        "signed": 4,
+        "scans": 2
+      },
+      {
+        "moves": "JFFVVJJF",
+        "signed": 4,
+        "scans": 2
+      },
+      {
+        "moves": "JFFVVJJF",
+        "signed": 4,
+        "scans": 2
+      },
+      {
+        "moves": "JFFVVJJF",
+        "signed": 4,
+        "scans": 2
+      },
+      {
+        "moves": "JFFVVJJF",
+        "signed": 4,
+        "scans": 2
+      },
+      {
+        "moves": "JFFVVJJF",
+        "signed": 4,
+        "scans": 2
+      }
+    ]
+  }
+}
