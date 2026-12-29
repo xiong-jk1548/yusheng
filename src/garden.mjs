@@ -6,8 +6,8 @@ const round = x => Math.round(x * 10000) / 10000
 const bound = n => Math.max(0, Math.min(4, n))
 const jobOf = action => action.startsWith('ask-') ? action.slice(4) : action
 export function gardenCell(context, action) {
-  return typeof context === 'string' && /^pot-[0-4]-[01]-(heat|rain|mild|late)-(offer|free)$/.test(context) &&
-    (context.endsWith('-offer') ? ['help','decline','wait'] : [...jobs,...jobs.map(j=>'ask-'+j),'wait']).includes(action)
+  return typeof context === 'string' && /^pot-[0-4]-[01]-(heat|rain|mild|late)-(water|drain|tend|free)$/.test(context) &&
+    (!context.endsWith('-free') ? ['help','decline','wait'] : [...jobs,...jobs.map(j=>'ask-'+j),'wait']).includes(action)
 }
 // Draws indexed by episode/slot. Policy choices never consume weather randomness.
 function draw(g, stream) {
@@ -75,13 +75,13 @@ export function gardenPolicy(a) {
 }
 // No access to environment seed, hidden transition, success test or outcomes.
 function select(obs,a,offer,peers,random) {
-  const context=['pot',obs.moisture,Number(obs.tended),obs.phase,offer?'offer':'free'].join('-')
+  const context=['pot',obs.moisture,Number(obs.tended),obs.phase,offer?.job??'free'].join('-')
   const available=jobs.filter(j=>j==='water'?obs.moisture<4:j==='drain'?obs.moisture>0:!obs.tended)
   const choices=offer ? ['help','decline','wait'] :
     ['wait',...available,...(peers.length ? available.map(j=>'ask-'+j) : [])]
   const explore=!obs.fixed && random[0]<.22
   const scores=choices.map(m=>{
-    const p=offer && (a.garden.snapshot??a.garden.partners)[offer.from]
+    const p=offer && a.garden.partners[offer.from]
     // Partners are evaluated from verified joint outcomes, never free-form claims.
     const signal=m==='help' && obs.trust && p ? .12*p.useful/(2+p.helped) : 0
     return round(value(a,context,m)+(guidance(a,context,m)?.bias??0)+signal)
@@ -91,7 +91,7 @@ function select(obs,a,offer,peers,random) {
   let peer=offer?.from
   if (action.startsWith('ask-')) {
     const rates=peers.map(id=>{
-      const r=(a.garden.snapshot??a.garden.partners)[id]
+      const r=a.garden.partners[id]
       return obs.trust && r ? (1+r.completed)/(2+r.sent) : .5
     })
     peer=pick(peers.filter((_,i)=>explore||rates[i]===Math.max(...rates)),2)
@@ -115,7 +115,6 @@ function harvest(g,s,now,event,push) {
     // Split one joint job equally. Marginal effects need not sum to the harvest.
     const share=paired||action==='help' ? .5 : 1
     const impact=share*(Number(bloom)-Number(without(g,work)))
-    const progress=share*work.progress
     const reward=round(Number(bloom)-.45-cost*.06)
     const key=cellKey(context,action)
     const cell=a.garden.cells[key]??={n:0,value:0}
@@ -132,14 +131,14 @@ function harvest(g,s,now,event,push) {
     if(action==='help') {
       const r=partner(a,row.peer)
       r.helped++
-      r.useful+=Math.sign(impact||progress)
+      r.useful+=bloom?1:-1
     }
     if(impact>0)g.totals.positive+=share
     if(impact<0)g.totals.harmful+=share
     const status=reward===0?'skipped':reward>0?'success':'failure'
     event(s,id,'feedback',bloom?'绣球开花':'本轮未开花',{
       source:'garden',cycle:g.cycle,intent:root,context,action,status,reason:bloom?'bloom':'miss',
-      cost,impact,progress,reward,before,after:cell.value,version,reply:row.reply,job:work.job,
+      cost,impact,reward,before,after:cell.value,version,reply:row.reply,job:work.job,
     })
     impacts.push({id,action,impact,cost})
   }
@@ -176,12 +175,11 @@ export function takeGardenTurn(w,now,api,push) {
   const peers=g.social&&!pending&&n<6&&s.usage.messages<s.limits.messages&&s.mail.length<64
     ? ids.filter(x=>x!==id&&free(x)):[]
   const obs={moisture:g.moisture,tended:g.tended,phase:n<=3?g.weather:'late',fixed:g.fixed,trust:g.learn||g.frozen}
-  const choice=select(obs,a,offer,peers,[0,1,2].map(i=>draw(g,10+10*g.steps.length+i)))
+  const choice=select(obs,{garden:{cells:a.garden.cells,general:a.garden.general,partners:a.garden.snapshot??a.garden.partners,turns:a.garden.turns},versions:a.versions},offer,peers,[0,1,2].map(i=>draw(g,10+10*g.steps.length+i)))
   const {context,action,peer,version}=choice
   const ask=action.startsWith('ask-')
   const cost=prices[ask?'ask':action]
   const job=action==='help'?offer.job:jobs.includes(action)?action:null
-  const before=loss(g)
   const root=event(s,id,'decision','花盆 · '+action,{source:'garden',cycle:g.cycle,step:n,
     weather:g.weather,moisture:g.moisture,tended:g.tended,...choice,reply:offer?.root,cost}).id
   delete w.members[id].candidate
@@ -209,9 +207,8 @@ export function takeGardenTurn(w,now,api,push) {
     g.request=null
   }
   applyJob(g,job)
-  const progress=before-loss(g)
   if(n===3)drift(g,g.delta)
-  const row={id,root,context,action,peer,reply:offer?.root,version,cost,job,progress}
+  const row={id,root,context,action,peer,reply:offer?.root,version,cost,job}
   g.steps.push(row)
   push(now,'garden-step',{...row,cycle:g.cycle,step:n,moisture:g.moisture,tended:g.tended,weather:g.weather})
   publish(g,{cycle:g.cycle,id,action,peer,cost,job})
