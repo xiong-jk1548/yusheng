@@ -1,6 +1,6 @@
 # 余生 Yusheng · 家园轻代理实验分支
 
-Node.js 24+ 下运行 `npm run home`，访问 http://127.0.0.1:4184/ 。本地观察 2–32 位伙伴的独立学习、异步交流、指导审核与回放。无需安装依赖或模型密钥。此入口使用合成环境，实景须由宿主页面驱动。关页停止推进。详见 [操作、机制与局限](docs/nursery.md) 和 [通用家园接驳](docs/home-stage.md)。
+Node.js 24+ 下运行 `npm run home`，访问 http://127.0.0.1:4184/ 。本地观察 2–32 位伙伴的独立学习、异步交流、指导审核与回放。无需安装依赖或模型密钥。此入口使用合成环境，实景须由宿主页面驱动。旧单机接驳关页停止推进。另有[服务器共享模式](docs/shared-home.md)，由宿主后端按数据库时间调度，关页后仍可运行。详见 [操作、机制与局限](docs/nursery.md) 和 [通用家园接驳](docs/home-stage.md)。
 
 Run `npm run home` for the offline console or `npm run check` for regression and replay. A separate host supplies the live stage. The small policies learn from action receipts. No language model runs in this branch’s home loop and the smoke checks establish no long-term growth.
 

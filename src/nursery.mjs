@@ -232,7 +232,7 @@ function choose(s, id, context, r) {
   const intent = { id: record.id, agent: id, action, room, target }
   return { intent, context }
 }
-function settle(s, flight, status, reason) {
+function settle(s, flight, status, reason, origin) {
   const { intent, context } = flight
   const { agent: id, action, target, room } = intent
   const a = agent(s, id),
@@ -243,13 +243,13 @@ function settle(s, flight, status, reason) {
   if (success) {
     if (s.host) a.room = room
     a.score++
-    if (action === 'visit') a.relations[target].visits++
+    if (action === 'visit' && origin !== 'attention') a.relations[target].visits++
   }
   if (observed && s.mode !== 'fixed') {
     cell.n++
     cell.value = round(cell.value + 0.25 * (Number(success) - cell.value))
   }
-  const source = s.host ? 'host' : 'simulation'
+  const source = origin ?? (s.host ? 'host' : 'simulation')
   const row = event(
     s,
     id,
@@ -659,3 +659,7 @@ export function replay(s) {
     calls: copy.usage.calls,
   }
 }
+
+// Internal primitives for the server-owned world. The CLI and browser command
+// allowlists above do not expose these functions to an operator or participant.
+export const householdEvents = { event, route, gesture, settle }
