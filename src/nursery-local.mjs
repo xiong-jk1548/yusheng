@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import { createServer } from 'node:http'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -10,6 +11,7 @@ export function session(dir, options = {}, warm = 0) {
     let s = store.load()
     if (!s) {
       s = createHome(options)
+      warm = Math.min(warm, Math.floor(s.limits.turns / s.ids.length))
       if (warm) apply(s, { op: 'step', steps: warm, id: s.ids[0] })
       store.save(s)
     } else {
@@ -20,6 +22,11 @@ export function session(dir, options = {}, warm = 0) {
       )
         throw Error('记录与入口或伙伴名单不符')
       replay(s)
+      // No renderer survives a process restart. Do not reissue or infer the result.
+      if (s.host && (s.flight || s.ids.some((id) => s.agents[id].held))) {
+        apply(s, { op: 'disconnect' })
+        store.save(s)
+      }
     }
     function command(c) {
       if (c.op === 'restore') {
@@ -36,7 +43,8 @@ export function session(dir, options = {}, warm = 0) {
       const next = structuredClone(s)
       let result
       if (c.op === 'snapshot') {
-        if (next.flight) throw Error('请先等动作完成')
+        if (next.flight || (next.host && next.ids.some((id) => next.agents[id].held)))
+          throw Error('请先等动作完成并放下伙伴')
         next.journal.push({ op: 'snapshot' })
         store.snapshot(next)
       } else {
@@ -67,6 +75,8 @@ const assets = new Map([
   ['/home-stage.js', ['home-stage.js', 'text/javascript']],
 ])
 export function localServer(db, hostPage = null) {
+  // Ephemeral generation, never persisted. Stale pages cannot settle or cancel a new flight.
+  let driver = null
   return createServer(async (req, res) => {
     const json = (status, body) => {
       res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' })
@@ -115,8 +125,20 @@ export function localServer(db, hostPage = null) {
       }
       const c = JSON.parse(Buffer.concat(parts).toString())
       if (path === '/stage') {
+        if (c.op === 'connect') {
+          db.command({ op: 'disconnect' })
+          driver = randomUUID()
+          const { members, round, paused } = db.view()
+          return json(200, {
+            driver,
+            paused,
+            rooms: round ? Object.fromEntries(members.map((m) => [m.id, m.room])) : null,
+          })
+        }
+        if (!driver || req.headers['x-driver'] !== driver) throw Error('连接已过期，请刷新家园')
         if (!hostOps.includes(c.op)) throw Error('禁止操作')
         const result = db.command(c)
+        if (c.op === 'disconnect') driver = null
         return json(200, c.op === 'cast' ? { intent: result } : { ok: true })
       }
       if (!publicOps.includes(c.op) && !['manual', 'letter'].includes(c.op)) throw Error('禁止操作')
@@ -125,6 +147,7 @@ export function localServer(db, hostPage = null) {
       }
       db.view(c.id)
       db.command(c)
+      if (c.op === 'restore') driver = null
       return json(200, db.view(c.id))
     } catch (e) {
       json(400, {

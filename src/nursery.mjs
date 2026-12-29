@@ -117,14 +117,9 @@ function policy(s, id) {
       const cell = a.cells[key(context, action)]
       const recent = social(s)
         ? a.messages
+            .filter((m) => m.source === 'peer')
             .slice(-48)
-            .filter(
-              (m) =>
-                m.source === 'peer' &&
-                m.context === context &&
-                m.action === action &&
-                s.time - m.time <= 720,
-            )
+            .filter((m) => m.context === context && m.action === action && s.time - m.time <= 720)
         : []
       const support = recent.reduce((n, m) => n + (m.success ? 1 : -1), 0)
       const v = a.versions.findLast(
@@ -339,7 +334,13 @@ function retire(s, id, v, status) {
   v.status = status
   v.ended = event(s, id, 'revision', '指导 ' + v.id + ' · ' + status, { version: v.id, status }).id
 }
-function proposal(s, id, d, source) {
+function checkModel(model) {
+  check(
+    typeof model === 'string' && /^[\p{L}\p{N} ._/-]{1,60}$/u.test(model) && model.trim(),
+    '来源标识无效',
+  )
+}
+function proposal(s, id, d, source, model) {
   const a = agent(s, id)
   check(guided(s), '该组禁用指导')
   check(s.usage.guides < s.limits.guides, '指导额度不足')
@@ -358,6 +359,7 @@ function proposal(s, id, d, source) {
       Array.isArray(d.evidence) &&
         d.evidence.length >= 2 &&
         d.evidence.length <= 6 &&
+        d.evidence.every((n) => Number.isSafeInteger(n) && n > 0) &&
         new Set(d.evidence).size === d.evidence.length,
       '须有 2–6 个不同的回执',
     )
@@ -386,12 +388,13 @@ function proposal(s, id, d, source) {
     : valid
       ? '本人近期同情境回执支持，最多生效 12 次行动'
       : '证据不属于本人、过旧或方向不符'
-  const row = event(s, id, 'guidance', reason, { source, status })
+  const row = event(s, id, 'guidance', reason, { source, status, ...(model ? { model } : {}) })
   const version = {
     id: row.id,
     time: s.time,
     base: last,
     source,
+    ...(model ? { model } : {}),
     context,
     action,
     bias,
@@ -446,6 +449,7 @@ export function viewHome(s, id = s.ids[0]) {
     time: s.time,
     mode: s.mode,
     host: s.host,
+    flight: s.flight?.intent ?? null,
     usage: s.usage,
     limits: s.limits,
     paused: s.paused,
@@ -466,6 +470,7 @@ export function viewHome(s, id = s.ids[0]) {
   })
 }
 export function digest(s, id) {
+  agent(s, id)
   const { personal: p } = viewHome(s, id)
   return {
     agent: id,
@@ -501,6 +506,15 @@ export const publicOps = [
   'carry',
   'land',
 ]
+function syncRooms(s, map) {
+  check(
+    map &&
+      Object.keys(map).length === s.ids.length &&
+      s.ids.every((id) => Object.hasOwn(map, id) && [...rooms, 'absent'].includes(map[id])),
+    '名单或房间不匹配',
+  )
+  for (const id of s.ids) agent(s, id).room = map[id]
+}
 export const hostOps = ['cast', 'feedback', 'gesture', 'disconnect']
 export function apply(s, c, record = true) {
   check(s.domain === 'nursery-1' && c && typeof c.op === 'string')
@@ -549,16 +563,17 @@ export function apply(s, c, record = true) {
       break
     case 'letter':
       shape(c, 'op id to text model')
-      check(typeof c.model === 'string' && /^[\p{L}\p{N} ._/-]{1,60}$/u.test(c.model))
+      checkModel(c.model)
       route(s, id, c.to, c.text, 'model-transcript', { model: c.model })
       break
     case 'mentor':
       result = simulatedMentor(s, id)
       break
     case 'manual':
-      shape(c, 'op id proposal')
+      shape(c, Object.hasOwn(c, 'model') ? 'op id proposal model' : 'op id proposal')
+      if (Object.hasOwn(c, 'model')) checkModel(c.model)
       check(c.proposal && typeof c.proposal === 'object')
-      result = proposal(s, id, c.proposal, 'mentor-manual')
+      result = proposal(s, id, c.proposal, 'mentor-manual', c.model)
       break
     case 'undo': {
       const v = agent(s, id).versions.findLast((v) => v.status === 'active')
@@ -568,18 +583,13 @@ export function apply(s, c, record = true) {
     }
     case 'cast': {
       check(s.host && !s.flight, '已有动作待确认')
-      check(
-        contexts.includes(c.context) &&
-          c.rooms &&
-          Object.keys(c.rooms).length === s.ids.length &&
-          s.ids.every((id) => Object.hasOwn(c.rooms, id) && [...rooms, 'absent'].includes(c.rooms[id])),
-        '名单或房间不匹配',
-      )
+      check(contexts.includes(c.context), '未知情境')
+      check(s.usage.turns < s.limits.turns, '行动额度不足')
+      syncRooms(s, c.rooms)
       check(
         s.ids.some((id) => c.rooms[id] !== 'absent' && !agent(s, id).held),
         '暂无可行动伙伴',
       )
-      for (const id of s.ids) agent(s, id).room = c.rooms[id]
       advance(s)
       for (let j = 0; j < s.ids.length; j++) {
         const next = s.ids[s.cursor++ % s.ids.length]
@@ -599,6 +609,29 @@ export function apply(s, c, record = true) {
           /^[a-z][a-z0-9_-]{0,39}$/.test(c.reason),
         '非法回执',
       )
+      // A route acknowledgement or a hidden-room animation cannot train the agent.
+      if (record && c.status !== 'skipped') {
+        const success = {
+          walk: 'walk_arrived',
+          visit: 'visit_wave',
+          stars: 'terrace_think',
+          rest: 'rest_queue',
+        }
+        const action = s.flight.intent.action
+        check(
+          c.status === 'success'
+            ? success[action] === c.reason
+            : action === 'rest'
+              ? c.reason === 'rest_failed'
+              : [
+                  'motion_timeout',
+                  'missed_goal',
+                  ...(action === 'visit' ? ['peer_moved'] : []),
+                ].includes(c.reason),
+          '缺少有效呈现回执',
+        )
+      }
+      if (c.rooms) syncRooms(s, c.rooms)
       result = settle(s, s.flight, c.status, c.reason)
       s.flight = null
       break

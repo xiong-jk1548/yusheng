@@ -1,5 +1,5 @@
 import { parseArgs } from 'node:util'
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { setTimeout as wait } from 'node:timers/promises'
 import { session, listen, localServer } from './src/nursery-local.mjs'
@@ -34,6 +34,8 @@ function main() {
 }
 async function write() {
   const web = cmd === 'web'
+  if (!web && cmd !== 'run' && !existsSync(join(dir, 'nursery-v1', 'state.json')))
+    throw Error('请先启动实验')
   const options = {
     ids: o.ids?.split(','),
     mode: o.mode,
@@ -83,7 +85,10 @@ async function write() {
       if (['manual', 'letter', 'send', 'undo', 'mentor'].includes(cmd)) {
         if (!id) throw Error('需要 --id')
         c.id = id
-        if (cmd === 'manual') c.proposal = JSON.parse(readFileSync(0, 'utf8'))
+        if (cmd === 'manual') {
+          c.proposal = JSON.parse(readFileSync(0, 'utf8'))
+          if (o.model !== undefined) c.model = o.model
+        }
         if (cmd === 'letter' || cmd === 'send') {
           c.text = readFileSync(0, 'utf8')
           c.to = o.to

@@ -118,6 +118,8 @@ function availability() {
     $('send').disabled =
       busy || !s || s.paused || s.members.length < 2 || s.usage.messages >= s.limits.messages
   $('retry').disabled = busy
+  $('approve').disabled = busy || !teacher || s.paused || s.usage.guides >= s.limits.guides
+  $('transmit').disabled = $('send').disabled
 }
 
 function render(s, op) {
@@ -126,6 +128,9 @@ function render(s, op) {
   const selected = s.members.find((m) => m.id === s.id)
   $('retry').hidden = !s.host
   $('host').hidden = $('light').hidden = !s.host
+  $('host').textContent = s.flight
+    ? '等待回执 #' + s.flight.id + ' · ' + s.flight.agent + ' · ' + label(s.flight.action)
+    : '由可见家园页面驱动，关页停步。点击重新读取以更新。'
   $('calls').textContent = '模型调用 ' + s.usage.calls
   $('status').textContent = s.paused ? '已暂停' : s.host ? '家园接驳' : '手动推进'
   $('status').classList.toggle('stopped', s.paused)
@@ -171,6 +176,7 @@ function render(s, op) {
   if (switched) {
     $('material').textContent = ''
     $('guide').value = ''
+    $('origin').value = ''
     $('model').value = ''
     $('number').value = ''
   }
@@ -182,7 +188,7 @@ function render(s, op) {
         : ''
     const evidence = v.evidence?.length ? '依据 ' + v.evidence.map((id) => '#' + id).join('、') : ''
     return [
-      label(v.source) + ' · ' + label(v.status),
+      label(v.source) + (v.model ? ' · ' + v.model : '') + ' · ' + label(v.status),
       [change, v.reason, evidence].filter(Boolean).join('\n'),
     ]
   })
@@ -221,7 +227,9 @@ async function request(id, op, fields = {}) {
     if (!response.ok) throw Error(result.error || '本地服务异常')
     render(result, op)
     $('notice').textContent =
-      notices[op] ||
+      (result.host && op === 'restore'
+        ? '已恢复快照，已用预算保留。请刷新家园页重新连接。'
+        : notices[op]) ||
       (op === 'step'
         ? '已推进 ' + fields.steps + ' 轮。'
         : op
@@ -274,7 +282,7 @@ $('approve').onclick = () => {
     return
   }
   if (confirm('仅向 ' + state.id + ' 提议局部偏置，确认记录来源并提交校验？'))
-    request(state.id, 'manual', { proposal })
+    request(state.id, 'manual', { proposal, ...($('origin').value ? { model: $('origin').value } : {}) })
 }
 $('transmit').onclick = () => {
   if (confirm('确认原文由所标模型生成，并允许 ' + state.id + ' 传给 ' + $('to').value + '？'))
