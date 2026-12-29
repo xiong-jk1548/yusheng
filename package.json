@@ -15,13 +15,14 @@
     "review:replay": "node review.mjs replay",
     "lives": "node lives.mjs study",
     "lives:replay": "node lives.mjs replay",
-    "check": "npm test && npm run replay && npm run review:replay && npm run lives:replay && npm run meta:replay && npm run escape:replay && npm run home:smoke",
+    "check": "npm test && npm run replay && npm run review:replay && npm run lives:replay && npm run meta:replay && npm run escape:replay && npm run home:smoke && npm run garden:replay",
     "meta": "node meta.mjs study",
     "meta:replay": "node meta.mjs replay",
     "escape": "node escape.mjs study",
     "escape:replay": "node escape.mjs replay",
     "blind": "node blind.mjs web",
     "home": "node home.mjs web",
-    "home:smoke": "node home-smoke.mjs --verify"
+    "home:smoke": "node home-smoke.mjs --verify",
+    "garden:replay": "node garden-study.mjs verify"
   }
 }
