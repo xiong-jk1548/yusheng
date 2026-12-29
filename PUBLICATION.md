@@ -26,3 +26,7 @@ node blind.mjs score --dir results/p3-23
 ```
 
 A replay checks archived outputs. It does not reproduce a hosted model's hidden prompt, routing, sampling or token usage. Changes to model behavior require a new, independently recorded study. Do not post user logs, credentials or private conversations in issues.
+
+## V2.4 · Local calibration
+
+`npm run calibration:replay` checks the exact six prompts, deterministic controls, first session responses and the sealed score. The record timestamps refer to local entry, not provider-side inference. Only anonymous labels and synthetic task material are needed. No account IDs or private conversations are included. `python3 test/calibration-browser.py` uses offline fixtures only.

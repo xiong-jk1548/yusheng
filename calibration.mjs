@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 // Non-model controls only. Never use a fixture as a participant response.
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
@@ -38,7 +39,7 @@ const controls = Object.fromEntries(['follow','ignore','constant','onlyRecent'].
 if (process.argv[2]==='controls') console.log(JSON.stringify(controls,null,2))
 else if (process.argv[2]==='replay') {
   verify('calibration-controls', controls)
-  const real = grade(new URL('./results/pilot24/',import.meta.url).pathname)
+  const real = grade(fileURLToPath(new URL('./results/pilot24/',import.meta.url)))
   verify('pilot24', real)
   console.log('V2.4 输入、规则对照、六份会话与评分一致', real.digest)
 } else throw Error('node calibration.mjs controls | replay')

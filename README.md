@@ -1,8 +1,12 @@
-# 余生 Yusheng · 认知的童年
+# 余生 Yusheng · 实验能区分不同认知策略吗
 
 一个本地优先的认知实验台。用合成情境、付费核查和可回放的结构化决策，研究冻结模型的记忆、纠错与迁移。V2.3 关心在尽可能匹配的预算下，直接说明原则与案例培养能否在移除原提示后产生不同的跨会话行为。
 
 A local-first research sandbox for memory, evidence checking and transfer with frozen models. V2.3 asks whether case-based exposure and direct instruction lead to different decisions after a fresh session restores only a small external state. This independent, exploratory project has no official affiliation with any model provider.
+
+[V2.4 校准报告](docs/calibration.md) · [事前方案](docs/calibration-plan.md) · [原始记录](results/pilot24/)
+
+六个独立会话在两种题序中都区分了相反的外部偏好，但扫描次数全部达到上限。没有测试偏好能否自然习得。Six hosted sessions distinguished opposing supplied preferences across both forms. All used the full scan allowance. This calibration does not establish learning.
 
 ## 快速开始 · Quick start
 
@@ -17,6 +21,7 @@ npm run blind
 ```sh
 npm start
 npm run check
+npm run calibration:replay
 node blind.mjs score --dir results/p1-23
 node blind.mjs score --dir results/p3-23
 ```
