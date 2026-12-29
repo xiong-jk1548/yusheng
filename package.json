@@ -20,6 +20,7 @@
     "meta:replay": "node meta.mjs replay",
     "escape": "node escape.mjs study",
     "escape:replay": "node escape.mjs replay",
-    "blind": "node blind.mjs web"
+    "blind": "node blind.mjs web",
+    "home": "node home.mjs web"
   }
 }

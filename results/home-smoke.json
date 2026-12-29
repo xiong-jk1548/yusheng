@@ -1,0 +1,156 @@
+[
+  {
+    "seed": 42,
+    "rows": [
+      {
+        "mode": "fixed",
+        "first": 73,
+        "after": 43,
+        "total": 116,
+        "turns": 240,
+        "deliveries": 0,
+        "guides": 0,
+        "calls": 0,
+        "trace": "f66c4ff0abccc01edc07734d339e04c9882861725baee7ef3897b5b378cc0e1e",
+        "changedVsSolo": 153
+      },
+      {
+        "mode": "solo",
+        "first": 84,
+        "after": 47,
+        "total": 131,
+        "turns": 240,
+        "deliveries": 0,
+        "guides": 0,
+        "calls": 0,
+        "trace": "43e696af606dc8ab4b7580ae164036982ad555d7aaf089a2170626c2ccc46821",
+        "changedVsSolo": 0
+      },
+      {
+        "mode": "inbox",
+        "first": 84,
+        "after": 47,
+        "total": 131,
+        "turns": 240,
+        "deliveries": 80,
+        "guides": 0,
+        "calls": 0,
+        "trace": "5a3d01115691f6074cee333ac7a390160eb048cb8202b98bed3f441d19f7c8b4",
+        "changedVsSolo": 0
+      },
+      {
+        "mode": "social",
+        "first": 83,
+        "after": 48,
+        "total": 131,
+        "turns": 240,
+        "deliveries": 80,
+        "guides": 0,
+        "calls": 0,
+        "trace": "2661ed4a7c85e5bdbb751595b21e44592c5b1a495a291492b6196c15e01cc423",
+        "changedVsSolo": 87
+      },
+      {
+        "mode": "mentor",
+        "first": 84,
+        "after": 45,
+        "total": 129,
+        "turns": 240,
+        "deliveries": 0,
+        "guides": 16,
+        "calls": 0,
+        "trace": "800882d76f57bc2ba4359c3a94bad55dba43521d9cbe1cf49d655827e9969d9f",
+        "changedVsSolo": 22
+      },
+      {
+        "mode": "combined",
+        "first": 81,
+        "after": 52,
+        "total": 133,
+        "turns": 240,
+        "deliveries": 80,
+        "guides": 16,
+        "calls": 0,
+        "trace": "03af80840713ac7cc33ddc99f964d60b5f821a2d1eaec9ec82dba5d01c89d2ae",
+        "changedVsSolo": 91
+      }
+    ]
+  },
+  {
+    "seed": 107,
+    "rows": [
+      {
+        "mode": "fixed",
+        "first": 75,
+        "after": 51,
+        "total": 126,
+        "turns": 240,
+        "deliveries": 0,
+        "guides": 0,
+        "calls": 0,
+        "trace": "425f25c64d214134786c86aff7c505e3b728408fc683884e03f22b44bfd8b2b1",
+        "changedVsSolo": 144
+      },
+      {
+        "mode": "solo",
+        "first": 102,
+        "after": 42,
+        "total": 144,
+        "turns": 240,
+        "deliveries": 0,
+        "guides": 0,
+        "calls": 0,
+        "trace": "2077e1c17784426943adb9f279baeb588d3392e3a0ffc31efc1e7433976e66a7",
+        "changedVsSolo": 0
+      },
+      {
+        "mode": "inbox",
+        "first": 102,
+        "after": 42,
+        "total": 144,
+        "turns": 240,
+        "deliveries": 80,
+        "guides": 0,
+        "calls": 0,
+        "trace": "02f42819620a25ce9888041bb71fc76bcabcbaff18465a2c808be2919d7fabaf",
+        "changedVsSolo": 0
+      },
+      {
+        "mode": "social",
+        "first": 100,
+        "after": 45,
+        "total": 145,
+        "turns": 240,
+        "deliveries": 80,
+        "guides": 0,
+        "calls": 0,
+        "trace": "9b8fc520b107eb7edd30110f042a17c5da3cf8cdf85d2f417b70828c5d97594e",
+        "changedVsSolo": 66
+      },
+      {
+        "mode": "mentor",
+        "first": 100,
+        "after": 40,
+        "total": 140,
+        "turns": 240,
+        "deliveries": 0,
+        "guides": 16,
+        "calls": 0,
+        "trace": "94e460defd0f406276cce029b3ab8e2052465f8552964cc1a58ccf53354b7c4b",
+        "changedVsSolo": 58
+      },
+      {
+        "mode": "combined",
+        "first": 100,
+        "after": 46,
+        "total": 146,
+        "turns": 240,
+        "deliveries": 80,
+        "guides": 16,
+        "calls": 0,
+        "trace": "4758276769c2362c5694f2902bcc0559f486141e79e8e960eedde7414a1f813b",
+        "changedVsSolo": 72
+      }
+    ]
+  }
+]
