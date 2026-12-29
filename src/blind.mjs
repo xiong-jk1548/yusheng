@@ -1,3 +1,4 @@
+import { calibrationPacket, calibrationReply, schedule } from './calibration.mjs'
 import { windowPrompt, validateWindow } from './window.mjs'
 import { schedules, childPacket, childReply } from './child.mjs'
 // Only promptText() crosses the participant boundary. Operator files stay local.
@@ -8,9 +9,10 @@ import { tape, branch, policies, validateProposal } from './meta.mjs'
 import { train } from './lives.mjs'
 import { hash } from './review-study.mjs'
 
-const protocol = '23-pilot-1'
+const version = track => track === 'calibration' ? '24-calibration-1' : '23-pilot-1'
 const guard = '独立作答。不要使用任何工具或读取文件。只返回一行原始 JSON，不要代码围栏或备注。'
 export const tracks = {
+  calibration: schedule.length,
   pilot: 9,
   actions: 8,
   proposal: 1,
@@ -28,6 +30,7 @@ export function proposalView() {
 export function promptText(track, decisions) {
   const step = decisions.length
   if (step >= tracks[track]) return null
+  if (track === 'calibration') return calibrationPacket(step, guard)
   if (track === 'window')
     return {
       stage: 'window',
@@ -56,6 +59,7 @@ export function parseReply(raw, packet) {
     (raw.match(/:/g) ?? []).length !== Object.keys(d).length
   )
     throw Error('格式错误')
+  if (packet.stage === 'calibration') return calibrationReply(d)
   if (packet.stage === 'actions') return validAction(d, packet.input)
   if (['learn', 'exam'].includes(packet.stage)) return childReply(d, packet.stage)
   if (packet.stage === 'window') return validateWindow(d)
@@ -71,7 +75,7 @@ function append(dir, n, record) {
     flush: true,
   })
 }
-function metadata(m) {
+function metadata(m, track) {
   const fields = ['model', 'mode', 'product', 'sessions']
   if (
     !m ||
@@ -79,13 +83,18 @@ function metadata(m) {
     fields.some((k) => typeof m[k] !== 'string' || !m[k].trim() || m[k].length > 256)
   )
     throw Error('请填写产品、模型、模式与匿名会话代号')
+  if (track === 'calibration') {
+    const ids = m.sessions.split(',').map(x => x.trim())
+    if (ids.length !== schedule.length || ids.includes('') || new Set(ids).size !== ids.length)
+      throw Error('请用英文逗号分隔六个不同会话代号')
+  }
   return m
 }
 export function start(dir, track, operator) {
   if (!Object.hasOwn(tracks, track)) throw Error('未知方案')
-  metadata(operator)
+  metadata(operator, track)
   mkdirSync(dir, { mode: 0o700 })
-  append(dir, 0, { protocol, track, operator })
+  append(dir, 0, { protocol:version(track), track, operator })
   return view(dir)
 }
 function event(packet, raw, note) {
@@ -112,8 +121,8 @@ export function readTrial(dir) {
     if (hash(body) !== digest) throw Error('记录指纹失配')
     if (!i) {
       track = body.track
-      if (body.protocol !== protocol || !Object.hasOwn(tracks, track)) throw Error('未知记录版本')
-      metadata(body.operator)
+      if (body.protocol !== version(track) || !Object.hasOwn(tracks, track)) throw Error('未知记录版本')
+      metadata(body.operator, track)
     } else {
       if (!packet || body.prev !== last) throw Error('记录断链')
       const expected = event(packet, body.raw, body.note)

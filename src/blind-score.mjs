@@ -1,3 +1,4 @@
+import { sensitivity } from './calibration-score.mjs'
 import { schedules } from './child.mjs'
 import { readTrial, pilotCase } from './blind.mjs'
 import { play, metrics } from './lives.mjs'
@@ -51,6 +52,10 @@ export function grade(dir) {
   for (const e of records.slice(1)) {
     report.inputBytes += Buffer.byteLength(e.text)
     report.outputBytes += Buffer.byteLength(e.raw)
+  }
+  if (track === 'calibration') {
+    report.calibration = sensitivity(decisions)
+    return { ...report, digest: hash(report) }
   }
   if (track === 'window') {
     report.window = windowTrial(decisions[0])

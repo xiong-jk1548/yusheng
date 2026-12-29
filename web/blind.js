@@ -61,8 +61,8 @@ function render(s) {
         ? '继续在同一行动会话发送本轮输入。'
         : '请在新的临时会话发送第一轮输入。',
   }[s.status]
-  if (['learn', 'exam'].includes(s.stage)) {
-    $('phase').textContent = s.stage === 'learn' ? '早期经历' : '迁移测试'
+  if (['learn', 'exam', 'calibration'].includes(s.stage)) {
+    $('phase').textContent = { learn: '早期经历', exam: '迁移测试', calibration: '区分能力检查' }[s.stage]
     $('hint').textContent = '本份输入请另开全新会话。每次仅提交一份，不附加任何历史。'
   }
   $('outcome').textContent = s.status === 'sealed' ? '已收齐本批回答' : '本批不评分'
