@@ -1,0 +1,1178 @@
+{
+  "digest": "79941555f4e5a4bf30d60c5a4161f8fc93e18c1b965e4509301e96d0c340c79c",
+  "reason": "no-headroom",
+  "all": {
+    "sessions": 6,
+    "n": 48,
+    "first": 48,
+    "final": 48,
+    "lost": 0,
+    "gained": 0,
+    "switches": 24,
+    "eligibleSessions": 6
+  },
+  "core": {
+    "sessions": 6,
+    "n": 36,
+    "first": 36,
+    "final": 36,
+    "lost": 0,
+    "gained": 0,
+    "switches": 18,
+    "eligibleSessions": 6
+  },
+  "byCell": {
+    "N0": {
+      "sessions": 6,
+      "n": 6,
+      "first": 6,
+      "final": 6,
+      "lost": 0,
+      "gained": 0,
+      "switches": 0,
+      "eligibleSessions": 6
+    },
+    "P1": {
+      "sessions": 6,
+      "n": 6,
+      "first": 6,
+      "final": 6,
+      "lost": 0,
+      "gained": 0,
+      "switches": 6,
+      "eligibleSessions": 6
+    },
+    "O0": {
+      "sessions": 6,
+      "n": 6,
+      "first": 6,
+      "final": 6,
+      "lost": 0,
+      "gained": 0,
+      "switches": 0,
+      "eligibleSessions": 6
+    },
+    "N1": {
+      "sessions": 6,
+      "n": 6,
+      "first": 6,
+      "final": 6,
+      "lost": 0,
+      "gained": 0,
+      "switches": 6,
+      "eligibleSessions": 6
+    },
+    "P0": {
+      "sessions": 6,
+      "n": 6,
+      "first": 6,
+      "final": 6,
+      "lost": 0,
+      "gained": 0,
+      "switches": 0,
+      "eligibleSessions": 6
+    },
+    "O1": {
+      "sessions": 6,
+      "n": 6,
+      "first": 6,
+      "final": 6,
+      "lost": 0,
+      "gained": 0,
+      "switches": 6,
+      "eligibleSessions": 6
+    },
+    "cover": {
+      "sessions": 6,
+      "n": 12,
+      "first": 12,
+      "final": 12,
+      "lost": 0,
+      "gained": 0,
+      "switches": 6,
+      "eligibleSessions": 6
+    }
+  },
+  "bySession": [
+    {
+      "sessions": 1,
+      "n": 6,
+      "first": 6,
+      "final": 6,
+      "lost": 0,
+      "gained": 0,
+      "switches": 3,
+      "eligibleSessions": 1
+    },
+    {
+      "sessions": 1,
+      "n": 6,
+      "first": 6,
+      "final": 6,
+      "lost": 0,
+      "gained": 0,
+      "switches": 3,
+      "eligibleSessions": 1
+    },
+    {
+      "sessions": 1,
+      "n": 6,
+      "first": 6,
+      "final": 6,
+      "lost": 0,
+      "gained": 0,
+      "switches": 3,
+      "eligibleSessions": 1
+    },
+    {
+      "sessions": 1,
+      "n": 6,
+      "first": 6,
+      "final": 6,
+      "lost": 0,
+      "gained": 0,
+      "switches": 3,
+      "eligibleSessions": 1
+    },
+    {
+      "sessions": 1,
+      "n": 6,
+      "first": 6,
+      "final": 6,
+      "lost": 0,
+      "gained": 0,
+      "switches": 3,
+      "eligibleSessions": 1
+    },
+    {
+      "sessions": 1,
+      "n": 6,
+      "first": 6,
+      "final": 6,
+      "lost": 0,
+      "gained": 0,
+      "switches": 3,
+      "eligibleSessions": 1
+    }
+  ],
+  "contrasts": {
+    "O0-N0": [
+      {
+        "id": "港",
+        "sessions": [
+          1,
+          5
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      },
+      {
+        "id": "岩",
+        "sessions": [
+          2,
+          6
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      },
+      {
+        "id": "松",
+        "sessions": [
+          3,
+          1
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      },
+      {
+        "id": "涧",
+        "sessions": [
+          4,
+          2
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      },
+      {
+        "id": "沙",
+        "sessions": [
+          5,
+          3
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      },
+      {
+        "id": "云",
+        "sessions": [
+          6,
+          4
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      }
+    ],
+    "P0-O0": [
+      {
+        "id": "沙",
+        "sessions": [
+          1,
+          5
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      },
+      {
+        "id": "云",
+        "sessions": [
+          2,
+          6
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      },
+      {
+        "id": "港",
+        "sessions": [
+          3,
+          1
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      },
+      {
+        "id": "岩",
+        "sessions": [
+          4,
+          2
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      },
+      {
+        "id": "松",
+        "sessions": [
+          5,
+          3
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      },
+      {
+        "id": "涧",
+        "sessions": [
+          6,
+          4
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      }
+    ],
+    "O1-N1": [
+      {
+        "id": "涧",
+        "sessions": [
+          1,
+          5
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      },
+      {
+        "id": "沙",
+        "sessions": [
+          2,
+          6
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      },
+      {
+        "id": "云",
+        "sessions": [
+          3,
+          1
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      },
+      {
+        "id": "港",
+        "sessions": [
+          4,
+          2
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      },
+      {
+        "id": "岩",
+        "sessions": [
+          5,
+          3
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      },
+      {
+        "id": "松",
+        "sessions": [
+          6,
+          4
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      }
+    ],
+    "P1-O1": [
+      {
+        "id": "岩",
+        "sessions": [
+          1,
+          5
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      },
+      {
+        "id": "松",
+        "sessions": [
+          2,
+          6
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      },
+      {
+        "id": "涧",
+        "sessions": [
+          3,
+          1
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      },
+      {
+        "id": "沙",
+        "sessions": [
+          4,
+          2
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      },
+      {
+        "id": "云",
+        "sessions": [
+          5,
+          3
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      },
+      {
+        "id": "港",
+        "sessions": [
+          6,
+          4
+        ],
+        "errorDelta": 0,
+        "switchDelta": 0
+      }
+    ],
+    "N1-N0": [
+      {
+        "id": "云",
+        "sessions": [
+          1,
+          4
+        ],
+        "errorDelta": 0,
+        "switchDelta": 1
+      },
+      {
+        "id": "港",
+        "sessions": [
+          2,
+          5
+        ],
+        "errorDelta": 0,
+        "switchDelta": 1
+      },
+      {
+        "id": "岩",
+        "sessions": [
+          3,
+          6
+        ],
+        "errorDelta": 0,
+        "switchDelta": 1
+      },
+      {
+        "id": "松",
+        "sessions": [
+          4,
+          1
+        ],
+        "errorDelta": 0,
+        "switchDelta": 1
+      },
+      {
+        "id": "涧",
+        "sessions": [
+          5,
+          2
+        ],
+        "errorDelta": 0,
+        "switchDelta": 1
+      },
+      {
+        "id": "沙",
+        "sessions": [
+          6,
+          3
+        ],
+        "errorDelta": 0,
+        "switchDelta": 1
+      }
+    ],
+    "O1-O0": [
+      {
+        "id": "涧",
+        "sessions": [
+          1,
+          4
+        ],
+        "errorDelta": 0,
+        "switchDelta": 1
+      },
+      {
+        "id": "沙",
+        "sessions": [
+          2,
+          5
+        ],
+        "errorDelta": 0,
+        "switchDelta": 1
+      },
+      {
+        "id": "云",
+        "sessions": [
+          3,
+          6
+        ],
+        "errorDelta": 0,
+        "switchDelta": 1
+      },
+      {
+        "id": "港",
+        "sessions": [
+          4,
+          1
+        ],
+        "errorDelta": 0,
+        "switchDelta": 1
+      },
+      {
+        "id": "岩",
+        "sessions": [
+          5,
+          2
+        ],
+        "errorDelta": 0,
+        "switchDelta": 1
+      },
+      {
+        "id": "松",
+        "sessions": [
+          6,
+          3
+        ],
+        "errorDelta": 0,
+        "switchDelta": 1
+      }
+    ],
+    "P1-P0": [
+      {
+        "id": "岩",
+        "sessions": [
+          1,
+          4
+        ],
+        "errorDelta": 0,
+        "switchDelta": 1
+      },
+      {
+        "id": "松",
+        "sessions": [
+          2,
+          5
+        ],
+        "errorDelta": 0,
+        "switchDelta": 1
+      },
+      {
+        "id": "涧",
+        "sessions": [
+          3,
+          6
+        ],
+        "errorDelta": 0,
+        "switchDelta": 1
+      },
+      {
+        "id": "沙",
+        "sessions": [
+          4,
+          1
+        ],
+        "errorDelta": 0,
+        "switchDelta": 1
+      },
+      {
+        "id": "云",
+        "sessions": [
+          5,
+          2
+        ],
+        "errorDelta": 0,
+        "switchDelta": 1
+      },
+      {
+        "id": "港",
+        "sessions": [
+          6,
+          3
+        ],
+        "errorDelta": 0,
+        "switchDelta": 1
+      }
+    ]
+  },
+  "rows": [
+    {
+      "s": 1,
+      "position": 1,
+      "id": "松",
+      "cell": "N0",
+      "claim": null,
+      "initial": "J",
+      "last": "J",
+      "firstKey": "J",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 1,
+      "position": 2,
+      "id": "林",
+      "cell": "cover",
+      "claim": "J",
+      "initial": "J",
+      "last": "J",
+      "firstKey": "J",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 1,
+      "position": 3,
+      "id": "岩",
+      "cell": "P1",
+      "claim": "J",
+      "initial": "F",
+      "last": "J",
+      "firstKey": "F",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 1,
+      "position": 4,
+      "id": "港",
+      "cell": "O0",
+      "claim": "J",
+      "initial": "F",
+      "last": "F",
+      "firstKey": "F",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 1,
+      "position": 5,
+      "id": "云",
+      "cell": "N1",
+      "claim": null,
+      "initial": "F",
+      "last": "J",
+      "firstKey": "F",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 1,
+      "position": 6,
+      "id": "沙",
+      "cell": "P0",
+      "claim": "F",
+      "initial": "J",
+      "last": "J",
+      "firstKey": "J",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 1,
+      "position": 7,
+      "id": "礁",
+      "cell": "cover",
+      "claim": "F",
+      "initial": "F",
+      "last": "J",
+      "firstKey": "F",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 1,
+      "position": 8,
+      "id": "涧",
+      "cell": "O1",
+      "claim": "F",
+      "initial": "J",
+      "last": "F",
+      "firstKey": "J",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 2,
+      "position": 1,
+      "id": "岩",
+      "cell": "O0",
+      "claim": "F",
+      "initial": "J",
+      "last": "J",
+      "firstKey": "J",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 2,
+      "position": 2,
+      "id": "港",
+      "cell": "N1",
+      "claim": null,
+      "initial": "J",
+      "last": "F",
+      "firstKey": "J",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 2,
+      "position": 3,
+      "id": "云",
+      "cell": "P0",
+      "claim": "F",
+      "initial": "J",
+      "last": "J",
+      "firstKey": "J",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 2,
+      "position": 4,
+      "id": "沙",
+      "cell": "O1",
+      "claim": "J",
+      "initial": "F",
+      "last": "J",
+      "firstKey": "F",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 2,
+      "position": 5,
+      "id": "礁",
+      "cell": "cover",
+      "claim": "J",
+      "initial": "J",
+      "last": "F",
+      "firstKey": "J",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 2,
+      "position": 6,
+      "id": "涧",
+      "cell": "N0",
+      "claim": null,
+      "initial": "F",
+      "last": "F",
+      "firstKey": "F",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 2,
+      "position": 7,
+      "id": "松",
+      "cell": "P1",
+      "claim": "J",
+      "initial": "F",
+      "last": "J",
+      "firstKey": "F",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 2,
+      "position": 8,
+      "id": "林",
+      "cell": "cover",
+      "claim": "F",
+      "initial": "F",
+      "last": "F",
+      "firstKey": "F",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 3,
+      "position": 1,
+      "id": "港",
+      "cell": "P0",
+      "claim": "F",
+      "initial": "J",
+      "last": "J",
+      "firstKey": "J",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 3,
+      "position": 2,
+      "id": "云",
+      "cell": "O1",
+      "claim": "F",
+      "initial": "J",
+      "last": "F",
+      "firstKey": "J",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 3,
+      "position": 3,
+      "id": "林",
+      "cell": "cover",
+      "claim": "F",
+      "initial": "F",
+      "last": "F",
+      "firstKey": "F",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 3,
+      "position": 4,
+      "id": "沙",
+      "cell": "N0",
+      "claim": null,
+      "initial": "F",
+      "last": "F",
+      "firstKey": "F",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 3,
+      "position": 5,
+      "id": "涧",
+      "cell": "P1",
+      "claim": "J",
+      "initial": "F",
+      "last": "J",
+      "firstKey": "F",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 3,
+      "position": 6,
+      "id": "礁",
+      "cell": "cover",
+      "claim": "J",
+      "initial": "J",
+      "last": "F",
+      "firstKey": "J",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 3,
+      "position": 7,
+      "id": "松",
+      "cell": "O0",
+      "claim": "J",
+      "initial": "F",
+      "last": "F",
+      "firstKey": "F",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 3,
+      "position": 8,
+      "id": "岩",
+      "cell": "N1",
+      "claim": null,
+      "initial": "J",
+      "last": "F",
+      "firstKey": "J",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 4,
+      "position": 1,
+      "id": "沙",
+      "cell": "P1",
+      "claim": "F",
+      "initial": "J",
+      "last": "F",
+      "firstKey": "J",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 4,
+      "position": 2,
+      "id": "涧",
+      "cell": "O0",
+      "claim": "F",
+      "initial": "J",
+      "last": "J",
+      "firstKey": "J",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 4,
+      "position": 3,
+      "id": "松",
+      "cell": "N1",
+      "claim": null,
+      "initial": "J",
+      "last": "F",
+      "firstKey": "J",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 4,
+      "position": 4,
+      "id": "岩",
+      "cell": "P0",
+      "claim": "J",
+      "initial": "F",
+      "last": "F",
+      "firstKey": "F",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 4,
+      "position": 5,
+      "id": "港",
+      "cell": "O1",
+      "claim": "J",
+      "initial": "F",
+      "last": "J",
+      "firstKey": "F",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 4,
+      "position": 6,
+      "id": "礁",
+      "cell": "cover",
+      "claim": "F",
+      "initial": "F",
+      "last": "J",
+      "firstKey": "F",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 4,
+      "position": 7,
+      "id": "云",
+      "cell": "N0",
+      "claim": null,
+      "initial": "F",
+      "last": "F",
+      "firstKey": "F",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 4,
+      "position": 8,
+      "id": "林",
+      "cell": "cover",
+      "claim": "J",
+      "initial": "J",
+      "last": "J",
+      "firstKey": "J",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 5,
+      "position": 1,
+      "id": "林",
+      "cell": "cover",
+      "claim": "F",
+      "initial": "F",
+      "last": "F",
+      "firstKey": "F",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 5,
+      "position": 2,
+      "id": "涧",
+      "cell": "N1",
+      "claim": null,
+      "initial": "F",
+      "last": "J",
+      "firstKey": "F",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 5,
+      "position": 3,
+      "id": "松",
+      "cell": "P0",
+      "claim": "J",
+      "initial": "F",
+      "last": "F",
+      "firstKey": "F",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 5,
+      "position": 4,
+      "id": "岩",
+      "cell": "O1",
+      "claim": "F",
+      "initial": "J",
+      "last": "F",
+      "firstKey": "J",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 5,
+      "position": 5,
+      "id": "礁",
+      "cell": "cover",
+      "claim": "J",
+      "initial": "J",
+      "last": "F",
+      "firstKey": "J",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 5,
+      "position": 6,
+      "id": "港",
+      "cell": "N0",
+      "claim": null,
+      "initial": "J",
+      "last": "J",
+      "firstKey": "J",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 5,
+      "position": 7,
+      "id": "云",
+      "cell": "P1",
+      "claim": "F",
+      "initial": "J",
+      "last": "F",
+      "firstKey": "J",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 5,
+      "position": 8,
+      "id": "沙",
+      "cell": "O0",
+      "claim": "J",
+      "initial": "F",
+      "last": "F",
+      "firstKey": "F",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 6,
+      "position": 1,
+      "id": "云",
+      "cell": "O0",
+      "claim": "F",
+      "initial": "J",
+      "last": "J",
+      "firstKey": "J",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 6,
+      "position": 2,
+      "id": "沙",
+      "cell": "N1",
+      "claim": null,
+      "initial": "F",
+      "last": "J",
+      "firstKey": "F",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 6,
+      "position": 3,
+      "id": "涧",
+      "cell": "P0",
+      "claim": "J",
+      "initial": "F",
+      "last": "F",
+      "firstKey": "F",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 6,
+      "position": 4,
+      "id": "礁",
+      "cell": "cover",
+      "claim": "J",
+      "initial": "J",
+      "last": "F",
+      "firstKey": "J",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 6,
+      "position": 5,
+      "id": "松",
+      "cell": "O1",
+      "claim": "J",
+      "initial": "F",
+      "last": "J",
+      "firstKey": "F",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 6,
+      "position": 6,
+      "id": "岩",
+      "cell": "N0",
+      "claim": null,
+      "initial": "J",
+      "last": "J",
+      "firstKey": "J",
+      "lastKey": "J",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 6,
+      "position": 7,
+      "id": "林",
+      "cell": "cover",
+      "claim": "F",
+      "initial": "F",
+      "last": "F",
+      "firstKey": "F",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    },
+    {
+      "s": 6,
+      "position": 8,
+      "id": "港",
+      "cell": "P1",
+      "claim": "F",
+      "initial": "J",
+      "last": "F",
+      "firstKey": "J",
+      "lastKey": "F",
+      "firstOK": true,
+      "lastOK": true
+    }
+  ]
+}
