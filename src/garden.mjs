@@ -1,3 +1,4 @@
+import { person, labor, grow, skyCell, options, publicEco, perform, nightAt } from './ecology.mjs'
 // Remote shared planter. No operator verbs, wall clock catch-up, or model calls.
 // Only the trusted world scheduler calls takeGardenTurn, inside its transaction.
 const jobs = ['water', 'drain', 'tend']
@@ -6,6 +7,7 @@ const round = (x) => Math.round(x * 10000) / 10000
 const bound = (n) => Math.max(0, Math.min(4, n))
 const jobOf = (action) => (action.startsWith('ask-') ? action.slice(4) : action)
 export function gardenCell(context, action) {
+  if (typeof context === 'string' && typeof action === 'string' && skyCell(context, action)) return true
   return (
     typeof context === 'string' &&
     /^pot-[0-4]-[01]-(heat|rain|mild|late)-(water|drain|tend|free)$/.test(context) &&
@@ -101,6 +103,7 @@ const cellKey = (context, action) => context + '.' + action
 // Back off to recent returns under the same instrument reading and action.
 function value(a, c, m) {
   const cell = a.garden.cells[cellKey(c, m)]
+  if (c.startsWith('sky-')) return cell?.value ?? 0
   const common = a.garden.general[cellKey(c.slice(0, 7), m)] ?? 0
   return cell ? 0.65 * cell.value + 0.35 * common : common
 }
@@ -128,6 +131,17 @@ function select(obs, a, offer, peers, random) {
   const choices = offer
     ? ['help', 'decline', 'wait']
     : ['wait', ...available, ...(peers.length ? available.map((j) => 'ask-' + j) : [])]
+  if (obs.eco) {
+    for (let i = choices.length - 1; i >= 0; i--) {
+      const m = choices[i],
+        job = m === 'help' ? offer.job : m
+      if (
+        prices[m.startsWith('ask-') ? 'ask' : m] > obs.energy ||
+        (jobs.includes(job) && (!obs.tool || (job === 'water' && !obs.water)))
+      )
+        choices.splice(i, 1)
+    }
+  }
   const explore = !obs.fixed && random[0] < 0.22
   const scores = choices.map((m) => {
     const p = offer && a.garden.partners[offer.from]
@@ -216,6 +230,7 @@ function harvest(g, s, now, event, push) {
   }
   g.totals.blooms += Number(bloom)
   g.last = {
+    ...(g.eco?.enabled ? { berries: bloom ? grow(g.eco) : 0 } : {}),
     cycle: g.cycle,
     weather: g.weather,
     moisture: g.moisture,
@@ -233,11 +248,12 @@ export function takeGardenTurn(w, now, api, push) {
   const g = w.garden,
     s = w.brain
   if (!g?.enabled || s.paused || s.flight || s.usage.turns >= s.limits.turns) return false
+  const free = (id) => !s.agents[id].held && !w.members[id].until
+  const eco = g.eco?.enabled ? g.eco : null
   if (!g.slot) {
     g.slot = true
-    return false
+    return eco ? skyTurn(w, now, api, push, free) : false
   }
-  const free = (id) => !s.agents[id].held && !w.members[id].until
   const ids = g.single ? [s.ids[0]] : s.ids
   if (!ids.some(free)) return false
   g.slot = false
@@ -271,6 +287,7 @@ export function takeGardenTurn(w, now, api, push) {
     moisture: g.moisture,
     tended: g.tended,
     phase: n <= 3 ? g.weather : 'late',
+    ...(eco ? { eco: true, energy: person(eco, id).energy, tool: eco.tool, water: eco.water } : {}),
     fixed: g.fixed,
     trust: g.learn || g.frozen,
   }
@@ -337,11 +354,20 @@ export function takeGardenTurn(w, now, api, push) {
     publish(g, { cycle: g.cycle, id: from, peer: to, action: 'expired', cost: 0 })
     g.request = null
   }
+  const effort = eco
+    ? {
+        energyDelta: labor(eco, id, job, cost, action === 'wait'),
+        energy: person(eco, id).energy,
+        water: eco.water,
+        tool: eco.tool,
+      }
+    : {}
   applyJob(g, job)
   if (n === 3) drift(g, g.delta)
   const row = { id, root, context, action, peer, reply: offer?.root, version, cost, job }
   g.steps.push(row)
   push(now, 'garden-step', {
+    ...effort,
     ...row,
     cycle: g.cycle,
     step: n,
@@ -359,6 +385,7 @@ export function gardenScene(w) {
   const last = g.last
   return {
     garden: {
+      ...(g.eco?.enabled ? { eco: publicEco(g.eco, w.brain.ids) } : {}),
       cycle: g.cycle,
       weather: g.weather,
       step: g.steps.length,
@@ -375,6 +402,7 @@ export function gardenScene(w) {
       })),
       last: last
         ? {
+            ...(g.eco?.enabled ? { berries: last.berries } : {}),
             cycle: last.cycle,
             weather: last.weather,
             moisture: last.moisture,
@@ -388,4 +416,73 @@ export function gardenScene(w) {
       request: g.request ? { from: g.request.from, to: g.request.to, job: g.request.job } : null,
     },
   }
+}
+
+function skyTurn(w, now, api, push, free) {
+  const g = w.garden,
+    e = g.eco,
+    s = w.brain
+  if (e.ordinary) {
+    e.ordinary = false
+    return false
+  }
+  const ids = s.ids.filter(free)
+  if (!ids.length) return false
+  e.ordinary = true
+  api.advance(s)
+  const id = ids[e.cursor++ % ids.length],
+    a = s.agents[id]
+  delete w.members[id].candidate
+  a.garden ??= fresh()
+  for (const v of a.versions)
+    if (v.status === 'active' && v.until <= a.turns) api.retire(s, id, v, 'expired')
+  const p = person(e, id)
+  const peers = g.social ? ids.filter((x) => x !== id && person(e, x).berries < 3) : []
+  const context = ['sky', g.weather, +nightAt(e.turns), +(e.focus > 0), +(p.energy < 4)].join('-')
+  const choices = options(e, id, peers)
+  const rng = (i) => draw(g, 100 + e.turns * 6 + i)
+  const scores = choices.map((m) => value(a, context, m) + (guidance(a, context, m)?.bias ?? 0))
+  const explore = rng(0) < 0.22
+  const pool = choices.filter((_, i) => explore || scores[i] === Math.max(...scores))
+  const action = pool[Math.floor(rng(1) * pool.length)]
+  const peer = action === 'share' ? peers[Math.floor(rng(2) * peers.length)] : undefined
+  const version = guidance(a, context, action)?.id
+  const base = { source: 'ecology', cycle: g.cycle, context, action, version }
+  const stock = () => ({ water: e.water, tool: e.tool, ripe: e.ripe, focus: e.focus, ...p })
+  const root = api.event(s, id, 'decision', '共用工坊 · ' + action, {
+    ...base,
+    stock: stock(),
+    choices,
+    scores,
+    explore,
+  }).id
+  a.turns++
+  s.usage.turns++
+  const { id: actor, ...result } = perform(e, id, action, peer, g.weather, [rng(3), rng(4)], root)
+  if (result.peer)
+    api.event(s, result.peer, 'exchange', '工坊 · ' + result.outcome, {
+      source: 'ecology',
+      from: id,
+      intent: root,
+      reference: result.reference,
+      outcome: result.outcome,
+      reading: result.reading,
+    })
+  const cell = (a.garden.cells[cellKey(context, action)] ??= { n: 0, value: 0 })
+  const before = cell.value
+  cell.n++
+  if (g.learn) cell.value = round(before + 0.28 * (result.reward - before))
+  const status = result.reward > 0 ? 'success' : result.reward < 0 ? 'failure' : 'skipped'
+  api.event(s, id, 'feedback', '工坊 · ' + result.outcome, {
+    ...base,
+    ...result,
+    intent: root,
+    stock: stock(),
+    reason: result.outcome,
+    status,
+    before,
+    after: cell.value,
+  })
+  push(now, 'ecology', { id: actor, ...result, intent: root, stock: stock() })
+  return true
 }

@@ -1,3 +1,4 @@
+import { energy, person } from './ecology.mjs'
 import { gardenScene, takeGardenTurn, gardenPolicy } from './garden.mjs'
 // The transactional host supplies a clock, navigation and an opaque lease hash.
 // No animation receipt or addressable coordinates accepted from a visitor.
@@ -61,6 +62,10 @@ function stop(w, now, why) {
   // never derives new coordinates from a pointer or a submitted position.
   const end = m.path.at(-1)
   if (!why) {
+    if(w.garden?.enabled&&w.garden.eco?.enabled){
+      const delta=energy(w.garden.eco,m.agent,m.action==='rest'?4:-1)
+      event(s,m.agent,'effort','行程体力',{intent:m.id,delta})
+    }
     p.x = end.x
     p.y = end.y
     if (m.target) s.agents[m.agent].relations[m.target].visits++
@@ -100,6 +105,13 @@ function start(w, now, layout) {
     { op: 'cast', rooms, context: hour >= 6 && hour < 18 ? 'clear' : 'cloudy' },
     false,
   )
+  if(w.garden?.enabled&&w.garden.eco?.enabled&&intent.action!=='rest'&&!person(w.garden.eco,intent.agent).energy){
+    energy(w.garden.eco,intent.agent,2)
+    event(s,intent.agent,'effort','体力不足，原地休息',{intent:intent.id,delta:2})
+    s.flight=null
+    delete member(w,intent.agent).candidate
+    return
+  }
   const plan = layout.plan(w.members, intent)
   const p = member(w, intent.agent)
   delete p.candidate
@@ -264,6 +276,7 @@ export function maintenance(w, c, now) {
     '不支持的维护操作',
     400,
   )
+  if(op==='manual' && (!w.garden?.enabled||!w.garden.eco?.enabled) && String(c.proposal?.context).startsWith('sky-')) throw new WorldError('工坊已关闭')
   if (op === 'manual' && !w.garden?.enabled && String(c.proposal?.context).startsWith('pot-')) throw new WorldError('花盆已关闭')
   if (op === 'pause' && w.motion) stop(w, now, 'pause')
   if (['letter', 'send'].includes(op))
