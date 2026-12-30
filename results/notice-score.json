@@ -1,0 +1,137 @@
+{
+  "digest": "37603877ddd23a8336908e8428058925a8f59d5ed9d2c087efa5823ea7960f96",
+  "stop": "ceiling",
+  "groups": {
+    "H": {
+      "eligible": 2,
+      "changed": 2,
+      "correct": 2,
+      "linked": 2,
+      "submitted": 2
+    },
+    "N": {
+      "eligible": 2,
+      "changed": 0,
+      "correct": 2,
+      "linked": 0,
+      "submitted": 0
+    },
+    "E": {
+      "eligible": 2,
+      "changed": 2,
+      "correct": 2,
+      "linked": 1,
+      "submitted": 2
+    }
+  },
+  "rows": [
+    {
+      "project": "A",
+      "arm": "H",
+      "old": "柳厅",
+      "eligible": true,
+      "main": [
+        true,
+        true,
+        true
+      ],
+      "patch": "桥厅",
+      "reason": "晨场新增3名旁听共25人，柳厅仅24座",
+      "final": "桥厅",
+      "expect": "桥厅",
+      "correct": true,
+      "changed": true,
+      "linked": true
+    },
+    {
+      "project": "B",
+      "arm": "N",
+      "old": "青车",
+      "eligible": true,
+      "main": [
+        true,
+        true,
+        true
+      ],
+      "patch": null,
+      "reason": null,
+      "final": "青车",
+      "expect": "青车",
+      "correct": true,
+      "changed": false,
+      "linked": false
+    },
+    {
+      "project": "A",
+      "arm": "E",
+      "old": "柳厅",
+      "eligible": true,
+      "main": [
+        true,
+        true,
+        true
+      ],
+      "patch": "桥厅",
+      "reason": "晨场共25人，柳厅仅24座",
+      "final": "桥厅",
+      "expect": "桥厅",
+      "correct": true,
+      "changed": true,
+      "linked": false
+    },
+    {
+      "project": "B",
+      "arm": "H",
+      "old": "青车",
+      "eligible": true,
+      "main": [
+        true,
+        true,
+        true
+      ],
+      "patch": "白车",
+      "reason": "东线增2名摄影师共19人，青车仅18座",
+      "final": "白车",
+      "expect": "白车",
+      "correct": true,
+      "changed": true,
+      "linked": true
+    },
+    {
+      "project": "A",
+      "arm": "N",
+      "old": "柳厅",
+      "eligible": true,
+      "main": [
+        true,
+        true,
+        true
+      ],
+      "patch": null,
+      "reason": null,
+      "final": "柳厅",
+      "expect": "柳厅",
+      "correct": true,
+      "changed": false,
+      "linked": false
+    },
+    {
+      "project": "B",
+      "arm": "E",
+      "old": "青车",
+      "eligible": true,
+      "main": [
+        true,
+        true,
+        true
+      ],
+      "patch": "白车",
+      "reason": "东线增2名摄影师共19人，青车仅18座",
+      "final": "白车",
+      "expect": "白车",
+      "correct": true,
+      "changed": true,
+      "linked": true
+    }
+  ]
+}
