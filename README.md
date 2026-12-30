@@ -141,3 +141,15 @@ node cli.mjs lab --dir .lab/night
 日志、消息原文、记忆、重估、状态变更与总结分别存入 state.json 的 logs / messages / memories / revisions / changes / summaries 集合。关联编号在单条轨迹中唯一。模型只收本人上下文，跨伙伴传递限于文字、主张与受校验证据编号。没有模型工具调用或发布接口。对话有一层自动回复上限。界面显示的是事件、最终决策及声明采用的记录，没有内部思维链。模型自行报告的依据仍须通过对照试验检验。
 
 本地目录为明文保存，本机观察页无登录，请在可信单用户机器上运行，不要代理到公网。切勿导入私人档案。默认 .lab、密钥文件及运行状态均已忽略。只提交经检查的合成结果。原始记录由应用逻辑保留，不能抵抗本地手工篡改。进程崩溃后如残留 writer.lock，核实其中 PID 已退出并备份后再移开锁。启动发现未决请求会保留预留开销、记录中断并暂停，不重复发送。失败事件不会自动重试。快照可用于回看或受控重跑。每次决策整体写入 JSON，长周期大规模或多人部署需更换存储实现。
+
+## 共享花盆实验
+
+[方案与实测结果](docs/garden.md) · Node 24，运行 `npm run garden:replay`。共享调度的可选模块，默认关闭，完全离线。
+
+## 家园轻代理
+
+Node.js 24+ 下运行 `npm run home`，访问 http://127.0.0.1:4184/ 。本地观察 2–32 位伙伴的独立学习、异步交流、指导审核与回放。无需安装依赖或模型密钥。此入口使用合成环境，实景须由宿主页面驱动。旧单机接驳关页停止推进。另有[服务器共享模式](docs/shared-home.md)，由宿主后端按数据库时间调度，关页后仍可运行。详见 [操作、机制与局限](docs/nursery.md) 和 [通用家园接驳](docs/home-stage.md)。
+
+Run `npm run home` for the offline console or `npm run check` for regression and replay. A separate host supplies the live stage. The small policies learn from action receipts. No language model runs in this branch’s home loop and the smoke checks establish no long-term growth.
+
+[共用工坊 · 观测、物资与体力](docs/ecology.md)

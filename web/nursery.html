@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>余生 · 家园实验室</title>
+    <link rel="stylesheet" href="/nursery.css" />
+    <script type="module" src="/nursery.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <svg width="35" height="35" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#163f40" />
+          <ellipse
+            cx="20"
+            cy="20"
+            rx="15"
+            ry="6"
+            transform="rotate(-38 20 20)"
+            stroke="#ffdc9f"
+            stroke-width="1.4"
+          />
+          <path d="M20 7Q20 20 10 20Q20 20 20 33Q20 20 30 20Q20 20 20 7" fill="white" />
+          <circle cx="11" cy="11" r="2" fill="#ffdc9f" />
+        </svg>
+        <h1>余生 · 家园实验室</h1>
+        <span id="calls">本地模拟</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="sky" aria-label="实验控制">
+        <svg class="chart" viewBox="0 0 460 260" fill="none" aria-hidden="true">
+          <g stroke="#a2decf" stroke-opacity=".24" transform="rotate(-30 220 130)">
+            <ellipse cx="225" cy="155" rx="192" ry="96" />
+            <ellipse cx="225" cy="155" rx="155" ry="61" />
+            <circle cx="70" cy="155" r="4" fill="#ffdc9f" />
+            <circle cx="225" cy="59" r="3" fill="#9cd3c4" />
+          </g>
+          <g fill="#ffdc9f">
+            <path d="M163 80q0 12 -10 12q10 0 10 12q0 -12 10 -12q-10 0 -10 -12" />
+            <circle cx="264" cy="132" r="2" />
+            <circle cx="99" cy="54" r="1.5" />
+            <circle cx="343" cy="100" r="1.5" />
+            <circle cx="253" cy="200" r="1.5" />
+          </g>
+        </svg>
+        <div>
+          <div class="row"><span id="mode">模拟时间</span><span id="status">读取中</span></div>
+          <div class="row"><strong id="time">—</strong><span id="round"></span></div>
+          <p id="host" hidden>由家园页面驱动动作和手势</p>
+          <div class="row usage"><span id="turns"></span><span id="messages"></span></div>
+        </div>
+        <div class="controls">
+          <div class="row">
+            <button id="pause" data-op="pause" disabled>暂停</button>
+            <button id="batch" data-op="step" disabled>推进 10 轮</button>
+            <button id="step" class="primary" data-op="step" disabled>推进 1 轮 →</button>
+          </div>
+          <div class="row">
+            <span id="slot">单槽 · 恢复不退预算</span>
+            <button data-op="snapshot" disabled>保存快照</button>
+            <button data-op="restore" disabled>回到快照</button>
+          </div>
+        </div>
+      </section>
+      <div class="row notice">
+        <p id="notice" role="status">正在读取本地实验</p>
+        <button id="retry" hidden>重新读取</button>
+      </div>
+      <nav id="members" aria-label="选择伙伴"></nav>
+      <section id="profile" hidden>
+        <div class="row identity">
+          <h2 id="name"></h2>
+          <span id="position"></span>
+          <div class="row actions">
+            <button data-op="pet">摸头</button>
+            <button data-op="carry">抓抱</button>
+            <button data-op="land">放下</button>
+          </div>
+        </div>
+        <div class="columns">
+          <div class="stack">
+            <section>
+              <div class="row">
+                <h3>行动与反馈</h3>
+                <span id="score"></span>
+              </div>
+              <ol id="events" tabindex="0" aria-label="个人足迹，最新在前"></ol>
+            </section>
+            <section>
+              <h3>策略变化</h3>
+              <p>按情境记录尝试次数和反馈学习值。社会与导师列分别显示两类额外影响。</p>
+              <p id="light" hidden>家园场景中，晴朗对应明亮，多云对应昏暗。</p>
+              <table aria-label="个人策略">
+                <thead>
+                  <tr>
+                    <th>情境</th>
+                    <th>行动</th>
+                    <th>尝试</th>
+                    <th>学习值</th>
+                    <th>社会</th>
+                    <th>导师</th>
+                  </tr>
+                </thead>
+                <tbody id="policy"></tbody>
+              </table>
+            </section>
+          </div>
+          <div class="stack">
+            <section>
+              <div class="row">
+                <h3>异步信箱</h3>
+                <span id="pending"></span>
+              </div>
+              <ol id="inbox" tabindex="0" aria-label="个人消息，最新在前"></ol>
+              <form id="letter">
+                <div class="row">
+                  <label for="to" id="sender"></label
+                  ><select id="to" required></select>
+                </div>
+                <textarea
+                  id="text"
+                  aria-label="留言原文"
+                  rows="2"
+                  maxlength="240"
+                  required
+                  placeholder="仅转录实验用留言，请勿输入私人内容"
+                ></textarea>
+                <div class="row">
+                  <p>操作者转录，非模型生成</p>
+                  <button class="primary" id="send">投递留言</button>
+                </div>
+              </form>
+            </section>
+            <section>
+              <div class="row">
+                <h3>导师记录</h3>
+                <span>本地规则模拟</span>
+              </div>
+              <p>向模拟导师请求一次建议。证据不足时可暂缓修改。</p>
+              <div class="row guide">
+                <button data-op="mentor">模拟导师提议</button>
+                <button data-op="undo">撤销建议</button>
+              </div>
+              <details id="maintenance">
+                <summary>档案维护 · 人工转交</summary>
+                <p>仅供本机操作者。先核实本人回执，切勿转交私密信息。消息内容无指令权限。</p>
+                <div class="row">
+                  <button id="brief">本期摘要</button
+                  ><input
+                    id="number"
+                    type="number"
+                    min="1"
+                    placeholder="记录号"
+                    aria-label="记录号"
+                  /><button id="lookup">查原文</button>
+                </div>
+                <pre id="material" tabindex="0"></pre>
+                <label for="origin">建议来源（选填，操作者声明）</label>
+                <input id="origin" maxlength="60" placeholder="可见模型或试验标识" />
+                <label for="guide">导师 JSON 建议</label>
+                <textarea
+                  id="guide"
+                  rows="4"
+                  placeholder='{"base":0,"context":"cloudy","action":"walk","bias":0.1,"evidence":[2,16]}'
+                ></textarea>
+                <button id="approve">审核并校验建议</button>
+                <p>转录外部模型原文时，沿用上方信箱选择的收件人及正文。来源由操作者声明。</p>
+                <div class="row">
+                  <input
+                    id="model"
+                    maxlength="60"
+                    placeholder="可见模型标识"
+                    aria-label="可见模型标识"
+                  /><button id="transmit">确认转录模型原文</button>
+                </div>
+              </details>
+              <ol id="versions" tabindex="0" aria-label="建议版本，最新在前"></ol>
+            </section>
+            <section>
+              <h3>伙伴关系</h3>
+              <table aria-label="个人往来">
+                <thead>
+                  <tr>
+                    <th>伙伴</th>
+                    <th>寄出</th>
+                    <th>收到</th>
+                    <th>拜访</th>
+                  </tr>
+                </thead>
+                <tbody id="relations"></tbody>
+              </table>
+            </section>
+          </div>
+        </div>
+      </section>
+      <footer>本地实验 · 每轮模拟 60 秒 · 小代理的行动与反馈来自实验环境 · 不发布内容</footer>
+    </main>
+  </body>
+</html>

@@ -46,7 +46,7 @@ export function openStore(dir) {
       write(snap, s)
       save(s)
     },
-    restore(s) {
+    restore(s, prepare) {
       if (!existsSync(snap)) throw Error('请先保存快照')
       const previous = read(snap)
       const archive = 'archive-' + randomUUID() + '.json'
@@ -55,6 +55,7 @@ export function openStore(dir) {
       previous.usage = structuredClone(s.usage)
       previous.limits = structuredClone(s.limits)
       log(previous, 'lab', 'restore', { archive })
+      prepare?.(previous, archive)
       save(previous)
       return previous
     },
