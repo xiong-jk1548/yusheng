@@ -34,6 +34,8 @@
 
 ## 家园判断更新（离线）
 
+[六项封存方案](series-plan.md) · [分项结果与反例](series-results.md)。当前研究分支使用 `npm run series:replay`，已纳入完整校验。
+
 [暂缓之后的方案](probe-plan.md) · [结果与限制](probe-results.md) · [逐拍轨迹](../results/probe-traces.json)。额外读数在反转时优于遮蔽，但暂缓触发没有超过固定早查。`npm run check:all` 已含本轮。
 
 [事前审阅和方案](revision-plan.md) · [首轮报告](revision-results.md) · [逐拍数据](../results/revision-traces.json)。额外折减在反转中增加正确选择，但稳定时也损失有效判断。未接入家园。Linux 完整复验用 `npm run check:all`，原 `check` 不含兴趣三轮及本轮重放。
