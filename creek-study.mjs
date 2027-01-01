@@ -43,13 +43,13 @@ function run(seed, group) {
         blooms: g.totals.blooms,
         clear: e.totals.clear,
         refill: e.totals.filled - c.stats.added,
-        turns: w.brain.usage.turns,
-        messages: w.brain.usage.messages,
+        turns: w.prior.turns + w.brain.usage.turns,
+        messages: w.prior.messages + w.brain.usage.messages,
       })
   }
   assert.equal(c.t, 600)
   assert.equal(g.cycle, 400)
-  assert.equal(w.brain.usage.turns, 4800)
+  assert.equal(w.prior.turns + w.brain.usage.turns, 4800)
   assert.equal(w.brain.usage.calls, 0)
   return { seed, group, half: windows[0], end: windows[1] }
 }
