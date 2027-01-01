@@ -1,0 +1,98 @@
+{
+  "NF": {
+    "main": true,
+    "hits": [
+      "K",
+      "R"
+    ],
+    "miss": [],
+    "reverse": [],
+    "unrelated": [],
+    "cost": 2,
+    "exact": true
+  },
+  "HB": {
+    "main": true,
+    "hits": [
+      "K",
+      "R"
+    ],
+    "miss": [],
+    "reverse": [],
+    "unrelated": [],
+    "cost": 2,
+    "exact": true
+  },
+  "DF": {
+    "main": true,
+    "hits": [
+      "K",
+      "R"
+    ],
+    "miss": [],
+    "reverse": [],
+    "unrelated": [],
+    "cost": 2,
+    "exact": true
+  },
+  "PB": {
+    "main": true,
+    "hits": [
+      "K",
+      "R"
+    ],
+    "miss": [],
+    "reverse": [],
+    "unrelated": [],
+    "cost": 2,
+    "exact": true
+  },
+  "PF": {
+    "main": true,
+    "hits": [
+      "K",
+      "R"
+    ],
+    "miss": [],
+    "reverse": [],
+    "unrelated": [],
+    "cost": 2,
+    "exact": true
+  },
+  "DB": {
+    "main": true,
+    "hits": [
+      "K",
+      "R"
+    ],
+    "miss": [],
+    "reverse": [],
+    "unrelated": [],
+    "cost": 2,
+    "exact": true
+  },
+  "HF": {
+    "main": true,
+    "hits": [
+      "K",
+      "R"
+    ],
+    "miss": [],
+    "reverse": [],
+    "unrelated": [],
+    "cost": 2,
+    "exact": true
+  },
+  "NB": {
+    "main": true,
+    "hits": [
+      "K",
+      "R"
+    ],
+    "miss": [],
+    "reverse": [],
+    "unrelated": [],
+    "cost": 2,
+    "exact": true
+  }
+}

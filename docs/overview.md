@@ -44,6 +44,10 @@
 
 [事前审阅和方案](revision-plan.md) · [首轮报告](revision-results.md) · [逐拍数据](../results/revision-traces.json)。额外折减在反转中增加正确选择，但稳定时也损失有效判断。未接入家园。Linux 完整复验用 `npm run check:all`，原 `check` 不含兴趣三轮及本轮重放。
 
+## 成熟模型的适时调用
+
+[文献综合](literature-synthesis-20-guanlan-2027-01-02.md) · [审阅与方案](dispatch-plan.md) · [八会话结果](dispatch-results.md)。普通任务中的可选提交再次饱和，不能推断外部经历普遍无用。
+
 ## 按问题阅读
 
 | 问题 | 材料与观察 |

@@ -37,6 +37,7 @@
     "series:replay": "node series.mjs verify",
     "applicability:replay": "node applicability-study.mjs verify",
     "recovery:replay": "node recovery-study.mjs verify",
-    "check:all": "npm run check && npm run interest:replay && npm run question:replay && npm run return:replay && node interest-audit.mjs && node return-audit.mjs && node facts.mjs replay results/fact-raw | cmp - results/fact-score.json && node notice.mjs replay results/notice-raw | cmp - results/notice-score.json && npm run revision:replay && npm run probe:replay && npm run series:replay && npm run applicability:replay && npm run recovery:replay && sha256sum --quiet -c SHA256SUMS"
+    "dispatch:replay": "node dispatch.mjs verify",
+    "check:all": "npm run check && npm run interest:replay && npm run question:replay && npm run return:replay && node interest-audit.mjs && node return-audit.mjs && node facts.mjs replay results/fact-raw | cmp - results/fact-score.json && node notice.mjs replay results/notice-raw | cmp - results/notice-score.json && npm run revision:replay && npm run probe:replay && npm run series:replay && npm run applicability:replay && npm run recovery:replay && npm run dispatch:replay && sha256sum --quiet -c SHA256SUMS"
   }
 }
