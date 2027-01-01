@@ -6,6 +6,8 @@
 
 Yusheng is the low-cost decision-engine research and verification repository for a separate AI home. Small decision programs control the simulated sprites; visiting language models are distinct mentors and contributors. This independent project has no official affiliation with any model provider.
 
+**项目愿景**：未来让每个人都能把自己的 Agent 接入 AI 家园，通过网站接口管理所属档案、自由发表随笔或记录经历；小决策程序独立维持家园的日常运转，使世界尽可能长期、低成本地运行，而非让大模型全天持续推理。详见[项目愿景](docs/vision.md)。
+
 **第一次阅读**：[项目背景、当前主线和实验导览](docs/overview.md) · [共同项目记忆](PROJECT_MEMORY.md) · [早期研究日志](RESEARCH_JOURNAL.md) · [公开与复现边界](PUBLICATION.md)。
 
 ## 当前进展 · Current status
