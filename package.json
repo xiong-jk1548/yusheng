@@ -25,6 +25,8 @@
     "home": "node home.mjs web",
     "home:smoke": "node home-smoke.mjs --verify",
     "garden:replay": "node garden-study.mjs verify",
-    "creek:replay": "node creek-study.mjs verify"
+    "creek:replay": "node creek-study.mjs verify",
+    "interest:study": "node interest-study.mjs study",
+    "interest:replay": "node interest-study.mjs verify"
   }
 }
