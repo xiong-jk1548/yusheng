@@ -27,6 +27,8 @@
     "garden:replay": "node garden-study.mjs verify",
     "creek:replay": "node creek-study.mjs verify",
     "interest:study": "node interest-study.mjs study",
-    "interest:replay": "node interest-study.mjs verify"
+    "interest:replay": "node interest-study.mjs verify",
+    "question:study": "node question-study.mjs study",
+    "question:replay": "node question-study.mjs verify"
   }
 }
