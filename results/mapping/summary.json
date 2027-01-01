@@ -1,0 +1,4023 @@
+{
+  "L": {
+    "matched": {
+      "first": {
+        "actions": 1024,
+        "success": 507.5,
+        "updates": 0,
+        "start": {
+          "direction": 0.525,
+          "mse": 0.11000000000000003,
+          "correct": 33.6,
+          "wrong": 30.4,
+          "rest": 0,
+          "changed": 16
+        },
+        "seen": {
+          "direction": 0.525,
+          "mse": 0.11000000000000006,
+          "correct": 33.6,
+          "wrong": 30.4,
+          "rest": 0,
+          "changed": 16
+        },
+        "before": {
+          "direction": 0.525,
+          "mse": 0.11000000000000003,
+          "correct": 33.6,
+          "wrong": 30.4,
+          "rest": 0,
+          "changed": 16
+        },
+        "locked": {
+          "direction": 0.475,
+          "mse": 0.11500000000000002,
+          "correct": 30.4,
+          "wrong": 33.6,
+          "rest": 0,
+          "changed": 16
+        },
+        "early": {
+          "direction": 0.475,
+          "mse": 0.11500000000000002,
+          "correct": 30.4,
+          "wrong": 33.6,
+          "rest": 0,
+          "changed": 16
+        },
+        "end": {
+          "direction": 0.475,
+          "mse": 0.11500000000000002,
+          "correct": 30.4,
+          "wrong": 33.6,
+          "rest": 0,
+          "changed": 16
+        }
+      },
+      "table": {
+        "actions": 1024,
+        "success": 507.5,
+        "updates": 1024,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.816015625,
+          "mse": 0.017866896382812504,
+          "correct": 46.6,
+          "wrong": 7.15,
+          "rest": 10.25,
+          "changed": 24.2
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        }
+      },
+      "archive": {
+        "actions": 1024,
+        "success": 507.5,
+        "updates": 1024,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.823046875,
+          "mse": 0.017398437500000006,
+          "correct": 47.95,
+          "wrong": 6.6,
+          "rest": 9.45,
+          "changed": 22.5
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        }
+      },
+      "linear": {
+        "actions": 1024,
+        "success": 507.5,
+        "updates": 1024,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.884375,
+          "mse": 0.00724751144674102,
+          "correct": 51.4,
+          "wrong": 3.4,
+          "rest": 9.2,
+          "changed": 12.6
+        },
+        "before": {
+          "direction": 0.88125,
+          "mse": 0.007248775949291628,
+          "correct": 51.2,
+          "wrong": 3.7,
+          "rest": 9.1,
+          "changed": 13.8
+        },
+        "locked": {
+          "direction": 0.11875,
+          "mse": 0.20316643033803264,
+          "correct": 3.7,
+          "wrong": 51.2,
+          "rest": 9.1,
+          "changed": 13.8
+        },
+        "early": {
+          "direction": 0.75703125,
+          "mse": 0.030310482074566124,
+          "correct": 39.95,
+          "wrong": 7.8,
+          "rest": 16.25,
+          "changed": 25.1
+        },
+        "end": {
+          "direction": 0.93984375,
+          "mse": 0.0064491880429037845,
+          "correct": 55.65,
+          "wrong": 1.4,
+          "rest": 6.95,
+          "changed": 10.4
+        }
+      },
+      "pairs": {
+        "actions": 1024,
+        "success": 507.5,
+        "updates": 1024,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.82109375,
+          "mse": 0.025160794980526112,
+          "correct": 48,
+          "wrong": 8.95,
+          "rest": 7.05,
+          "changed": 19.9
+        },
+        "before": {
+          "direction": 0.8140625,
+          "mse": 0.02485000083362851,
+          "correct": 48.9,
+          "wrong": 8.65,
+          "rest": 6.45,
+          "changed": 18.7
+        },
+        "locked": {
+          "direction": 0.1859375,
+          "mse": 0.21713126715978598,
+          "correct": 8.65,
+          "wrong": 48.9,
+          "rest": 6.45,
+          "changed": 18.7
+        },
+        "early": {
+          "direction": 0.66953125,
+          "mse": 0.05367197324879484,
+          "correct": 36.8,
+          "wrong": 16.25,
+          "rest": 10.95,
+          "changed": 34.1
+        },
+        "end": {
+          "direction": 0.83671875,
+          "mse": 0.025846571086030935,
+          "correct": 50.15,
+          "wrong": 7.2,
+          "rest": 6.65,
+          "changed": 18.4
+        }
+      },
+      "frozen": {
+        "actions": 1024,
+        "success": 507.5,
+        "updates": 0,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        }
+      },
+      "net": {
+        "actions": 1024,
+        "success": 507.5,
+        "updates": 1024,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.87421875,
+          "mse": 0.008352465711943329,
+          "correct": 51,
+          "wrong": 3.75,
+          "rest": 9.25,
+          "changed": 12.6
+        },
+        "before": {
+          "direction": 0.8828125,
+          "mse": 0.008341862462556218,
+          "correct": 51.2,
+          "wrong": 3.35,
+          "rest": 9.45,
+          "changed": 13.5
+        },
+        "locked": {
+          "direction": 0.1171875,
+          "mse": 0.19276722291065734,
+          "correct": 3.35,
+          "wrong": 51.2,
+          "rest": 9.45,
+          "changed": 13.5
+        },
+        "early": {
+          "direction": 0.7859375,
+          "mse": 0.030637370269877985,
+          "correct": 36.35,
+          "wrong": 6.15,
+          "rest": 21.5,
+          "changed": 27.3
+        },
+        "end": {
+          "direction": 0.9390625,
+          "mse": 0.007473427423811303,
+          "correct": 55.55,
+          "wrong": 1.9,
+          "rest": 6.55,
+          "changed": 9.5
+        }
+      }
+    },
+    "free": {
+      "first": {
+        "actions": 1024,
+        "success": 510.05,
+        "updates": 0,
+        "start": {
+          "direction": 0.525,
+          "mse": 0.11000000000000003,
+          "correct": 33.6,
+          "wrong": 30.4,
+          "rest": 0,
+          "changed": 16
+        },
+        "seen": {
+          "direction": 0.525,
+          "mse": 0.11000000000000006,
+          "correct": 33.6,
+          "wrong": 30.4,
+          "rest": 0,
+          "changed": 16
+        },
+        "before": {
+          "direction": 0.525,
+          "mse": 0.11000000000000003,
+          "correct": 33.6,
+          "wrong": 30.4,
+          "rest": 0,
+          "changed": 16
+        },
+        "locked": {
+          "direction": 0.475,
+          "mse": 0.11500000000000002,
+          "correct": 30.4,
+          "wrong": 33.6,
+          "rest": 0,
+          "changed": 16
+        },
+        "early": {
+          "direction": 0.475,
+          "mse": 0.11500000000000002,
+          "correct": 30.4,
+          "wrong": 33.6,
+          "rest": 0,
+          "changed": 16
+        },
+        "end": {
+          "direction": 0.475,
+          "mse": 0.11500000000000002,
+          "correct": 30.4,
+          "wrong": 33.6,
+          "rest": 0,
+          "changed": 16
+        }
+      },
+      "table": {
+        "actions": 451.35,
+        "success": 243.8,
+        "updates": 451.35,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.68671875,
+          "mse": 0.03451602831640625,
+          "correct": 22,
+          "wrong": 4.3,
+          "rest": 37.7,
+          "changed": 29.6
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        }
+      },
+      "archive": {
+        "actions": 549.15,
+        "success": 281.65,
+        "updates": 549.15,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.68515625,
+          "mse": 0.03487742012314186,
+          "correct": 29.8,
+          "wrong": 6.1,
+          "rest": 28.1,
+          "changed": 35.2
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        }
+      },
+      "linear": {
+        "actions": 808.2,
+        "success": 505.9,
+        "updates": 808.2,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.85546875,
+          "mse": 0.007930355495887446,
+          "correct": 49.2,
+          "wrong": 3.9,
+          "rest": 10.9,
+          "changed": 12.5
+        },
+        "before": {
+          "direction": 0.8640625,
+          "mse": 0.00794340773980482,
+          "correct": 49.05,
+          "wrong": 3.8,
+          "rest": 11.15,
+          "changed": 12.1
+        },
+        "locked": {
+          "direction": 0.1359375,
+          "mse": 0.19059877059468738,
+          "correct": 3.8,
+          "wrong": 49.05,
+          "rest": 11.15,
+          "changed": 12.1
+        },
+        "early": {
+          "direction": 0.67890625,
+          "mse": 0.04202934999221432,
+          "correct": 31.1,
+          "wrong": 10.2,
+          "rest": 22.7,
+          "changed": 28
+        },
+        "end": {
+          "direction": 0.90390625,
+          "mse": 0.006822840466131968,
+          "correct": 52.2,
+          "wrong": 2.55,
+          "rest": 9.25,
+          "changed": 14.2
+        }
+      },
+      "pairs": {
+        "actions": 867.95,
+        "success": 512.85,
+        "updates": 867.95,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.78984375,
+          "mse": 0.027289877935111267,
+          "correct": 45.75,
+          "wrong": 9.85,
+          "rest": 8.4,
+          "changed": 23.2
+        },
+        "before": {
+          "direction": 0.79375,
+          "mse": 0.02729071759293289,
+          "correct": 46.7,
+          "wrong": 9.3,
+          "rest": 8,
+          "changed": 21.8
+        },
+        "locked": {
+          "direction": 0.20625,
+          "mse": 0.20233104325353488,
+          "correct": 9.3,
+          "wrong": 46.7,
+          "rest": 8,
+          "changed": 21.8
+        },
+        "early": {
+          "direction": 0.64921875,
+          "mse": 0.05243705890877305,
+          "correct": 35.55,
+          "wrong": 15.5,
+          "rest": 12.95,
+          "changed": 34.5
+        },
+        "end": {
+          "direction": 0.81328125,
+          "mse": 0.025085562211939173,
+          "correct": 48.3,
+          "wrong": 8.35,
+          "rest": 7.35,
+          "changed": 22.1
+        }
+      },
+      "frozen": {
+        "actions": 202.9,
+        "success": 101.55,
+        "updates": 0,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        }
+      },
+      "net": {
+        "actions": 709.6,
+        "success": 429.75,
+        "updates": 709.6,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04999999999999994,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.83984375,
+          "mse": 0.012765876939172738,
+          "correct": 45.95,
+          "wrong": 4.55,
+          "rest": 13.5,
+          "changed": 14.9
+        },
+        "before": {
+          "direction": 0.84765625,
+          "mse": 0.012757601902489327,
+          "correct": 45.55,
+          "wrong": 4.75,
+          "rest": 13.7,
+          "changed": 15.4
+        },
+        "locked": {
+          "direction": 0.15234375,
+          "mse": 0.16645590287702008,
+          "correct": 4.75,
+          "wrong": 45.55,
+          "rest": 13.7,
+          "changed": 15.4
+        },
+        "early": {
+          "direction": 0.57109375,
+          "mse": 0.04753724796656788,
+          "correct": 14.75,
+          "wrong": 6.45,
+          "rest": 42.8,
+          "changed": 18.1
+        },
+        "end": {
+          "direction": 0.8625,
+          "mse": 0.010202973001863732,
+          "correct": 49.4,
+          "wrong": 4.05,
+          "rest": 10.55,
+          "changed": 14.6
+        }
+      }
+    }
+  },
+  "X": {
+    "matched": {
+      "first": {
+        "actions": 1024,
+        "success": 506.9,
+        "updates": 0,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.125,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "seen": {
+          "direction": 0.5,
+          "mse": 0.125,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.125,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.125,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.125,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.125,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        }
+      },
+      "table": {
+        "actions": 1024,
+        "success": 506.9,
+        "updates": 1024,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.921484375,
+          "mse": 0.018606559619140626,
+          "correct": 54.05,
+          "wrong": 2.05,
+          "rest": 7.9,
+          "changed": 17.6
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        }
+      },
+      "archive": {
+        "actions": 1024,
+        "success": 506.9,
+        "updates": 1024,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.925390625,
+          "mse": 0.017421874999999996,
+          "correct": 56.3,
+          "wrong": 1.85,
+          "rest": 5.85,
+          "changed": 14.1
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        }
+      },
+      "linear": {
+        "actions": 1024,
+        "success": 506.9,
+        "updates": 1024,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.49609375,
+          "mse": 0.06976402682611889,
+          "correct": 19.3,
+          "wrong": 18.4,
+          "rest": 26.3,
+          "changed": 34
+        },
+        "before": {
+          "direction": 0.5046875,
+          "mse": 0.06976432578335842,
+          "correct": 19.55,
+          "wrong": 18.25,
+          "rest": 26.2,
+          "changed": 35.7
+        },
+        "locked": {
+          "direction": 0.4953125,
+          "mse": 0.06979075395564557,
+          "correct": 18.25,
+          "wrong": 19.55,
+          "rest": 26.2,
+          "changed": 35.7
+        },
+        "early": {
+          "direction": 0.5140625,
+          "mse": 0.07029387385424302,
+          "correct": 18.55,
+          "wrong": 19.45,
+          "rest": 26,
+          "changed": 35.8
+        },
+        "end": {
+          "direction": 0.496875,
+          "mse": 0.0713813987603483,
+          "correct": 20.15,
+          "wrong": 19.3,
+          "rest": 24.55,
+          "changed": 35.3
+        }
+      },
+      "pairs": {
+        "actions": 1024,
+        "success": 506.9,
+        "updates": 1024,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.934375,
+          "mse": 0.021439361568535698,
+          "correct": 57.5,
+          "wrong": 2.75,
+          "rest": 3.75,
+          "changed": 11.4
+        },
+        "before": {
+          "direction": 0.9328125,
+          "mse": 0.020938484925348905,
+          "correct": 57.4,
+          "wrong": 2.6,
+          "rest": 4,
+          "changed": 11
+        },
+        "locked": {
+          "direction": 0.0671875,
+          "mse": 0.2725241458820341,
+          "correct": 2.6,
+          "wrong": 57.4,
+          "rest": 4,
+          "changed": 11
+        },
+        "early": {
+          "direction": 0.703125,
+          "mse": 0.05321392349518713,
+          "correct": 39.35,
+          "wrong": 13.4,
+          "rest": 11.25,
+          "changed": 31.7
+        },
+        "end": {
+          "direction": 0.91484375,
+          "mse": 0.022487592515109383,
+          "correct": 55.5,
+          "wrong": 3.6,
+          "rest": 4.9,
+          "changed": 13.8
+        }
+      },
+      "frozen": {
+        "actions": 1024,
+        "success": 506.9,
+        "updates": 0,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        }
+      },
+      "net": {
+        "actions": 1024,
+        "success": 506.9,
+        "updates": 1024,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.52734375,
+          "mse": 0.06506109912394471,
+          "correct": 15.85,
+          "wrong": 14.05,
+          "rest": 34.1,
+          "changed": 30.3
+        },
+        "before": {
+          "direction": 0.528125,
+          "mse": 0.06530957957627401,
+          "correct": 15.6,
+          "wrong": 14.3,
+          "rest": 34.1,
+          "changed": 31.4
+        },
+        "locked": {
+          "direction": 0.471875,
+          "mse": 0.06844096157504068,
+          "correct": 14.3,
+          "wrong": 15.6,
+          "rest": 34.1,
+          "changed": 31.4
+        },
+        "early": {
+          "direction": 0.5015625,
+          "mse": 0.06722339752866004,
+          "correct": 13.15,
+          "wrong": 14.75,
+          "rest": 36.1,
+          "changed": 29.3
+        },
+        "end": {
+          "direction": 0.5140625,
+          "mse": 0.06686528581345388,
+          "correct": 17.05,
+          "wrong": 16.9,
+          "rest": 30.05,
+          "changed": 28.3
+        }
+      }
+    },
+    "free": {
+      "first": {
+        "actions": 1024,
+        "success": 510.8,
+        "updates": 0,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.125,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "seen": {
+          "direction": 0.5,
+          "mse": 0.125,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.125,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.125,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.125,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.125,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        }
+      },
+      "table": {
+        "actions": 456.55,
+        "success": 250.5,
+        "updates": 456.55,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.737109375,
+          "mse": 0.04199998928320313,
+          "correct": 27.1,
+          "wrong": 1.65,
+          "rest": 35.25,
+          "changed": 31.3
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        }
+      },
+      "archive": {
+        "actions": 555.25,
+        "success": 287.35,
+        "updates": 555.25,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.75546875,
+          "mse": 0.036982728696223856,
+          "correct": 35,
+          "wrong": 2.3,
+          "rest": 26.7,
+          "changed": 33.6
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        }
+      },
+      "linear": {
+        "actions": 547.75,
+        "success": 268.3,
+        "updates": 547.75,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.46484375,
+          "mse": 0.06826334300240708,
+          "correct": 15.15,
+          "wrong": 15.65,
+          "rest": 33.2,
+          "changed": 24.5
+        },
+        "before": {
+          "direction": 0.4703125,
+          "mse": 0.06826436354292499,
+          "correct": 15.55,
+          "wrong": 16.15,
+          "rest": 32.3,
+          "changed": 24.4
+        },
+        "locked": {
+          "direction": 0.5296875,
+          "mse": 0.06810544404936876,
+          "correct": 16.15,
+          "wrong": 15.55,
+          "rest": 32.3,
+          "changed": 24.4
+        },
+        "early": {
+          "direction": 0.490625,
+          "mse": 0.06852266808876138,
+          "correct": 15.65,
+          "wrong": 16.55,
+          "rest": 31.8,
+          "changed": 28.9
+        },
+        "end": {
+          "direction": 0.4765625,
+          "mse": 0.06656482394664304,
+          "correct": 13.85,
+          "wrong": 14.2,
+          "rest": 35.95,
+          "changed": 18.9
+        }
+      },
+      "pairs": {
+        "actions": 883.65,
+        "success": 542.95,
+        "updates": 883.65,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.88671875,
+          "mse": 0.025919207990969133,
+          "correct": 53.25,
+          "wrong": 4.3,
+          "rest": 6.45,
+          "changed": 18.1
+        },
+        "before": {
+          "direction": 0.89375,
+          "mse": 0.025594198156700044,
+          "correct": 54.45,
+          "wrong": 4.5,
+          "rest": 5.05,
+          "changed": 16
+        },
+        "locked": {
+          "direction": 0.10625,
+          "mse": 0.2463218717478707,
+          "correct": 4.5,
+          "wrong": 54.45,
+          "rest": 5.05,
+          "changed": 16
+        },
+        "early": {
+          "direction": 0.66953125,
+          "mse": 0.05767506220869069,
+          "correct": 37.3,
+          "wrong": 15,
+          "rest": 11.7,
+          "changed": 34.1
+        },
+        "end": {
+          "direction": 0.890625,
+          "mse": 0.02534195313567879,
+          "correct": 53.4,
+          "wrong": 4.55,
+          "rest": 6.05,
+          "changed": 17.6
+        }
+      },
+      "frozen": {
+        "actions": 202.9,
+        "success": 102.35,
+        "updates": 0,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        }
+      },
+      "net": {
+        "actions": 397.95,
+        "success": 194.1,
+        "updates": 397.95,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.48203125,
+          "mse": 0.0644593543324117,
+          "correct": 9.4,
+          "wrong": 8.65,
+          "rest": 45.95,
+          "changed": 16.9
+        },
+        "before": {
+          "direction": 0.4703125,
+          "mse": 0.06450028112699747,
+          "correct": 9.85,
+          "wrong": 8.8,
+          "rest": 45.35,
+          "changed": 18.1
+        },
+        "locked": {
+          "direction": 0.5296875,
+          "mse": 0.06521482915205704,
+          "correct": 8.8,
+          "wrong": 9.85,
+          "rest": 45.35,
+          "changed": 18.1
+        },
+        "early": {
+          "direction": 0.50234375,
+          "mse": 0.06589734782848686,
+          "correct": 11,
+          "wrong": 11.85,
+          "rest": 41.15,
+          "changed": 20.2
+        },
+        "end": {
+          "direction": 0.4703125,
+          "mse": 0.06525884754327292,
+          "correct": 8.5,
+          "wrong": 8,
+          "rest": 47.5,
+          "changed": 14.3
+        }
+      }
+    }
+  },
+  "M": {
+    "matched": {
+      "first": {
+        "actions": 1024,
+        "success": 506.8,
+        "updates": 0,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.10499999999999998,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "seen": {
+          "direction": 0.5,
+          "mse": 0.10499999999999998,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.10499999999999998,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.10499999999999995,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.10499999999999995,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.10499999999999995,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "overNeutral": 2,
+        "overPairs": 0,
+        "transfer": false,
+        "recovery": false
+      },
+      "table": {
+        "actions": 1024,
+        "success": 506.8,
+        "updates": 1024,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.77734375,
+          "mse": 0.01720951917382812,
+          "correct": 42.9,
+          "wrong": 8.15,
+          "rest": 12.95,
+          "changed": 28.4
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "overNeutral": 0,
+        "overPairs": 0,
+        "transfer": false,
+        "recovery": false
+      },
+      "archive": {
+        "actions": 1024,
+        "success": 506.8,
+        "updates": 1024,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.789453125,
+          "mse": 0.01798437499999999,
+          "correct": 44.9,
+          "wrong": 7.85,
+          "rest": 11.25,
+          "changed": 26.6
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "overNeutral": 0,
+        "overPairs": 0,
+        "transfer": false,
+        "recovery": false
+      },
+      "linear": {
+        "actions": 1024,
+        "success": 506.8,
+        "updates": 1024,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.7375,
+          "mse": 0.030718004430655404,
+          "correct": 40.3,
+          "wrong": 9.45,
+          "rest": 14.25,
+          "changed": 18.6
+        },
+        "before": {
+          "direction": 0.73828125,
+          "mse": 0.03072777372910297,
+          "correct": 40.45,
+          "wrong": 10.2,
+          "rest": 13.35,
+          "changed": 19.8
+        },
+        "locked": {
+          "direction": 0.26171875,
+          "mse": 0.11126599836611897,
+          "correct": 10.2,
+          "wrong": 40.45,
+          "rest": 13.35,
+          "changed": 19.8
+        },
+        "early": {
+          "direction": 0.66015625,
+          "mse": 0.039062867669078224,
+          "correct": 29.7,
+          "wrong": 12.9,
+          "rest": 21.4,
+          "changed": 29
+        },
+        "end": {
+          "direction": 0.74140625,
+          "mse": 0.031479048121091854,
+          "correct": 40.25,
+          "wrong": 10.35,
+          "rest": 13.4,
+          "changed": 20.1
+        },
+        "overNeutral": 20,
+        "overPairs": 2,
+        "transfer": true,
+        "recovery": true
+      },
+      "pairs": {
+        "actions": 1024,
+        "success": 506.8,
+        "updates": 1024,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.7875,
+          "mse": 0.026940867531137752,
+          "correct": 46.05,
+          "wrong": 10.35,
+          "rest": 7.6,
+          "changed": 22.7
+        },
+        "before": {
+          "direction": 0.82578125,
+          "mse": 0.02642051680852105,
+          "correct": 49.7,
+          "wrong": 8.05,
+          "rest": 6.25,
+          "changed": 18
+        },
+        "locked": {
+          "direction": 0.17421875,
+          "mse": 0.19807229469771193,
+          "correct": 8.05,
+          "wrong": 49.7,
+          "rest": 6.25,
+          "changed": 18
+        },
+        "early": {
+          "direction": 0.6109375,
+          "mse": 0.0532734047936241,
+          "correct": 34.1,
+          "wrong": 20.2,
+          "rest": 9.7,
+          "changed": 33
+        },
+        "end": {
+          "direction": 0.8,
+          "mse": 0.027273270600078187,
+          "correct": 46.6,
+          "wrong": 9.3,
+          "rest": 8.1,
+          "changed": 23.9
+        },
+        "overNeutral": 20,
+        "overPairs": 0,
+        "transfer": true,
+        "recovery": true
+      },
+      "frozen": {
+        "actions": 1024,
+        "success": 506.8,
+        "updates": 0,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.5,
+          "mse": 0.04249999999999999,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "overNeutral": 0,
+        "overPairs": 0,
+        "transfer": false,
+        "recovery": false
+      },
+      "net": {
+        "actions": 1024,
+        "success": 506.8,
+        "updates": 1024,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.76015625,
+          "mse": 0.02878635339058234,
+          "correct": 39.7,
+          "wrong": 8.75,
+          "rest": 15.55,
+          "changed": 20.6
+        },
+        "before": {
+          "direction": 0.75078125,
+          "mse": 0.029019385150798493,
+          "correct": 39.5,
+          "wrong": 8.35,
+          "rest": 16.15,
+          "changed": 20.3
+        },
+        "locked": {
+          "direction": 0.24921875,
+          "mse": 0.09968484198758748,
+          "correct": 8.35,
+          "wrong": 39.5,
+          "rest": 16.15,
+          "changed": 20.3
+        },
+        "early": {
+          "direction": 0.6015625,
+          "mse": 0.041910375924440364,
+          "correct": 21.95,
+          "wrong": 12.6,
+          "rest": 29.45,
+          "changed": 29.9
+        },
+        "end": {
+          "direction": 0.74453125,
+          "mse": 0.02911964345379975,
+          "correct": 39.6,
+          "wrong": 9.45,
+          "rest": 14.95,
+          "changed": 19.5
+        },
+        "overNeutral": 20,
+        "overPairs": 1,
+        "transfer": true,
+        "recovery": true
+      }
+    },
+    "free": {
+      "first": {
+        "actions": 1024,
+        "success": 507.5,
+        "updates": 0,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.10499999999999998,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "seen": {
+          "direction": 0.5,
+          "mse": 0.10499999999999998,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.10499999999999998,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.10499999999999995,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.10499999999999995,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.10499999999999995,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "overNeutral": 2,
+        "overPairs": 0,
+        "transfer": false,
+        "recovery": false
+      },
+      "table": {
+        "actions": 446.3,
+        "success": 237.85,
+        "updates": 446.3,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.676171875,
+          "mse": 0.028714801175781242,
+          "correct": 21.3,
+          "wrong": 3.85,
+          "rest": 38.85,
+          "changed": 30.8
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "overNeutral": 0,
+        "overPairs": 0,
+        "transfer": false,
+        "recovery": false
+      },
+      "archive": {
+        "actions": 550.25,
+        "success": 281.15,
+        "updates": 550.25,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.680078125,
+          "mse": 0.029825735878842276,
+          "correct": 29.65,
+          "wrong": 6.6,
+          "rest": 27.75,
+          "changed": 37.3
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "overNeutral": 0,
+        "overPairs": 0,
+        "transfer": false,
+        "recovery": false
+      },
+      "linear": {
+        "actions": 717.5,
+        "success": 403.05,
+        "updates": 717.5,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.73515625,
+          "mse": 0.03107330257729831,
+          "correct": 39.75,
+          "wrong": 9.85,
+          "rest": 14.4,
+          "changed": 15.8
+        },
+        "before": {
+          "direction": 0.74609375,
+          "mse": 0.031086443228027803,
+          "correct": 40.4,
+          "wrong": 10.45,
+          "rest": 13.15,
+          "changed": 16.2
+        },
+        "locked": {
+          "direction": 0.25390625,
+          "mse": 0.1064742012358502,
+          "correct": 10.45,
+          "wrong": 40.4,
+          "rest": 13.15,
+          "changed": 16.2
+        },
+        "early": {
+          "direction": 0.5765625,
+          "mse": 0.04333502672149441,
+          "correct": 20.35,
+          "wrong": 12.7,
+          "rest": 30.95,
+          "changed": 27
+        },
+        "end": {
+          "direction": 0.75546875,
+          "mse": 0.029801123982308657,
+          "correct": 38.7,
+          "wrong": 9.15,
+          "rest": 16.15,
+          "changed": 18
+        },
+        "overNeutral": 20,
+        "overPairs": 3,
+        "transfer": true,
+        "recovery": true
+      },
+      "pairs": {
+        "actions": 862.65,
+        "success": 496.3,
+        "updates": 862.65,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.775,
+          "mse": 0.025294781477917798,
+          "correct": 44.65,
+          "wrong": 9.65,
+          "rest": 9.7,
+          "changed": 24.2
+        },
+        "before": {
+          "direction": 0.825,
+          "mse": 0.025403288524126138,
+          "correct": 49.55,
+          "wrong": 8.15,
+          "rest": 6.3,
+          "changed": 19.8
+        },
+        "locked": {
+          "direction": 0.175,
+          "mse": 0.18697584782897264,
+          "correct": 8.15,
+          "wrong": 49.55,
+          "rest": 6.3,
+          "changed": 19.8
+        },
+        "early": {
+          "direction": 0.59453125,
+          "mse": 0.05168550045200123,
+          "correct": 31.35,
+          "wrong": 20.05,
+          "rest": 12.6,
+          "changed": 34.5
+        },
+        "end": {
+          "direction": 0.81171875,
+          "mse": 0.026542013044247432,
+          "correct": 48.4,
+          "wrong": 8.75,
+          "rest": 6.85,
+          "changed": 21.9
+        },
+        "overNeutral": 20,
+        "overPairs": 0,
+        "transfer": true,
+        "recovery": true
+      },
+      "frozen": {
+        "actions": 202.9,
+        "success": 100.85,
+        "updates": 0,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.5,
+          "mse": 0.04249999999999999,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "overNeutral": 0,
+        "overPairs": 0,
+        "transfer": false,
+        "recovery": false
+      },
+      "net": {
+        "actions": 577.65,
+        "success": 312.25,
+        "updates": 577.65,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.7265625,
+          "mse": 0.030466019675874544,
+          "correct": 34.65,
+          "wrong": 7.95,
+          "rest": 21.4,
+          "changed": 18.4
+        },
+        "before": {
+          "direction": 0.73046875,
+          "mse": 0.030640391011928187,
+          "correct": 34.5,
+          "wrong": 8.4,
+          "rest": 21.1,
+          "changed": 18.9
+        },
+        "locked": {
+          "direction": 0.26953125,
+          "mse": 0.08457147464749157,
+          "correct": 8.4,
+          "wrong": 34.5,
+          "rest": 21.1,
+          "changed": 18.9
+        },
+        "early": {
+          "direction": 0.48125,
+          "mse": 0.04527121807708569,
+          "correct": 9.6,
+          "wrong": 8.55,
+          "rest": 45.85,
+          "changed": 16
+        },
+        "end": {
+          "direction": 0.68671875,
+          "mse": 0.03391167037783411,
+          "correct": 31,
+          "wrong": 8.9,
+          "rest": 24.1,
+          "changed": 21.8
+        },
+        "overNeutral": 20,
+        "overPairs": 3,
+        "transfer": true,
+        "recovery": true
+      }
+    }
+  },
+  "S": {
+    "matched": {
+      "first": {
+        "actions": 1024,
+        "success": 506.8,
+        "updates": 0,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.10499999999999998,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "seen": {
+          "direction": 0.5,
+          "mse": 0.10499999999999998,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.10499999999999998,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.10499999999999995,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.10499999999999995,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.10499999999999995,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "aligned": {
+          "direction": 0.45,
+          "mse": 0.11374999999999999,
+          "correct": 14.4,
+          "wrong": 17.6,
+          "rest": 0,
+          "changed": 8
+        },
+        "misleading": {
+          "direction": 0.55,
+          "mse": 0.09624999999999999,
+          "correct": 17.6,
+          "wrong": 14.4,
+          "rest": 0,
+          "changed": 8
+        }
+      },
+      "table": {
+        "actions": 1024,
+        "success": 506.8,
+        "updates": 1024,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.769140625,
+          "mse": 0.020649390919921882,
+          "correct": 38.8,
+          "wrong": 8.35,
+          "rest": 16.85,
+          "changed": 30.8
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "aligned": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 32,
+          "changed": 0
+        },
+        "misleading": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 32,
+          "changed": 0
+        }
+      },
+      "archive": {
+        "actions": 1024,
+        "success": 506.8,
+        "updates": 1024,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.78203125,
+          "mse": 0.021714427437641716,
+          "correct": 44.65,
+          "wrong": 10.35,
+          "rest": 9,
+          "changed": 25.6
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "aligned": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 32,
+          "changed": 0
+        },
+        "misleading": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 32,
+          "changed": 0
+        }
+      },
+      "linear": {
+        "actions": 1024,
+        "success": 506.8,
+        "updates": 1024,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.71875,
+          "mse": 0.03465834904181038,
+          "correct": 38.15,
+          "wrong": 11.4,
+          "rest": 14.45,
+          "changed": 20.8
+        },
+        "before": {
+          "direction": 0.71953125,
+          "mse": 0.034663121375503286,
+          "correct": 38.3,
+          "wrong": 11.85,
+          "rest": 13.85,
+          "changed": 21.8
+        },
+        "locked": {
+          "direction": 0.28046875,
+          "mse": 0.10167995427572689,
+          "correct": 11.85,
+          "wrong": 38.3,
+          "rest": 13.85,
+          "changed": 21.8
+        },
+        "early": {
+          "direction": 0.56796875,
+          "mse": 0.0513337756827444,
+          "correct": 29.05,
+          "wrong": 20.75,
+          "rest": 14.2,
+          "changed": 22.9
+        },
+        "end": {
+          "direction": 0.7078125,
+          "mse": 0.036763013941956295,
+          "correct": 37.15,
+          "wrong": 13.1,
+          "rest": 13.75,
+          "changed": 23.6
+        },
+        "aligned": {
+          "direction": 0.8765625,
+          "mse": 0.02267711538776975,
+          "correct": 24.55,
+          "wrong": 1.85,
+          "rest": 5.6,
+          "changed": 8.4
+        },
+        "misleading": {
+          "direction": 0.5625,
+          "mse": 0.0466491273632368,
+          "correct": 13.75,
+          "wrong": 10,
+          "rest": 8.25,
+          "changed": 13.4
+        }
+      },
+      "pairs": {
+        "actions": 1024,
+        "success": 506.8,
+        "updates": 1024,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.7578125,
+          "mse": 0.02671960943468607,
+          "correct": 44.6,
+          "wrong": 11.9,
+          "rest": 7.5,
+          "changed": 25.4
+        },
+        "before": {
+          "direction": 0.8234375,
+          "mse": 0.026556753343333774,
+          "correct": 50,
+          "wrong": 7.95,
+          "rest": 6.05,
+          "changed": 20.5
+        },
+        "locked": {
+          "direction": 0.1765625,
+          "mse": 0.19233831892176972,
+          "correct": 7.95,
+          "wrong": 50,
+          "rest": 6.05,
+          "changed": 20.5
+        },
+        "early": {
+          "direction": 0.590625,
+          "mse": 0.06523390360597395,
+          "correct": 32.6,
+          "wrong": 21.3,
+          "rest": 10.1,
+          "changed": 31.8
+        },
+        "end": {
+          "direction": 0.78203125,
+          "mse": 0.030612611258014594,
+          "correct": 46.4,
+          "wrong": 10.8,
+          "rest": 6.8,
+          "changed": 24.8
+        },
+        "aligned": {
+          "direction": 0.8515625,
+          "mse": 0.027066498293085644,
+          "correct": 25.8,
+          "wrong": 3.3,
+          "rest": 2.9,
+          "changed": 9.4
+        },
+        "misleading": {
+          "direction": 0.7953125,
+          "mse": 0.026047008393581882,
+          "correct": 24.2,
+          "wrong": 4.65,
+          "rest": 3.15,
+          "changed": 11.1
+        }
+      },
+      "frozen": {
+        "actions": 1024,
+        "success": 506.8,
+        "updates": 0,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.5,
+          "mse": 0.04249999999999999,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "aligned": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 32,
+          "changed": 0
+        },
+        "misleading": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 32,
+          "changed": 0
+        }
+      },
+      "net": {
+        "actions": 1024,
+        "success": 506.8,
+        "updates": 1024,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.7296875,
+          "mse": 0.03380176941155045,
+          "correct": 37.7,
+          "wrong": 11.4,
+          "rest": 14.9,
+          "changed": 21.1
+        },
+        "before": {
+          "direction": 0.71171875,
+          "mse": 0.033915483227907176,
+          "correct": 37.75,
+          "wrong": 11.4,
+          "rest": 14.85,
+          "changed": 19.7
+        },
+        "locked": {
+          "direction": 0.28828125,
+          "mse": 0.09422134030931507,
+          "correct": 11.4,
+          "wrong": 37.75,
+          "rest": 14.85,
+          "changed": 19.7
+        },
+        "early": {
+          "direction": 0.540625,
+          "mse": 0.05077092665926829,
+          "correct": 25,
+          "wrong": 20.15,
+          "rest": 18.85,
+          "changed": 25.9
+        },
+        "end": {
+          "direction": 0.70390625,
+          "mse": 0.034959406984395244,
+          "correct": 34.95,
+          "wrong": 11,
+          "rest": 18.05,
+          "changed": 21.4
+        },
+        "aligned": {
+          "direction": 0.8875,
+          "mse": 0.02158230898412611,
+          "correct": 24.75,
+          "wrong": 1.35,
+          "rest": 5.9,
+          "changed": 7.1
+        },
+        "misleading": {
+          "direction": 0.5359375,
+          "mse": 0.046248657471688256,
+          "correct": 13,
+          "wrong": 10.05,
+          "rest": 8.95,
+          "changed": 12.6
+        }
+      }
+    },
+    "free": {
+      "first": {
+        "actions": 1024,
+        "success": 498.1,
+        "updates": 0,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.10499999999999998,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "seen": {
+          "direction": 0.5,
+          "mse": 0.10499999999999998,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.10499999999999998,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.10499999999999995,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.10499999999999995,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.10499999999999995,
+          "correct": 32,
+          "wrong": 32,
+          "rest": 0,
+          "changed": 16
+        },
+        "aligned": {
+          "direction": 0.45,
+          "mse": 0.11374999999999999,
+          "correct": 14.4,
+          "wrong": 17.6,
+          "rest": 0,
+          "changed": 8
+        },
+        "misleading": {
+          "direction": 0.55,
+          "mse": 0.09624999999999999,
+          "correct": 17.6,
+          "wrong": 14.4,
+          "rest": 0,
+          "changed": 8
+        }
+      },
+      "table": {
+        "actions": 462.1,
+        "success": 255.1,
+        "updates": 462.1,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.644921875,
+          "mse": 0.030902257195312494,
+          "correct": 19.05,
+          "wrong": 4,
+          "rest": 40.95,
+          "changed": 30.9
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "aligned": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 32,
+          "changed": 0
+        },
+        "misleading": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 32,
+          "changed": 0
+        }
+      },
+      "archive": {
+        "actions": 558.8,
+        "success": 306.75,
+        "updates": 558.8,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.65859375,
+          "mse": 0.031275567082581834,
+          "correct": 25.4,
+          "wrong": 5.75,
+          "rest": 32.85,
+          "changed": 32.7
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "aligned": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 32,
+          "changed": 0
+        },
+        "misleading": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 32,
+          "changed": 0
+        }
+      },
+      "linear": {
+        "actions": 765.35,
+        "success": 443.9,
+        "updates": 765.35,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.725,
+          "mse": 0.03382103564058778,
+          "correct": 37.7,
+          "wrong": 10.5,
+          "rest": 15.8,
+          "changed": 21.3
+        },
+        "before": {
+          "direction": 0.7203125,
+          "mse": 0.03381578977945047,
+          "correct": 38.4,
+          "wrong": 10.65,
+          "rest": 14.95,
+          "changed": 21.2
+        },
+        "locked": {
+          "direction": 0.2796875,
+          "mse": 0.0966878354918933,
+          "correct": 10.65,
+          "wrong": 38.4,
+          "rest": 14.95,
+          "changed": 21.2
+        },
+        "early": {
+          "direction": 0.53515625,
+          "mse": 0.052184411786200105,
+          "correct": 23.45,
+          "wrong": 19,
+          "rest": 21.55,
+          "changed": 23.2
+        },
+        "end": {
+          "direction": 0.70390625,
+          "mse": 0.036316372822934075,
+          "correct": 36.8,
+          "wrong": 12.45,
+          "rest": 14.75,
+          "changed": 23
+        },
+        "aligned": {
+          "direction": 0.821875,
+          "mse": 0.025641235551173574,
+          "correct": 22.7,
+          "wrong": 2.9,
+          "rest": 6.4,
+          "changed": 9.5
+        },
+        "misleading": {
+          "direction": 0.61875,
+          "mse": 0.04199034400772736,
+          "correct": 15.7,
+          "wrong": 7.75,
+          "rest": 8.55,
+          "changed": 11.7
+        }
+      },
+      "pairs": {
+        "actions": 860.45,
+        "success": 495.3,
+        "updates": 860.45,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.73515625,
+          "mse": 0.026673874586177752,
+          "correct": 42,
+          "wrong": 12.05,
+          "rest": 9.95,
+          "changed": 27.2
+        },
+        "before": {
+          "direction": 0.8234375,
+          "mse": 0.026723122219959462,
+          "correct": 49.5,
+          "wrong": 8.05,
+          "rest": 6.45,
+          "changed": 21.6
+        },
+        "locked": {
+          "direction": 0.1765625,
+          "mse": 0.17715968658642905,
+          "correct": 8.05,
+          "wrong": 49.5,
+          "rest": 6.45,
+          "changed": 21.6
+        },
+        "early": {
+          "direction": 0.571875,
+          "mse": 0.06380181759447776,
+          "correct": 29.9,
+          "wrong": 22.35,
+          "rest": 11.75,
+          "changed": 32.7
+        },
+        "end": {
+          "direction": 0.81484375,
+          "mse": 0.02881764126148482,
+          "correct": 47.2,
+          "wrong": 8.1,
+          "rest": 8.7,
+          "changed": 22.6
+        },
+        "aligned": {
+          "direction": 0.8390625,
+          "mse": 0.027301610184367546,
+          "correct": 25.35,
+          "wrong": 3.8,
+          "rest": 2.85,
+          "changed": 10.2
+        },
+        "misleading": {
+          "direction": 0.8078125,
+          "mse": 0.026144634255551365,
+          "correct": 24.15,
+          "wrong": 4.25,
+          "rest": 3.6,
+          "changed": 11.4
+        }
+      },
+      "frozen": {
+        "actions": 202.9,
+        "success": 100.85,
+        "updates": 0,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.5,
+          "mse": 0.04249999999999999,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "before": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "aligned": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 32,
+          "changed": 0
+        },
+        "misleading": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 32,
+          "changed": 0
+        }
+      },
+      "net": {
+        "actions": 660.7,
+        "success": 374.6,
+        "updates": 660.7,
+        "start": {
+          "direction": 0.5,
+          "mse": 0.04249999999999998,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": 0.70078125,
+          "mse": 0.03484394640023526,
+          "correct": 34.05,
+          "wrong": 10.6,
+          "rest": 19.35,
+          "changed": 20
+        },
+        "before": {
+          "direction": 0.70859375,
+          "mse": 0.03495418673546829,
+          "correct": 35,
+          "wrong": 11.05,
+          "rest": 17.95,
+          "changed": 19.4
+        },
+        "locked": {
+          "direction": 0.29140625,
+          "mse": 0.08461621295621734,
+          "correct": 11.05,
+          "wrong": 35,
+          "rest": 17.95,
+          "changed": 19.4
+        },
+        "early": {
+          "direction": 0.48359375,
+          "mse": 0.05129184540575481,
+          "correct": 15.8,
+          "wrong": 17.3,
+          "rest": 30.9,
+          "changed": 23.4
+        },
+        "end": {
+          "direction": 0.6578125,
+          "mse": 0.03802701483679306,
+          "correct": 30.8,
+          "wrong": 12,
+          "rest": 21.2,
+          "changed": 23.9
+        },
+        "aligned": {
+          "direction": 0.840625,
+          "mse": 0.02511760649329898,
+          "correct": 21.8,
+          "wrong": 1.9,
+          "rest": 8.3,
+          "changed": 8.2
+        },
+        "misleading": {
+          "direction": 0.5765625,
+          "mse": 0.044790766977637606,
+          "correct": 13.2,
+          "wrong": 9.15,
+          "rest": 9.65,
+          "changed": 11.2
+        }
+      }
+    }
+  },
+  "N": {
+    "matched": {
+      "first": {
+        "actions": 1024,
+        "success": 501.7,
+        "updates": 0,
+        "start": {
+          "direction": null,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 64,
+          "rest": 0,
+          "changed": 16
+        },
+        "seen": {
+          "direction": null,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 64,
+          "rest": 0,
+          "changed": 16
+        },
+        "before": {
+          "direction": null,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 64,
+          "rest": 0,
+          "changed": 16
+        },
+        "locked": {
+          "direction": null,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 64,
+          "rest": 0,
+          "changed": 16
+        },
+        "early": {
+          "direction": null,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 64,
+          "rest": 0,
+          "changed": 16
+        },
+        "end": {
+          "direction": null,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 64,
+          "rest": 0,
+          "changed": 16
+        }
+      },
+      "table": {
+        "actions": 1024,
+        "success": 501.7,
+        "updates": 1024,
+        "start": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": null,
+          "mse": 0.015089639625000002,
+          "correct": 0,
+          "wrong": 44.85,
+          "rest": 19.15,
+          "changed": 40.8
+        },
+        "before": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        }
+      },
+      "archive": {
+        "actions": 1024,
+        "success": 501.7,
+        "updates": 1024,
+        "start": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": null,
+          "mse": 0.019835937500000008,
+          "correct": 0,
+          "wrong": 47.6,
+          "rest": 16.4,
+          "changed": 40.7
+        },
+        "before": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        }
+      },
+      "linear": {
+        "actions": 1024,
+        "success": 501.7,
+        "updates": 1024,
+        "start": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": null,
+          "mse": 0.011418311911132538,
+          "correct": 0,
+          "wrong": 42.35,
+          "rest": 21.65,
+          "changed": 38.8
+        },
+        "before": {
+          "direction": null,
+          "mse": 0.011413546298122659,
+          "correct": 0,
+          "wrong": 41.6,
+          "rest": 22.4,
+          "changed": 38.9
+        },
+        "locked": {
+          "direction": null,
+          "mse": 0.011413546298122659,
+          "correct": 0,
+          "wrong": 41.6,
+          "rest": 22.4,
+          "changed": 38.9
+        },
+        "early": {
+          "direction": null,
+          "mse": 0.010629622034043443,
+          "correct": 0,
+          "wrong": 40.65,
+          "rest": 23.35,
+          "changed": 34.8
+        },
+        "end": {
+          "direction": null,
+          "mse": 0.008646646146906457,
+          "correct": 0,
+          "wrong": 39.2,
+          "rest": 24.8,
+          "changed": 32.3
+        }
+      },
+      "pairs": {
+        "actions": 1024,
+        "success": 501.7,
+        "updates": 1024,
+        "start": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": null,
+          "mse": 0.03623106004104001,
+          "correct": 0,
+          "wrong": 53.75,
+          "rest": 10.25,
+          "changed": 35.7
+        },
+        "before": {
+          "direction": null,
+          "mse": 0.03568798097951904,
+          "correct": 0,
+          "wrong": 53.2,
+          "rest": 10.8,
+          "changed": 37
+        },
+        "locked": {
+          "direction": null,
+          "mse": 0.03568798097951904,
+          "correct": 0,
+          "wrong": 53.2,
+          "rest": 10.8,
+          "changed": 37
+        },
+        "early": {
+          "direction": null,
+          "mse": 0.03590985216204485,
+          "correct": 0,
+          "wrong": 52.35,
+          "rest": 11.65,
+          "changed": 37.8
+        },
+        "end": {
+          "direction": null,
+          "mse": 0.034946190630336785,
+          "correct": 0,
+          "wrong": 52.05,
+          "rest": 11.95,
+          "changed": 37.1
+        }
+      },
+      "frozen": {
+        "actions": 1024,
+        "success": 501.7,
+        "updates": 0,
+        "start": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "before": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        }
+      },
+      "net": {
+        "actions": 1024,
+        "success": 501.7,
+        "updates": 1024,
+        "start": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": null,
+          "mse": 0.0065526240947455005,
+          "correct": 0,
+          "wrong": 35.4,
+          "rest": 28.6,
+          "changed": 33.5
+        },
+        "before": {
+          "direction": null,
+          "mse": 0.006542352541087856,
+          "correct": 0,
+          "wrong": 35.3,
+          "rest": 28.7,
+          "changed": 33.6
+        },
+        "locked": {
+          "direction": null,
+          "mse": 0.006542352541087856,
+          "correct": 0,
+          "wrong": 35.3,
+          "rest": 28.7,
+          "changed": 33.6
+        },
+        "early": {
+          "direction": null,
+          "mse": 0.006150644174926737,
+          "correct": 0,
+          "wrong": 33.7,
+          "rest": 30.3,
+          "changed": 32.4
+        },
+        "end": {
+          "direction": null,
+          "mse": 0.005578304880662334,
+          "correct": 0,
+          "wrong": 32.25,
+          "rest": 31.75,
+          "changed": 27.7
+        }
+      }
+    },
+    "free": {
+      "first": {
+        "actions": 1024,
+        "success": 504.55,
+        "updates": 0,
+        "start": {
+          "direction": null,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 64,
+          "rest": 0,
+          "changed": 16
+        },
+        "seen": {
+          "direction": null,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 64,
+          "rest": 0,
+          "changed": 16
+        },
+        "before": {
+          "direction": null,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 64,
+          "rest": 0,
+          "changed": 16
+        },
+        "locked": {
+          "direction": null,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 64,
+          "rest": 0,
+          "changed": 16
+        },
+        "early": {
+          "direction": null,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 64,
+          "rest": 0,
+          "changed": 16
+        },
+        "end": {
+          "direction": null,
+          "mse": 0.0625,
+          "correct": 0,
+          "wrong": 64,
+          "rest": 0,
+          "changed": 16
+        }
+      },
+      "table": {
+        "actions": 418.9,
+        "success": 208.1,
+        "updates": 418.9,
+        "start": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": null,
+          "mse": 0.005299588197265627,
+          "correct": 0,
+          "wrong": 18.5,
+          "rest": 45.5,
+          "changed": 28.6
+        },
+        "before": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        }
+      },
+      "archive": {
+        "actions": 517.2,
+        "success": 256.9,
+        "updates": 517.2,
+        "start": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": null,
+          "mse": 0.016921646421878937,
+          "correct": 0,
+          "wrong": 30.05,
+          "rest": 33.95,
+          "changed": 37.9
+        },
+        "before": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        }
+      },
+      "linear": {
+        "actions": 588.95,
+        "success": 291.6,
+        "updates": 588.95,
+        "start": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": null,
+          "mse": 0.006776365472801335,
+          "correct": 0,
+          "wrong": 31.1,
+          "rest": 32.9,
+          "changed": 28.3
+        },
+        "before": {
+          "direction": null,
+          "mse": 0.0067755814573939015,
+          "correct": 0,
+          "wrong": 32.75,
+          "rest": 31.25,
+          "changed": 28.2
+        },
+        "locked": {
+          "direction": null,
+          "mse": 0.0067755814573939015,
+          "correct": 0,
+          "wrong": 32.75,
+          "rest": 31.25,
+          "changed": 28.2
+        },
+        "early": {
+          "direction": null,
+          "mse": 0.005684428932984308,
+          "correct": 0,
+          "wrong": 30.75,
+          "rest": 33.25,
+          "changed": 35.7
+        },
+        "end": {
+          "direction": null,
+          "mse": 0.0059468412341928435,
+          "correct": 0,
+          "wrong": 29.4,
+          "rest": 34.6,
+          "changed": 29.1
+        }
+      },
+      "pairs": {
+        "actions": 821.2,
+        "success": 405.6,
+        "updates": 821.2,
+        "start": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": null,
+          "mse": 0.03144715406622781,
+          "correct": 0,
+          "wrong": 50.3,
+          "rest": 13.7,
+          "changed": 37.8
+        },
+        "before": {
+          "direction": null,
+          "mse": 0.03137560739965311,
+          "correct": 0,
+          "wrong": 51.9,
+          "rest": 12.1,
+          "changed": 38.1
+        },
+        "locked": {
+          "direction": null,
+          "mse": 0.03137560739965311,
+          "correct": 0,
+          "wrong": 51.9,
+          "rest": 12.1,
+          "changed": 38.1
+        },
+        "early": {
+          "direction": null,
+          "mse": 0.029389469212837728,
+          "correct": 0,
+          "wrong": 50.6,
+          "rest": 13.4,
+          "changed": 38.8
+        },
+        "end": {
+          "direction": null,
+          "mse": 0.029494031096216473,
+          "correct": 0,
+          "wrong": 50.8,
+          "rest": 13.2,
+          "changed": 38.1
+        }
+      },
+      "frozen": {
+        "actions": 202.9,
+        "success": 99.65,
+        "updates": 0,
+        "start": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "before": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "locked": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "early": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "end": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        }
+      },
+      "net": {
+        "actions": 411.95,
+        "success": 200,
+        "updates": 411.95,
+        "start": {
+          "direction": null,
+          "mse": 0,
+          "correct": 0,
+          "wrong": 0,
+          "rest": 64,
+          "changed": 0
+        },
+        "seen": {
+          "direction": null,
+          "mse": 0.003418442118454491,
+          "correct": 0,
+          "wrong": 22.15,
+          "rest": 41.85,
+          "changed": 20.6
+        },
+        "before": {
+          "direction": null,
+          "mse": 0.0034062670890561406,
+          "correct": 0,
+          "wrong": 22.25,
+          "rest": 41.75,
+          "changed": 19.1
+        },
+        "locked": {
+          "direction": null,
+          "mse": 0.0034062670890561406,
+          "correct": 0,
+          "wrong": 22.25,
+          "rest": 41.75,
+          "changed": 19.1
+        },
+        "early": {
+          "direction": null,
+          "mse": 0.0030360120132905083,
+          "correct": 0,
+          "wrong": 22.3,
+          "rest": 41.7,
+          "changed": 21.4
+        },
+        "end": {
+          "direction": null,
+          "mse": 0.002981293501997855,
+          "correct": 0,
+          "wrong": 21.35,
+          "rest": 42.65,
+          "changed": 16.4
+        }
+      }
+    }
+  },
+  "preferNet": false
+}
