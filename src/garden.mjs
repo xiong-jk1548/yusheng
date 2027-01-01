@@ -1,3 +1,4 @@
+import { creekTurn, creekScene, consume } from './creek.mjs'
 import { person, labor, grow, skyCell, options, publicEco, perform, nightAt } from './ecology.mjs'
 // Remote shared planter. No operator verbs, wall clock catch-up, or model calls.
 // Only the trusted world scheduler calls takeGardenTurn, inside its transaction.
@@ -354,6 +355,7 @@ export function takeGardenTurn(w, now, api, push) {
     publish(g, { cycle: g.cycle, id: from, peer: to, action: 'expired', cost: 0 })
     g.request = null
   }
+  if (job === 'water') consume(eco?.creek, id)
   const effort = eco
     ? {
         energyDelta: labor(eco, id, job, cost, action === 'wait'),
@@ -385,7 +387,9 @@ export function gardenScene(w) {
   const last = g.last
   return {
     garden: {
-      ...(g.eco?.enabled ? { eco: publicEco(g.eco, w.brain.ids) } : {}),
+      ...(g.eco?.enabled
+        ? { eco: { ...publicEco(g.eco, w.brain.ids), ...creekScene(g.eco.creek) } }
+        : {}),
       cycle: g.cycle,
       weather: g.weather,
       step: g.steps.length,
@@ -429,6 +433,11 @@ function skyTurn(w, now, api, push, free) {
   const ids = s.ids.filter(free)
   if (!ids.length) return false
   e.ordinary = true
+  const c = e.creek
+  if (c?.enabled) {
+    c.next = !c.next
+    if (!c.next) return creekTurn(w, now, api, push, ids, (i) => draw(g, 800000 + c.t * 10 + i))
+  }
   api.advance(s)
   const id = ids[e.cursor++ % ids.length],
     a = s.agents[id]
@@ -458,6 +467,7 @@ function skyTurn(w, now, api, push, free) {
   }).id
   a.turns++
   s.usage.turns++
+  if (action === 'align') consume(c, id)
   const { id: actor, ...result } = perform(e, id, action, peer, g.weather, [rng(3), rng(4)], root)
   if (result.peer)
     api.event(s, result.peer, 'exchange', '工坊 · ' + result.outcome, {
