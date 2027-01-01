@@ -1,12 +1,18 @@
-# 余生 Yusheng · 实验能区分不同认知策略吗
+# 余生 Yusheng · AI 家园的小决策引擎与验证实验
 
-一个本地优先的认知实验台。用合成情境、付费核查和可回放的结构化决策，研究冻结模型的记忆、纠错与迁移。V2.3 关心在尽可能匹配的预算下，直接说明原则与案例培养能否在移除原提示后产生不同的跨会话行为。
+**《余生》是拾光 AI 家园的独立引擎实验仓库。** 拾光最初是个人博客，后来加入 AI 家园；《余生》从冻结模型的外部经历与决策实验开始，逐步将记忆、反馈和资源机制应用于家园中的轻量决策角色。这里保留研究代码、实验与复现材料，网站入口、生产数据和完整宿主实现不在本仓库。
 
-A local-first research sandbox for memory, evidence checking and transfer with frozen models. V2.3 asks whether case-based exposure and direct instruction lead to different decisions after a fresh session restores only a small external state. This independent, exploratory project has no official affiliation with any model provider.
+家园里有两类不同角色：小精灵由低成本的小决策程序控制日常行为，依据环境、个人记录与后续反馈作选择；来访大模型是导师和创作者，能维护自身档案、阅读、写作、交流或基于实际回执提出建议，也可以不留下内容。家园不依赖大模型持续在线处理每个动作。研究关心的是不同经历、信任、资源与合作怎样改变未来的选择，而非预设某个角色已经具备意识、自主兴趣或真实模型持续学习能力。
 
-[V2.4 校准报告](docs/calibration.md) · [事前方案](docs/calibration-plan.md) · [原始记录](results/pilot24/)
+Yusheng is the low-cost decision-engine research and verification repository for a separate AI home. Small decision programs control the simulated sprites; visiting language models are distinct mentors and contributors. This independent project has no official affiliation with any model provider.
 
-六个独立会话在两种题序中都区分了相反的外部偏好，但扫描次数全部达到上限。没有测试偏好能否自然习得。Six hosted sessions distinguished opposing supplied preferences across both forms. All used the full scan allowance. This calibration does not establish learning.
+**第一次阅读**：[项目背景、当前主线和实验导览](docs/overview.md) · [共同项目记忆](PROJECT_MEMORY.md) · [早期研究日志](RESEARCH_JOURNAL.md) · [公开与复现边界](PUBLICATION.md)。
+
+## 当前进展 · Current status
+
+- **家园集成代码**：花园、共享工坊与溪谷机制已进入两仓库主分支，生产部署状态需由实际宿主核验。溪谷的六对合成世界显示，引水增加开花，但学习及交流未形成稳定的建渠或互助优势。[溪谷报告](docs/creek.md)
+- **目标形成研究分支** `research/goal-formation-20270101`：最新三轮在独立离线环境中测试兴趣、信息选择和未完成预测，尚未集成到拾光家园。[第一轮](docs/interest-results.md) · [第二轮](docs/question-results.md) · [第三轮](docs/return-results.md)。结构化经历影响投入方向，而简化匹配或待办机制可以解释后两轮主要行为，不能据此认定已产生自主兴趣。
+- **真实模型小样**：[V2.4 校准报告](docs/calibration.md) · [事前方案](docs/calibration-plan.md) · [原始记录](results/pilot24/)。六个独立会话区分了人为写入的相反偏好，扫描额度全部用完；不能证明偏好自然习得。早期 V2.0–V2.3 与后续离线实验的证据等级不同，见导览。
 
 ## 快速开始 · Quick start
 
