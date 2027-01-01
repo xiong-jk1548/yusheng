@@ -157,3 +157,5 @@ Run `npm run home` for the offline console or `npm run check` for regression and
 [溪谷引水 · 局部发现与共同建设](docs/creek.md) · `npm run creek:replay` 复验六种子五组对照。共享工坊可选扩展，默认关闭。
 
 [兴趣的起点 · 经历能改变选题吗？](docs/interest-results.md) · 单精灵离线研究。[事前方案](docs/interest-plan.md) · `npm run interest:replay` · `node interest-audit.mjs`。研究模块不接入家园运行时。
+
+[兴趣的起点 II · 哪次观测值得做？](docs/question-results.md) · [事前方案](docs/question-plan.md) · `npm run question:replay`。问题导向选点改善了缺页判断，简单匹配完全复现了效果。
