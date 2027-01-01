@@ -12,6 +12,8 @@ Yusheng is the low-cost decision-engine research and verification repository for
 
 ## 当前进展 · Current status
 
+[暂缓之后](docs/probe-results.md) · 反转时新证据有帮助，择时复核未超过固定早查。仅限研究分支，复验用 `npm run probe:replay`。
+
 [沉默之后的判断](docs/revision-results.md) · 研究分支离线检验。时间折减未通过采用条件，家园规则未改。运行 `npm run check:all` 可连同兴趣三轮复验。
 
 - **家园集成代码**：花园、共享工坊与溪谷机制已进入两仓库主分支，生产部署状态需由实际宿主核验。溪谷的六对合成世界显示，引水增加开花，但学习及交流未形成稳定的建渠或互助优势。[溪谷报告](docs/creek.md)
