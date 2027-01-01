@@ -159,3 +159,5 @@ Run `npm run home` for the offline console or `npm run check` for regression and
 [兴趣的起点 · 经历能改变选题吗？](docs/interest-results.md) · 单精灵离线研究。[事前方案](docs/interest-plan.md) · `npm run interest:replay` · `node interest-audit.mjs`。研究模块不接入家园运行时。
 
 [兴趣的起点 II · 哪次观测值得做？](docs/question-results.md) · [事前方案](docs/question-plan.md) · `npm run question:replay`。问题导向选点改善了缺页判断，简单匹配完全复现了效果。
+
+[兴趣的起点 III · 一张待办清单能解释多少回访？](docs/return-results.md) · [事前方案](docs/return-plan.md) · `npm run return:replay` · `node return-audit.mjs`。概率档案减少了复查次数，未超过简单待办的解答表现。
