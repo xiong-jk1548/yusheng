@@ -155,3 +155,5 @@ Run `npm run home` for the offline console or `npm run check` for regression and
 [共用工坊 · 观测、物资与体力](docs/ecology.md)
 
 [溪谷引水 · 局部发现与共同建设](docs/creek.md) · `npm run creek:replay` 复验六种子五组对照。共享工坊可选扩展，默认关闭。
+
+[兴趣的起点 · 经历能改变选题吗？](docs/interest-results.md) · 单精灵离线研究。[事前方案](docs/interest-plan.md) · `npm run interest:replay` · `node interest-audit.mjs`。研究模块不接入家园运行时。
