@@ -4,7 +4,7 @@ import { once } from 'node:events'
 import { join } from 'node:path'
 import { create, log, run, pause, resume, switchModel, undo, resolveModel } from './src/engine.mjs'
 import { populate } from './src/scenario.mjs'
-import { openStore } from './src/store.mjs'
+import { openStore, recoverLock } from './src/store.mjs'
 import { experiments, loadDeck, score } from './src/experiments.mjs'
 import { lab } from './src/server.mjs'
 
@@ -16,6 +16,7 @@ const help = `余生 · Node 24+
   node cli.mjs run --steps 12 [--speed 0] [--dir .lab/demo]
   node cli.mjs lab [--port 4179] [--dir .lab/demo]
   node cli.mjs pause|resume|snapshot|restore|status|extend [--days 7]
+  node cli.mjs recover-lock --dir .lab/demo --pid N  仅限确认本机写入者已退出后
   node cli.mjs switch --agent a --model mock-r
   node cli.mjs undo --id 62
   node cli.mjs budget --calls 2000 --tokens 200000 --cost 0
@@ -23,7 +24,7 @@ const help = `余生 · Node 24+
   实验可选 --seed 42 --dir .lab/report，默认输出在 .lab/report
   HTTP 模型仅限 run / switch，配置见 docs/remote.md`
 const options = Object.fromEntries(
-  'dir protocol port steps speed model mode seed days reflect calls tokens cost agent id'
+  'dir pid protocol port steps speed model mode seed days reflect calls tokens cost agent id'
     .split(' ')
     .map((key) => [key, { type: 'string' }]),
 )
@@ -34,6 +35,12 @@ async function main() {
   const [cmd] = positionals
   if (o.help || !cmd) return console.log(help)
   if (positionals.length !== 1) throw Error('请只指定一项操作')
+  if (cmd === 'recover-lock') {
+    if (Object.keys(o).some((k) => !['dir', 'pid'].includes(k))) throw Error('恢复锁仅接受目录和 PID')
+    recoverLock(o.dir, o.pid)
+    return console.log('已释放本机残留锁，状态未变。请用 status 加载并检查。')
+  }
+  if (o.pid !== undefined) throw Error('--pid 仅用于 recover-lock')
   const seed = Number(o.seed ?? 42),
     days = Number(o.days ?? 7)
   if (cmd === 'experiments' || cmd === 'replay') {

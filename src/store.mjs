@@ -4,6 +4,8 @@ import {
   fsyncSync,
   fstatSync,
   lstatSync,
+  linkSync,
+  readlinkSync,
   mkdirSync,
   readFileSync,
   writeFileSync,
@@ -11,6 +13,7 @@ import {
   existsSync,
   unlinkSync,
 } from 'node:fs'
+import { hostname } from 'node:os'
 import { join } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { log, pause } from './engine.mjs'
@@ -39,6 +42,55 @@ function write(path, s) {
       if (cleanup.code !== 'ENOENT') throw new AggregateError([error, cleanup], '临时文件清理失败')
     }
     throw error
+  }
+}
+
+// This is a local, cooperative lock. Do not recover across machines or containers.
+function owner(pid) {
+  let namespace = null
+  if (process.platform === 'linux') {
+    try {
+      namespace = readlinkSync('/proc/self/ns/pid')
+    } catch {
+      // Keep ordinary writes available, but disable automated recovery.
+    }
+  }
+  return { pid, host: hostname(), platform: process.platform, namespace }
+}
+
+export function recoverLock(dir, expected) {
+  const pid = Number(expected)
+  if (!dir || !Number.isInteger(pid) || pid < 1 || pid > 2147483647 || String(pid) !== expected)
+    throw Error('请指定本机目录 --dir 与锁内的正整数 --pid')
+  const local = owner(pid)
+  if (local.platform === 'linux' && !local.namespace) throw Error('无法确认 PID 命名空间')
+  const lock = join(dir, 'writer.lock')
+  const guard = join(dir, 'writer.recover.lock')
+  // Pin the inode and exclude other recoverers in one operation. A live writer
+  // can close normally and its successor can acquire a different inode.
+  linkSync(lock, guard)
+  try {
+    const pinned = lstatSync(guard, { bigint: true })
+    if (
+      !pinned.isFile() ||
+      pinned.nlink !== 2n ||
+      pinned.size > 4096n ||
+      (process.getuid && pinned.uid !== BigInt(process.getuid())) ||
+      readFileSync(guard, 'utf8') !== JSON.stringify(local)
+    )
+      throw Error('锁属主、格式、环境或 PID 不匹配')
+    try {
+      process.kill(pid, 0)
+      throw Error('写入进程仍在运行')
+    } catch (error) {
+      if (error.code !== 'ESRCH') throw error
+    }
+    const current = lstatSync(lock, { bigint: true })
+    if (current.dev !== pinned.dev || current.ino !== pinned.ino || current.nlink !== 2n)
+      throw Error('写入锁已更换')
+    unlinkSync(lock)
+  } finally {
+    unlinkSync(guard)
   }
 }
 
@@ -71,7 +123,7 @@ export function openStore(dir) {
   }
   try {
     fd = openSync(lock, 'wx', 0o600)
-    writeFileSync(fd, String(process.pid))
+    writeFileSync(fd, JSON.stringify(owner(process.pid)))
   } catch {
     close()
     throw Error('无法获取 writer.lock，请检查目录权限、进程和残留锁')

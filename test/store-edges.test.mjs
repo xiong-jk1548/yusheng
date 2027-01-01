@@ -1,3 +1,6 @@
+import { spawn, spawnSync } from 'node:child_process'
+import { once } from 'node:events'
+import { readFileSync, linkSync } from 'node:fs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
@@ -125,5 +128,81 @@ test('a fresh writer can recover an interruption and restore without refund or r
     assert.deepEqual(restart.restore(loaded).usage, s.usage)
   } finally {
     restart.close()
+  }
+})
+
+const cli = (dir, ...args) =>
+  spawnSync(process.execPath, ['cli.mjs', ...args, '--dir', dir], { encoding: 'utf8', timeout: 5000 })
+test(
+  'CLI rejects live and wrong owners, recovers SIGKILL without touching state or recharging',
+  { timeout: 20000 },
+  async (t) => {
+    const { dir, store, lock } = setup(t)
+    store.close()
+    const child = spawn(process.execPath, [
+      '--input-type=module',
+      '-e',
+      `
+    import { openStore } from './src/store.mjs'
+    import { create } from './src/engine.mjs'
+    const store = openStore(process.argv[1])
+    const s = create()
+    s.pending = {agent:'a',event:1,hold:{tokens:12,cost:0}}
+    s.usage = {calls:1,tokens:12,cost:0}
+    store.save(s)
+    console.log('ready')
+    setInterval(()=>{},1000)
+  `,
+      dir,
+    ])
+    const exit = once(child, 'exit')
+    try {
+      await Promise.race([
+        once(child.stdout, 'data'),
+        exit.then(() => {
+          throw Error('early exit')
+        }),
+      ])
+      const pid = String(child.pid)
+      const file = join(dir, 'state.json')
+      const before = readFileSync(file)
+      assert.match(cli(dir, 'recover-lock', '--pid', pid).stderr, /仍在运行/)
+      child.kill('SIGKILL')
+      await exit
+      assert.equal(cli(dir, 'status').status, 1)
+      assert.equal(cli(dir, 'recover-lock', '--pid', String(process.pid)).status, 1)
+      assert.ok(existsSync(lock))
+      assert.equal(cli(dir, 'recover-lock', '--pid', pid).status, 0)
+      assert.deepEqual(readFileSync(file), before)
+      for (let i = 0; i < 2; i++) assert.equal(cli(dir, 'status').status, 0)
+      const s = JSON.parse(readFileSync(file))
+      assert.equal(s.paused, true)
+      assert.deepEqual(s.usage, { calls: 1, ...hold })
+      assert.equal(s.logs.filter((x) => x.kind === 'interrupted').length, 1)
+      const successor = openStore(dir)
+      try {
+        assert.equal(cli(dir, 'recover-lock', '--pid', pid).status, 1)
+        successor.save(s)
+      } finally {
+        successor.close()
+      }
+    } finally {
+      if (child.exitCode === null && !child.signalCode) child.kill('SIGKILL')
+    }
+  },
+)
+test('guard contention and unverified lock files fail closed', (t) => {
+  const { dir, store, lock } = setup(t)
+  const guard = join(dir, 'writer.recover.lock')
+  linkSync(lock, guard)
+  assert.equal(cli(dir, 'recover-lock', '--pid', String(process.pid)).status, 1)
+  assert.ok(existsSync(guard))
+  unlinkSync(guard)
+  store.close()
+  for (const content of ['', '2147483647', '{}']) {
+    writeFileSync(lock, content)
+    assert.equal(cli(dir, 'recover-lock', '--pid', '2147483647').status, 1)
+    assert.equal(readFileSync(lock, 'utf8'), content)
+    assert.ok(!existsSync(guard))
   }
 })
