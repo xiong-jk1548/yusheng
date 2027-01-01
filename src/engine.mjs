@@ -450,18 +450,27 @@ export async function step(s, { resolve = resolveModel, save = () => {} } = {}) 
     recalled: ctx.memories.map((m) => m.id),
   })
   bill(s, 1, hold.tokens, hold.cost)
-  s.pending = { agent, event: e.id, hold }
+  s.pending = { agent, event: e.id, hold: { tokens: hold.tokens, cost: hold.cost } }
   save(s)
   let decision, overrun
+  let stage = 'model'
   try {
     const u = await model.decide(structuredClone(ctx))
+    stage = 'usage'
     if (!validUsage(u)) throw Error()
     bill(s, 0, u.tokens - hold.tokens, u.cost - hold.cost)
     log(s, agent, 'usage', { tokens: u.tokens, cost: u.cost, model: model.name, wake: wake.id })
+    stage = 'decision'
     decision = validate(u.decision, ctx)
     overrun = u.tokens > hold.tokens || u.cost > hold.cost
   } catch {
-    log(s, agent, 'error', { event: e.id, reason: 'model or decision invalid', hold })
+    // Adapter exceptions and response bodies can include credentials or private text.
+    log(s, agent, 'error', {
+      event: e.id,
+      reason: 'model or decision invalid',
+      stage,
+      hold: s.pending.hold,
+    })
     pause(s, 'model error')
   }
   if (decision) perform(s, e, decision, ctx, wake)
