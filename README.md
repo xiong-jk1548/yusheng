@@ -153,3 +153,5 @@ Node.js 24+ 下运行 `npm run home`，访问 http://127.0.0.1:4184/ 。本地�
 Run `npm run home` for the offline console or `npm run check` for regression and replay. A separate host supplies the live stage. The small policies learn from action receipts. No language model runs in this branch’s home loop and the smoke checks establish no long-term growth.
 
 [共用工坊 · 观测、物资与体力](docs/ecology.md)
+
+[溪谷引水 · 局部发现与共同建设](docs/creek.md) · `npm run creek:replay` 复验六种子五组对照。共享工坊可选扩展，默认关闭。

@@ -130,3 +130,39 @@ test('paused and resumed runs preserve delayed events and trajectory', () => {
   assert(w.garden.eco.creek.stats.opened > 0)
   assert.equal(w.brain.usage.calls, 0)
 })
+test('a queued trade cannot spend a berry twice or overwrite another offer', () => {
+  const { c, e, step } = setup()
+  step('c', 'explore', 'bank')
+  step('c', 'gather', 'bank')
+  person(e, 'a').berries = 1
+  step('a', 'trade', undefined, 'c')
+  step('b', 'ask', undefined, 'c')
+  assert.equal(c.pending.c.from, 'a')
+  assert.equal(c.feed.at(-1).action, 'busy')
+  person(e, 'a').berries = 0
+  step('c', 'swap', undefined, 'a')
+  assert.equal(c.feed.at(-1).action, 'lapsed')
+  assert.equal(c.stats.traded, 0)
+  assert.equal(c.people.c.stone, 1)
+  assert.equal(person(e, 'c').berries, 0)
+  assert.deepEqual(c.pending, {})
+})
+test('full tank earns no return, disabled creek cannot credit old water', () => {
+  const { c, w, e, step } = setup()
+  for (const id of ['a', 'b']) {
+    step(id, 'explore', 'bank')
+    step(id, 'gather', 'bank')
+    step(id, 'build')
+  }
+  for (let i = 0; i < 12; i++) step('c')
+  assert.equal(c.stats.opened, 1)
+  assert.equal(c.stats.added, 0)
+  assert.equal(w.brain.agents.a.events.find((r) => r.kind === 'creek-return').reward, 0)
+  c.enabled = false
+  c.tagged = c.remaining = 1
+  labor(e, 'c', 'water', 3, false)
+  consume(c, 'c')
+  assert.equal(c.stats.used, 0)
+  assert.equal(c.tagged, 0)
+  assert.deepEqual(creekScene(c), {})
+})

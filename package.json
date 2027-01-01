@@ -15,7 +15,7 @@
     "review:replay": "node review.mjs replay",
     "lives": "node lives.mjs study",
     "lives:replay": "node lives.mjs replay",
-    "check": "npm test && npm run replay && npm run review:replay && npm run lives:replay && npm run meta:replay && npm run escape:replay && npm run calibration:replay && npm run home:smoke && npm run garden:replay",
+    "check": "npm test && npm run replay && npm run review:replay && npm run lives:replay && npm run meta:replay && npm run escape:replay && npm run calibration:replay && npm run home:smoke && npm run garden:replay && npm run creek:replay",
     "meta": "node meta.mjs study",
     "meta:replay": "node meta.mjs replay",
     "escape": "node escape.mjs study",
@@ -24,6 +24,7 @@
     "calibration:replay": "node calibration.mjs replay",
     "home": "node home.mjs web",
     "home:smoke": "node home-smoke.mjs --verify",
-    "garden:replay": "node garden-study.mjs verify"
+    "garden:replay": "node garden-study.mjs verify",
+    "creek:replay": "node creek-study.mjs verify"
   }
 }
