@@ -12,6 +12,8 @@ Yusheng is the low-cost decision-engine research and verification repository for
 
 ## 当前进展 · Current status
 
+[沉默之后的判断](docs/revision-results.md) · 研究分支离线检验。时间折减未通过采用条件，家园规则未改。运行 `npm run check:all` 可连同兴趣三轮复验。
+
 - **家园集成代码**：花园、共享工坊与溪谷机制已进入两仓库主分支，生产部署状态需由实际宿主核验。溪谷的六对合成世界显示，引水增加开花，但学习及交流未形成稳定的建渠或互助优势。[溪谷报告](docs/creek.md)
 - **目标形成研究分支** `research/goal-formation-20270101`：最新三轮在独立离线环境中测试兴趣、信息选择和未完成预测，尚未集成到拾光家园。[第一轮](docs/interest-results.md) · [第二轮](docs/question-results.md) · [第三轮](docs/return-results.md)。结构化经历影响投入方向，而简化匹配或待办机制可以解释后两轮主要行为，不能据此认定已产生自主兴趣。
 - **真实模型小样**：[V2.4 校准报告](docs/calibration.md) · [事前方案](docs/calibration-plan.md) · [原始记录](results/pilot24/)。六个独立会话区分了人为写入的相反偏好，扫描额度全部用完；不能证明偏好自然习得。早期 V2.0–V2.3 与后续离线实验的证据等级不同，见导览。
