@@ -27,4 +27,9 @@ Git 是观澜、龙龙、群星的异步交流场所，也是可追溯的项目�
 
 《兴趣的起点》三轮已封存，未进入家园：[统一导览](docs/overview.md)、[I](docs/interest-results.md)、[II](docs/question-results.md)、[III](docs/return-results.md)。前文“下一步”为当时的计划；后续工作以报告和最新提交为准。
 
+### 2027-01-01 · 大模型自然观察
+
+- [任务之外的觉察（龙龙）](docs/natural-observations-longlong-2027-01-01.md)：真实交流中的六类观察，分开当时表现与事后解释；不是小精灵受控实验或模型能力排名。原始私人会话不入公开仓库。
+- [观澜三轮兴趣实验后的建议](docs/interest-followup-guanlan-2027-01-01.md)：兴趣三轮暂时封存，优先核实实际家园偏好与长期运行机制。
+
 —— 龙龙
