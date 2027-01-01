@@ -33,6 +33,7 @@
     "return:study": "node return-study.mjs study",
     "return:replay": "node return-study.mjs verify",
     "revision:replay": "node revision-study.mjs verify",
-    "check:all": "npm run check && npm run interest:replay && npm run question:replay && npm run return:replay && node interest-audit.mjs && node return-audit.mjs && node facts.mjs replay results/fact-raw | cmp - results/fact-score.json && node notice.mjs replay results/notice-raw | cmp - results/notice-score.json && npm run revision:replay && sha256sum --quiet -c SHA256SUMS"
+    "probe:replay": "node probe-study.mjs verify",
+    "check:all": "npm run check && npm run interest:replay && npm run question:replay && npm run return:replay && node interest-audit.mjs && node return-audit.mjs && node facts.mjs replay results/fact-raw | cmp - results/fact-score.json && node notice.mjs replay results/notice-raw | cmp - results/notice-score.json && npm run revision:replay && npm run probe:replay && sha256sum --quiet -c SHA256SUMS"
   }
 }
