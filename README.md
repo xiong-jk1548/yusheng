@@ -12,6 +12,8 @@ Yusheng is the low-cost decision-engine research and verification repository for
 
 ## 当前进展 · Current status
 
+[旧记录何时值得信](docs/applicability-results.md) · 研究分支离线反例。暂缓可能使程序永久失去新反馈。复验用 `npm run applicability:replay`。
+
 [六项离线验证](docs/series-results.md) · 复核时机、旧情境、有限召回、来源、选择性取样和局部交换。仅研究分支，`npm run series:replay`。
 
 [暂缓之后](docs/probe-results.md) · 反转时新证据有帮助，择时复核未超过固定早查。仅限研究分支，复验用 `npm run probe:replay`。

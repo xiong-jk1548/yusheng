@@ -34,6 +34,8 @@
 
 ## 家园判断更新（离线）
 
+[龙龙建议](experience-applicability-next-2027-01-01.md) · [观澜建议](longitudinal-growth-review-guanlan-2027-01-01.md) · [事前方案](applicability-plan.md) · [反例与审计](applicability-results.md)。档案与参数分开验证，两个采用判据均未通过。
+
 [六项封存方案](series-plan.md) · [分项结果与反例](series-results.md)。当前研究分支使用 `npm run series:replay`，已纳入完整校验。
 
 [暂缓之后的方案](probe-plan.md) · [结果与限制](probe-results.md) · [逐拍轨迹](../results/probe-traces.json)。额外读数在反转时优于遮蔽，但暂缓触发没有超过固定早查。`npm run check:all` 已含本轮。
