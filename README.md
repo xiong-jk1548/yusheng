@@ -12,6 +12,8 @@ Yusheng is the low-cost decision-engine research and verification repository for
 
 ## 当前进展 · Current status
 
+[线索组合与花盆验收](docs/mapping-results.md) · 全交互回归改善合成题迁移，花盆净值下降，保留原策略。复验用 `npm run mapping:replay`。
+
 [交接单之外](docs/dispatch-results.md) · 研究分支真实宿主小样，八个会话均全对，未测出案例增益。复核封存答卷用 `npm run dispatch:replay`。
 
 [停滞之后](docs/recovery-results.md) · 外部实测和随机噪声都能恢复行动，判断质量未通过采用条件。研究分支复验 `npm run recovery:replay`。
