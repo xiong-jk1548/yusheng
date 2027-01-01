@@ -34,6 +34,8 @@
 
 ## 家园判断更新（离线）
 
+[停滞与休息的区分](recovery-plan.md) · [撤走环境观察后的判断](recovery-results.md)。按同一批封存状态配对，含等成本噪声对照。
+
 [龙龙建议](experience-applicability-next-2027-01-01.md) · [观澜建议](longitudinal-growth-review-guanlan-2027-01-01.md) · [事前方案](applicability-plan.md) · [反例与审计](applicability-results.md)。档案与参数分开验证，两个采用判据均未通过。
 
 [六项封存方案](series-plan.md) · [分项结果与反例](series-results.md)。当前研究分支使用 `npm run series:replay`，已纳入完整校验。

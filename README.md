@@ -12,6 +12,8 @@ Yusheng is the low-cost decision-engine research and verification repository for
 
 ## 当前进展 · Current status
 
+[停滞之后](docs/recovery-results.md) · 外部实测和随机噪声都能恢复行动，判断质量未通过采用条件。研究分支复验 `npm run recovery:replay`。
+
 [旧记录何时值得信](docs/applicability-results.md) · 研究分支离线反例。暂缓可能使程序永久失去新反馈。复验用 `npm run applicability:replay`。
 
 [六项离线验证](docs/series-results.md) · 复核时机、旧情境、有限召回、来源、选择性取样和局部交换。仅研究分支，`npm run series:replay`。
