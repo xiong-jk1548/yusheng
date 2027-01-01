@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { newWorld } from './src/shared-home.mjs'
 import { householdEvents } from './src/nursery.mjs'
-import { createGarden, takeGardenTurn } from './src/garden.mjs'
+import { createGarden, takeGardenTurn } from './research/mapping/garden-fixture.mjs'
 const layout = {
   initial: (ids) => Object.fromEntries(ids.map((id) => [id, { room: 'lounge', x: 0, y: 0 }])),
 }

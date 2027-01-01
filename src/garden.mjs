@@ -7,63 +7,6 @@ const prices = { water: 3, drain: 2, tend: 2, help: 1, ask: 1, wait: 0, decline:
 const round = (x) => Math.round(x * 10000) / 10000
 const bound = (n) => Math.max(0, Math.min(4, n))
 const jobOf = (action) => (action.startsWith('ask-') ? action.slice(4) : action)
-// Optional online predictor, private per resident and per arm. Never read latent weather.
-const arms = [...jobs, ...jobs.map((j) => 'ask-' + j), 'help', 'decline', 'wait']
-const dimensions = [5, 2, 4, 4]
-const width = (mode) => (mode === 'pairs' ? 98 : 16)
-const enabledMode = (mode) => mode === 'pairs' || mode === 'linear'
-function active(context, mode) {
-  const [, m, t, p, o] = context.split('-')
-  const u = [+m, +t, ['heat', 'rain', 'mild', 'late'].indexOf(p), [...jobs, 'free'].indexOf(o)]
-  const indices = [0]
-  let base = 1
-  for (const [i, d] of dimensions.entries()) {
-    indices.push(base + u[i])
-    base += d
-  }
-  if (mode === 'pairs')
-    for (let i = 0; i < 4; i++)
-      for (let j = 0; j < i; j++) {
-        indices.push(base + u[i] * dimensions[j] + u[j])
-        base += dimensions[i] * dimensions[j]
-      }
-  return indices
-}
-function valid(model, mode) {
-  if (
-    model?.v !== 1 ||
-    model.mode !== mode ||
-    !Array.isArray(model.rows) ||
-    model.rows.length !== arms.length
-  )
-    return false
-  for (const row of model.rows) {
-    if (
-      !Number.isSafeInteger(row?.n) ||
-      row.n < 0 ||
-      row.n >= Number.MAX_SAFE_INTEGER ||
-      !Array.isArray(row.w) ||
-      row.w.length !== width(mode)
-    )
-      return false
-    for (const z of row.w) if (!Number.isFinite(z) || Math.abs(z) > 2) return false
-  }
-  return true
-}
-const probability = (row, indices) => 1 / (1 + Math.exp(-indices.reduce((s, j) => s + row.w[j], 0)))
-function train(garden, mode, context, action, bloom) {
-  let bank = garden.predictors
-  if (!bank || typeof bank !== 'object' || Array.isArray(bank)) bank = garden.predictors = {}
-  const reset = bank[mode] !== undefined && !valid(bank[mode], mode)
-  if (reset || !bank[mode])
-    bank[mode] = { v: 1, mode, rows: arms.map(() => ({ n: 0, w: Array(width(mode)).fill(0) })) }
-  const row = bank[mode].rows[arms.indexOf(action)]
-  const indices = active(context, mode)
-  const prior = probability(row, indices)
-  for (const j of indices)
-    row.w[j] = Math.max(-2, Math.min(2, row.w[j] + 0.04 * (Number(bloom) - prior)))
-  return { predictor: mode, reset, prior, samples: ++row.n }
-}
 export function gardenCell(context, action) {
   if (typeof context === 'string' && typeof action === 'string' && skyCell(context, action)) return true
   return (
@@ -107,11 +50,9 @@ export function createGarden({
   single = false,
   change = true,
   fixed = false,
-  predictor,
 } = {}) {
   const g = {
     schema: 1,
-    ...(enabledMode(predictor) ? { predictor } : {}),
     seed,
     social,
     learn,
@@ -203,20 +144,11 @@ function select(obs, a, offer, peers, random) {
     }
   }
   const explore = !obs.fixed && random[0] < 0.22
-  const mode = obs.predictor
-  const model = a.garden.predictors?.[mode]
-  const ready = enabledMode(mode) && valid(model, mode)
   const scores = choices.map((m) => {
     const p = offer && a.garden.partners[offer.from]
     // Partners are evaluated from verified joint outcomes, never free-form claims.
     const signal = m === 'help' && obs.trust && p ? (0.12 * p.useful) / (2 + p.helped) : 0
-    let estimate = value(a, context, m)
-    const row = ready && model.rows[arms.indexOf(m)]
-    if (row?.n) {
-      const cost = prices[m.startsWith('ask-') ? 'ask' : m]
-      estimate = (estimate + probability(row, active(context, mode)) - 0.45 - 0.06 * cost) / 2
-    }
-    return round(estimate + (guidance(a, context, m)?.bias ?? 0) + signal)
+    return round(value(a, context, m) + (guidance(a, context, m)?.bias ?? 0) + signal)
   })
   const pick = (options, n) => options[Math.floor(random[n] * options.length)]
   const action = obs.fixed
@@ -236,16 +168,7 @@ function select(obs, a, offer, peers, random) {
       2,
     )
   }
-  return {
-    ...(enabledMode(mode) ? { predictor: mode, ready } : {}),
-    context,
-    action,
-    peer,
-    explore,
-    choices,
-    scores,
-    version: guidance(a, context, action)?.id,
-  }
+  return { context, action, peer, explore, choices, scores, version: guidance(a, context, action)?.id }
 }
 function publish(g, row) {
   g.feed.push(row)
@@ -300,9 +223,6 @@ function harvest(g, s, now, event, push) {
       reward,
       before,
       after: cell.value,
-      ...(g.learn && enabledMode(g.predictor) && row.predictor === g.predictor
-        ? train(a.garden, g.predictor, context, action, bloom)
-        : {}),
       version,
       reply: row.reply,
       job: work.job,
@@ -370,7 +290,6 @@ export function takeGardenTurn(w, now, api, push) {
     phase: n <= 3 ? g.weather : 'late',
     ...(eco ? { eco: true, energy: person(eco, id).energy, tool: eco.tool, water: eco.water } : {}),
     fixed: g.fixed,
-    predictor: g.fixed ? undefined : g.predictor,
     trust: g.learn || g.frozen,
   }
   const choice = select(
@@ -378,7 +297,6 @@ export function takeGardenTurn(w, now, api, push) {
     {
       garden: {
         cells: a.garden.cells,
-        predictors: a.garden.predictors,
         general: a.garden.general,
         partners: a.garden.snapshot ?? a.garden.partners,
         turns: a.garden.turns,
@@ -448,18 +366,7 @@ export function takeGardenTurn(w, now, api, push) {
     : {}
   applyJob(g, job)
   if (n === 3) drift(g, g.delta)
-  const row = {
-    ...(choice.predictor ? { predictor: choice.predictor } : {}),
-    id,
-    root,
-    context,
-    action,
-    peer,
-    reply: offer?.root,
-    version,
-    cost,
-    job,
-  }
+  const row = { id, root, context, action, peer, reply: offer?.root, version, cost, job }
   g.steps.push(row)
   push(now, 'garden-step', {
     ...effort,
