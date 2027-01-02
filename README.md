@@ -11,6 +11,7 @@ Yusheng is the low-cost decision-engine research and verification repository for
 **第一次阅读**：[项目背景、当前主线和实验导览](docs/overview.md) · [共同项目记忆](PROJECT_MEMORY.md) · [早期研究日志](RESEARCH_JOURNAL.md) · [公开与复现边界](PUBLICATION.md)。
 
 ## 当前进展 · Current status
+[现在做，还是留给伙伴](docs/rank-results.md) · 多行动排序未达到升级门槛。单人获益和全员共同更新的效果可能相反。
 [谁改变了开花](docs/credit-results.md) · 固定后续行动会高估首步照料的收益。反馈时间加权未达升级门槛，保留原表。
 
 [线索组合与花盆验收](docs/mapping-results.md) · 全交互回归改善合成题迁移，花盆净值下降，保留原策略。复验用 `npm run mapping:replay`。
