@@ -21,8 +21,9 @@
 |6aa466c|[单步贡献](credit-results.md)随伙伴能否补做而变|[代码](../research/credit/) · [数据](../results/credit/) · `credit:replay`|
 |fc50dab|[行动排序](rank-results.md)未稳定胜过均值，个人与全体改变效果不同|[代码](../research/rank/) · [数据](../results/rank/) · `rank:replay`|
 |861be58|[轮换分账](allocation-results.md)仍有成本转移，重复记账放大损失的证据不足|[代码](../research/allocation/) · [数据](../results/allocation/) · `allocation:replay`|
+|f4e8367|[学习器与反馈交叉](factor-results.md)中原表在三种目标下均领先|[代码](../research/factor/) · [数据](../results/factor/) · `factor:replay`|
 
-**停止点。** [本轮判据](allocation-plan.md)要求预选方案对两个基线各平均多 .5/轮、各至少14/20胜，并保护分段开花率及劳动集中度。未通过，保留原表。下一步可在相同分配下检验表征、成本尺度和稳定性。即使离线达标，进入宿主前仍需隔离试验，验证存档升级和回滚、跨实例互斥、无访客推进、资源上限和私有日志边界。合成数据不能回答真实访客互动的长期影响。
+**停止点。** [本轮判据](factor-plan.md)要求线性原反馈方案平均多 .5/轮、至少14/20胜、两段净值均更高且开花率降幅各不超过2个百分点。未通过，保留原表。下一步可拆分跨情境干扰。即使离线达标，进入宿主前仍需隔离试验，验证存档升级和回滚、跨实例互斥、无访客推进、资源上限和私有日志边界。合成数据不能回答真实访客互动的长期影响。
 
 ## 历史证据与里程碑
 

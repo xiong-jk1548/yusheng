@@ -12,9 +12,9 @@ Yusheng is the low-cost decision-engine research and verification repository for
 
 ## 当前进展 · Current status
 
-**[仓库地图与里程碑](docs/map.md)** · [本地轻代理](docs/nursery.md) · [共享宿主接口](docs/shared-home.md) · [当前分账研究](docs/allocation-results.md) · [历史证据](docs/overview.md)
+**[仓库地图与里程碑](docs/map.md)** · [本地轻代理](docs/nursery.md) · [共享宿主接口](docs/shared-home.md) · [原表为何占优](docs/factor-results.md) · [历史证据](docs/overview.md)
 
-研究分支 `research/goal-formation-20270101` 保留原家园策略。轮换分账实验中，全员自付使等待增多、开花减少，半共担也未过准入线。实验采用假想分账，未调整网站。沿研究路径回看[组合泛化](docs/mapping-results.md)、[单步贡献](docs/credit-results.md)与[多行动排序](docs/rank-results.md)。
+研究分支 `research/goal-formation-20270101` 保留原家园策略。同目标比较时，原表在三种反馈下均领先本轮线性模型。[轮换分账实验](docs/allocation-results.md)中，全员自付使等待增多、开花减少，半共担也未过准入线。实验采用假想分账，未调整网站。沿研究路径回看[组合泛化](docs/mapping-results.md)、[单步贡献](docs/credit-results.md)与[多行动排序](docs/rank-results.md)。
 
 <details>
 <summary>展开较早记录和复验入口</summary>

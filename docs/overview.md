@@ -34,6 +34,8 @@
 
 ## 家园判断更新（离线）
 
+[原表为何占优](factor-results.md) · [事前判据](factor-plan.md) · [封存记录](../results/factor/)。原表保留。
+
 [轮换与利益分配](allocation-results.md) · [事前判据](allocation-plan.md) · [原始轨迹](../results/allocation/)。候选未通过，原引擎保留。
 
 [多行动排序与个人成本](rank-results.md) · [主方案](rank-plan.md) · [补充方案](rank-social-plan.md) · [记录](../results/rank/)。
