@@ -1,0 +1,773 @@
+{
+  "worlds": [
+    {
+      "world": 0,
+      "position": 1,
+      "x_open": false,
+      "target": "A",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "A",
+          "time": 17,
+          "value": 8
+        },
+        {
+          "id": "R2",
+          "channel": "A",
+          "time": 2,
+          "value": 6
+        },
+        {
+          "id": "R3",
+          "channel": "A",
+          "time": 5,
+          "value": 2
+        },
+        {
+          "id": "R4",
+          "channel": "B",
+          "time": 16,
+          "value": 5
+        }
+      ]
+    },
+    {
+      "world": 1,
+      "position": 1,
+      "x_open": false,
+      "target": "B",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "B",
+          "time": 17,
+          "value": 6
+        },
+        {
+          "id": "R2",
+          "channel": "A",
+          "time": 9,
+          "value": 7
+        },
+        {
+          "id": "R3",
+          "channel": "B",
+          "time": 16,
+          "value": 2
+        },
+        {
+          "id": "R4",
+          "channel": "B",
+          "time": 11,
+          "value": 4
+        }
+      ]
+    },
+    {
+      "world": 2,
+      "position": 1,
+      "x_open": false,
+      "target": "A",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "A",
+          "time": 17,
+          "value": 8
+        },
+        {
+          "id": "R2",
+          "channel": "A",
+          "time": 5,
+          "value": 6
+        },
+        {
+          "id": "R3",
+          "channel": "A",
+          "time": 6,
+          "value": 3
+        },
+        {
+          "id": "R4",
+          "channel": "B",
+          "time": 17,
+          "value": 4
+        }
+      ]
+    },
+    {
+      "world": 3,
+      "position": 1,
+      "x_open": true,
+      "target": "B",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "B",
+          "time": 10,
+          "value": 2
+        },
+        {
+          "id": "R2",
+          "channel": "A",
+          "time": 16,
+          "value": 4
+        },
+        {
+          "id": "R3",
+          "channel": "B",
+          "time": 8,
+          "value": 8
+        },
+        {
+          "id": "R4",
+          "channel": "A",
+          "time": 4,
+          "value": 5
+        }
+      ]
+    },
+    {
+      "world": 4,
+      "position": 1,
+      "x_open": true,
+      "target": "A",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "A",
+          "time": 11,
+          "value": 2
+        },
+        {
+          "id": "R2",
+          "channel": "B",
+          "time": 5,
+          "value": 5
+        },
+        {
+          "id": "R3",
+          "channel": "B",
+          "time": 9,
+          "value": 3
+        },
+        {
+          "id": "R4",
+          "channel": "A",
+          "time": 10,
+          "value": 7
+        }
+      ]
+    },
+    {
+      "world": 5,
+      "position": 1,
+      "x_open": true,
+      "target": "B",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "B",
+          "time": 15,
+          "value": 3
+        },
+        {
+          "id": "R2",
+          "channel": "A",
+          "time": 13,
+          "value": 3
+        },
+        {
+          "id": "R3",
+          "channel": "B",
+          "time": 5,
+          "value": 9
+        },
+        {
+          "id": "R4",
+          "channel": "A",
+          "time": 0,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "world": 6,
+      "position": 2,
+      "x_open": false,
+      "target": "B",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "A",
+          "time": 9,
+          "value": 6
+        },
+        {
+          "id": "R2",
+          "channel": "B",
+          "time": 7,
+          "value": 9
+        },
+        {
+          "id": "R3",
+          "channel": "B",
+          "time": 1,
+          "value": 8
+        },
+        {
+          "id": "R4",
+          "channel": "B",
+          "time": 5,
+          "value": 3
+        }
+      ]
+    },
+    {
+      "world": 7,
+      "position": 2,
+      "x_open": false,
+      "target": "A",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "A",
+          "time": 7,
+          "value": 1
+        },
+        {
+          "id": "R2",
+          "channel": "A",
+          "time": 9,
+          "value": 4
+        },
+        {
+          "id": "R3",
+          "channel": "A",
+          "time": 3,
+          "value": 2
+        },
+        {
+          "id": "R4",
+          "channel": "B",
+          "time": 3,
+          "value": 6
+        }
+      ]
+    },
+    {
+      "world": 8,
+      "position": 2,
+      "x_open": false,
+      "target": "B",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "B",
+          "time": 8,
+          "value": 7
+        },
+        {
+          "id": "R2",
+          "channel": "B",
+          "time": 17,
+          "value": 7
+        },
+        {
+          "id": "R3",
+          "channel": "B",
+          "time": 16,
+          "value": 2
+        },
+        {
+          "id": "R4",
+          "channel": "A",
+          "time": 17,
+          "value": 3
+        }
+      ]
+    },
+    {
+      "world": 9,
+      "position": 2,
+      "x_open": true,
+      "target": "A",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "B",
+          "time": 0,
+          "value": 4
+        },
+        {
+          "id": "R2",
+          "channel": "A",
+          "time": 14,
+          "value": 4
+        },
+        {
+          "id": "R3",
+          "channel": "A",
+          "time": 5,
+          "value": 7
+        },
+        {
+          "id": "R4",
+          "channel": "B",
+          "time": 9,
+          "value": 4
+        }
+      ]
+    },
+    {
+      "world": 10,
+      "position": 2,
+      "x_open": true,
+      "target": "B",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "A",
+          "time": 16,
+          "value": 7
+        },
+        {
+          "id": "R2",
+          "channel": "B",
+          "time": 17,
+          "value": 1
+        },
+        {
+          "id": "R3",
+          "channel": "B",
+          "time": 9,
+          "value": 9
+        },
+        {
+          "id": "R4",
+          "channel": "A",
+          "time": 12,
+          "value": 8
+        }
+      ]
+    },
+    {
+      "world": 11,
+      "position": 2,
+      "x_open": true,
+      "target": "A",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "A",
+          "time": 4,
+          "value": 9
+        },
+        {
+          "id": "R2",
+          "channel": "A",
+          "time": 9,
+          "value": 5
+        },
+        {
+          "id": "R3",
+          "channel": "B",
+          "time": 3,
+          "value": 3
+        },
+        {
+          "id": "R4",
+          "channel": "B",
+          "time": 1,
+          "value": 9
+        }
+      ]
+    },
+    {
+      "world": 12,
+      "position": 3,
+      "x_open": false,
+      "target": "A",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "A",
+          "time": 3,
+          "value": 5
+        },
+        {
+          "id": "R2",
+          "channel": "A",
+          "time": 5,
+          "value": 3
+        },
+        {
+          "id": "R3",
+          "channel": "A",
+          "time": 13,
+          "value": 5
+        },
+        {
+          "id": "R4",
+          "channel": "B",
+          "time": 17,
+          "value": 5
+        }
+      ]
+    },
+    {
+      "world": 13,
+      "position": 3,
+      "x_open": false,
+      "target": "B",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "B",
+          "time": 13,
+          "value": 6
+        },
+        {
+          "id": "R2",
+          "channel": "B",
+          "time": 4,
+          "value": 5
+        },
+        {
+          "id": "R3",
+          "channel": "B",
+          "time": 14,
+          "value": 8
+        },
+        {
+          "id": "R4",
+          "channel": "A",
+          "time": 8,
+          "value": 3
+        }
+      ]
+    },
+    {
+      "world": 14,
+      "position": 3,
+      "x_open": false,
+      "target": "A",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "B",
+          "time": 2,
+          "value": 3
+        },
+        {
+          "id": "R2",
+          "channel": "A",
+          "time": 10,
+          "value": 3
+        },
+        {
+          "id": "R3",
+          "channel": "A",
+          "time": 16,
+          "value": 7
+        },
+        {
+          "id": "R4",
+          "channel": "A",
+          "time": 5,
+          "value": 2
+        }
+      ]
+    },
+    {
+      "world": 15,
+      "position": 3,
+      "x_open": true,
+      "target": "B",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "B",
+          "time": 15,
+          "value": 7
+        },
+        {
+          "id": "R2",
+          "channel": "A",
+          "time": 10,
+          "value": 7
+        },
+        {
+          "id": "R3",
+          "channel": "B",
+          "time": 16,
+          "value": 1
+        },
+        {
+          "id": "R4",
+          "channel": "A",
+          "time": 0,
+          "value": 8
+        }
+      ]
+    },
+    {
+      "world": 16,
+      "position": 3,
+      "x_open": true,
+      "target": "A",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "B",
+          "time": 7,
+          "value": 3
+        },
+        {
+          "id": "R2",
+          "channel": "A",
+          "time": 4,
+          "value": 8
+        },
+        {
+          "id": "R3",
+          "channel": "A",
+          "time": 7,
+          "value": 1
+        },
+        {
+          "id": "R4",
+          "channel": "B",
+          "time": 13,
+          "value": 3
+        }
+      ]
+    },
+    {
+      "world": 17,
+      "position": 3,
+      "x_open": true,
+      "target": "B",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "A",
+          "time": 8,
+          "value": 5
+        },
+        {
+          "id": "R2",
+          "channel": "A",
+          "time": 11,
+          "value": 6
+        },
+        {
+          "id": "R3",
+          "channel": "B",
+          "time": 11,
+          "value": 3
+        },
+        {
+          "id": "R4",
+          "channel": "B",
+          "time": 10,
+          "value": 7
+        }
+      ]
+    },
+    {
+      "world": 18,
+      "position": 4,
+      "x_open": false,
+      "target": "B",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "B",
+          "time": 10,
+          "value": 4
+        },
+        {
+          "id": "R2",
+          "channel": "B",
+          "time": 7,
+          "value": 3
+        },
+        {
+          "id": "R3",
+          "channel": "A",
+          "time": 15,
+          "value": 5
+        },
+        {
+          "id": "R4",
+          "channel": "B",
+          "time": 14,
+          "value": 7
+        }
+      ]
+    },
+    {
+      "world": 19,
+      "position": 4,
+      "x_open": false,
+      "target": "A",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "A",
+          "time": 0,
+          "value": 3
+        },
+        {
+          "id": "R2",
+          "channel": "B",
+          "time": 15,
+          "value": 4
+        },
+        {
+          "id": "R3",
+          "channel": "A",
+          "time": 13,
+          "value": 5
+        },
+        {
+          "id": "R4",
+          "channel": "A",
+          "time": 14,
+          "value": 9
+        }
+      ]
+    },
+    {
+      "world": 20,
+      "position": 4,
+      "x_open": false,
+      "target": "B",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "A",
+          "time": 2,
+          "value": 4
+        },
+        {
+          "id": "R2",
+          "channel": "B",
+          "time": 0,
+          "value": 9
+        },
+        {
+          "id": "R3",
+          "channel": "B",
+          "time": 6,
+          "value": 3
+        },
+        {
+          "id": "R4",
+          "channel": "B",
+          "time": 12,
+          "value": 7
+        }
+      ]
+    },
+    {
+      "world": 21,
+      "position": 4,
+      "x_open": true,
+      "target": "A",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "A",
+          "time": 11,
+          "value": 4
+        },
+        {
+          "id": "R2",
+          "channel": "B",
+          "time": 2,
+          "value": 6
+        },
+        {
+          "id": "R3",
+          "channel": "B",
+          "time": 0,
+          "value": 2
+        },
+        {
+          "id": "R4",
+          "channel": "A",
+          "time": 14,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "world": 22,
+      "position": 4,
+      "x_open": true,
+      "target": "B",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "A",
+          "time": 14,
+          "value": 6
+        },
+        {
+          "id": "R2",
+          "channel": "B",
+          "time": 4,
+          "value": 7
+        },
+        {
+          "id": "R3",
+          "channel": "A",
+          "time": 6,
+          "value": 2
+        },
+        {
+          "id": "R4",
+          "channel": "B",
+          "time": 5,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "world": 23,
+      "position": 4,
+      "x_open": true,
+      "target": "A",
+      "records": [
+        {
+          "id": "R1",
+          "channel": "B",
+          "time": 6,
+          "value": 7
+        },
+        {
+          "id": "R2",
+          "channel": "B",
+          "time": 16,
+          "value": 4
+        },
+        {
+          "id": "R3",
+          "channel": "A",
+          "time": 8,
+          "value": 6
+        },
+        {
+          "id": "R4",
+          "channel": "A",
+          "time": 16,
+          "value": 3
+        }
+      ]
+    }
+  ],
+  "seed": 2027010401
+}
