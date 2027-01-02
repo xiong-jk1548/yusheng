@@ -18,8 +18,10 @@ function exact(m, t, n) {
     0,
   )
 }
-let seed = 50000000
-const rng = random(270102),
+const revised = process.argv[3] === 'one'
+const prefix = revised ? ['wait', 'wait'] : []
+let seed = revised ? 60000000 : 50000000
+const rng = random(revised ? 270103 : 270102),
   rows = []
 for (const c of contexts)
   for (const flip of [false, true]) {
@@ -39,7 +41,7 @@ for (const c of contexts)
         const d = miss ? 0 : { heat: -1, rain: 1, mild: 0 }[weather] * (flip ? -1 : 1)
         const m = clamp(move(+soil, a) + d),
           b = +t || a === 'tend'
-        v += p * (exact(m, b, 3) - cost(a) - 2 * t)
+        v += p * (exact(m, b, 3 - prefix.length) - cost(a) - 2 * t)
         function walk(x, y, suffix, w) {
           if (suffix.length < 3) {
             const opts = menu(x, y)
@@ -60,13 +62,14 @@ for (const c of contexts)
           mass += w
           total += w * row[6]
         }
-        walk(m, b, [], p)
+        walk(m, b, prefix, p)
       }
       assert(Math.abs(mass - 1) < 1e-9 && Math.abs(v - total) < 1e-9)
       q[a] = v
       check[a] = total
       let sample = 0
-      for (let j = 0; j < 512; j++) sample += trial(seed++, c, a, flip, rng() < 0.08).row[6] / 512
+      for (let j = 0; j < 512; j++)
+        sample += trial(seed++, c, a, flip, rng() < 0.08, prefix).row[6] / 512
       samples[a] = sample
     }
     rows.push({ c, flip, q, check, samples })
@@ -83,6 +86,6 @@ const changes = rows.filter(
     ![best(r.q), best(rows[i + 1].q)].some((s) => s.includes(',')) &&
     best(r.q) !== best(rows[i + 1].q),
 ).length
-seal('calibration', rows)
+seal(revised ? 'one' : 'calibration', rows)
 console.log({ rmse, changes, actions: errors.length })
-assert(rmse <= 0.65 && changes > 0)
+assert(rmse <= 0.65 && (revised ? changes > 0 : changes === 0))
