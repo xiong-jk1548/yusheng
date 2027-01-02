@@ -13,6 +13,10 @@
 | 查看世界机制 | [花盆](../src/garden.mjs) · [工坊](../src/ecology.mjs) · [溪谷](../src/creek.mjs) | [花盆](garden.md)、[工坊](ecology.md)、[溪谷](creek.md)都有离线验收。分账候选未接入 |
 | 观察历史实验 | `npm start` · `npm run blind` · [人工转接](blind.md) | 前者打开冻结模型实验室，后者做人工转接。复核留存答卷无需再请求模型 |
 
+## 小参数语言模型研究
+
+- [Colab 首轮标定](../research/colab/README.md)：冻结权重；复用历史题目，默认 Qwen3.5-2B，尚待 GPU 实测。
+
 ## 当前小决策模型研究
 
 复验命令均为 `npm run` 后接表中名称。
