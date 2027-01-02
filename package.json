@@ -45,7 +45,7 @@
     "verify:scores": "node tools/verify.mjs scores",
     "verify:files": "node tools/verify.mjs files",
     "factor:replay": "node research/factor/run.mjs verify && node research/factor/score.mjs verify",
-    "spill:replay": "node research/spill/calibrate.mjs verify && node research/spill/calibrate.mjs verify one && node research/spill/train.mjs verify && node research/spill/score.mjs verify && node research/spill/home.mjs verify",
+    "spill:replay": "node research/spill/calibrate.mjs verify && node research/spill/calibrate.mjs verify one && node research/spill/train.mjs verify && node research/spill/score.mjs verify && node research/spill/home.mjs verify && node research/spill/share.mjs verify",
     "check:all": "npm run check && npm run interest:replay && npm run question:replay && npm run return:replay && node interest-audit.mjs && node return-audit.mjs && npm run verify:scores && npm run revision:replay && npm run probe:replay && npm run series:replay && npm run applicability:replay && npm run recovery:replay && npm run dispatch:replay && npm run mapping:replay && npm run credit:replay && npm run rank:replay && npm run allocation:replay && npm run factor:replay && npm run spill:replay && npm run verify:files"
   }
 }
