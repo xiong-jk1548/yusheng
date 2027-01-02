@@ -1,5 +1,6 @@
 # 余生 · 仓库地图
 
+独立分支 `research/td-isolate-20270102` · [探索与时序信用消融](td-isolate-results.md) · [事前方案](td-isolate-plan.md) · `npm run isolate:replay`。下方为历史导览。
 2027-01-02 · 研究分支 `research/goal-formation-20270101`。Node.js 24+，仓库根目录运行，离线验证免密钥、免安装。提交号用于定位材料；包版本 2.4.0 不能表示网站部署进度。
 
 ## 运行家园
