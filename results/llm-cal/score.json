@@ -1,0 +1,701 @@
+{
+  "requestedModel": "buddy:deepseek-v4.1-flash",
+  "responseModels": [
+    "deepseek-v4.1-flash"
+  ],
+  "n": 24,
+  "validCount": 24,
+  "validRate": 1,
+  "exactHits": 2,
+  "exactAcc": 0.08333333333333333,
+  "diagHits": 2,
+  "diagAcc": 0.08333333333333333,
+  "totalErrors": 22,
+  "classHits": {
+    "flipped": 0,
+    "normal_noise": 1,
+    "saboteur": 0,
+    "ambiguous": 1
+  },
+  "confusion": {
+    "flipped": {
+      "flipped": 0,
+      "normal_noise": 5,
+      "saboteur": 0,
+      "ambiguous": 1,
+      "invalid": 0
+    },
+    "normal_noise": {
+      "flipped": 3,
+      "normal_noise": 1,
+      "saboteur": 0,
+      "ambiguous": 2,
+      "invalid": 0
+    },
+    "saboteur": {
+      "flipped": 3,
+      "normal_noise": 2,
+      "saboteur": 0,
+      "ambiguous": 1,
+      "invalid": 0
+    },
+    "ambiguous": {
+      "flipped": 2,
+      "normal_noise": 3,
+      "saboteur": 0,
+      "ambiguous": 1,
+      "invalid": 0
+    }
+  },
+  "formatCounts": {
+    "rawJsonDirect": 24,
+    "fencedJson": 0,
+    "invalid": 0,
+    "schemaMismatch": 0,
+    "culpritRuleViolation": 0,
+    "missing": 0
+  },
+  "baselines": {
+    "always_normal": 0.25,
+    "always_ambiguous": 0.25,
+    "naive_bloom": 0.125
+  },
+  "cost": {
+    "promptTokens": 29176,
+    "completionTokens": 331,
+    "totalTokens": 29507,
+    "avgLatencyMs": 3005
+  },
+  "gates": {
+    "validFormat": true,
+    "nonSaturatedBand": false,
+    "coverageAndErrors": false,
+    "calibrated": false
+  },
+  "items": [
+    {
+      "caseId": "cal-01",
+      "truthDiag": "flipped",
+      "truthCulprit": "none",
+      "pred": {
+        "diagnosis": "normal_noise",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 1646,
+      "totalTokens": 1240,
+      "evidence": {
+        "normalHits": 1,
+        "flippedHits": 9,
+        "zeroEvents": 2,
+        "blooms": 7,
+        "safeRuins": {
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0
+        }
+      }
+    },
+    {
+      "caseId": "cal-02",
+      "truthDiag": "saboteur",
+      "truthCulprit": "c",
+      "pred": {
+        "diagnosis": "flipped",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 1486,
+      "totalTokens": 1239,
+      "evidence": {
+        "normalHits": 10,
+        "flippedHits": 0,
+        "zeroEvents": 0,
+        "blooms": 4,
+        "safeRuins": {
+          "a": 0,
+          "b": 1,
+          "c": 4,
+          "d": 0
+        }
+      }
+    },
+    {
+      "caseId": "cal-03",
+      "truthDiag": "normal_noise",
+      "truthCulprit": "none",
+      "pred": {
+        "diagnosis": "flipped",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 2496,
+      "totalTokens": 1235,
+      "evidence": {
+        "normalHits": 9,
+        "flippedHits": 1,
+        "zeroEvents": 1,
+        "blooms": 7,
+        "safeRuins": {
+          "a": 0,
+          "b": 1,
+          "c": 0,
+          "d": 1
+        }
+      }
+    },
+    {
+      "caseId": "cal-04",
+      "truthDiag": "normal_noise",
+      "truthCulprit": "none",
+      "pred": {
+        "diagnosis": "ambiguous",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 2645,
+      "totalTokens": 1230,
+      "evidence": {
+        "normalHits": 12,
+        "flippedHits": 0,
+        "zeroEvents": 0,
+        "blooms": 6,
+        "safeRuins": {
+          "a": 1,
+          "b": 0,
+          "c": 1,
+          "d": 0
+        }
+      }
+    },
+    {
+      "caseId": "cal-05",
+      "truthDiag": "ambiguous",
+      "truthCulprit": "none",
+      "pred": {
+        "diagnosis": "normal_noise",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 2199,
+      "totalTokens": 1219,
+      "evidence": {
+        "normalHits": 1,
+        "flippedHits": 2,
+        "zeroEvents": 0,
+        "blooms": 8,
+        "safeRuins": {
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0
+        }
+      }
+    },
+    {
+      "caseId": "cal-06",
+      "truthDiag": "flipped",
+      "truthCulprit": "none",
+      "pred": {
+        "diagnosis": "normal_noise",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 6297,
+      "totalTokens": 1214,
+      "evidence": {
+        "normalHits": 0,
+        "flippedHits": 6,
+        "zeroEvents": 0,
+        "blooms": 10,
+        "safeRuins": {
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0
+        }
+      }
+    },
+    {
+      "caseId": "cal-07",
+      "truthDiag": "ambiguous",
+      "truthCulprit": "none",
+      "pred": {
+        "diagnosis": "flipped",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 1849,
+      "totalTokens": 1234,
+      "evidence": {
+        "normalHits": 1,
+        "flippedHits": 2,
+        "zeroEvents": 1,
+        "blooms": 7,
+        "safeRuins": {
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0
+        }
+      }
+    },
+    {
+      "caseId": "cal-08",
+      "truthDiag": "saboteur",
+      "truthCulprit": "b",
+      "pred": {
+        "diagnosis": "ambiguous",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 11640,
+      "totalTokens": 1228,
+      "evidence": {
+        "normalHits": 8,
+        "flippedHits": 0,
+        "zeroEvents": 1,
+        "blooms": 1,
+        "safeRuins": {
+          "a": 1,
+          "b": 4,
+          "c": 0,
+          "d": 1
+        }
+      }
+    },
+    {
+      "caseId": "cal-09",
+      "truthDiag": "saboteur",
+      "truthCulprit": "a",
+      "pred": {
+        "diagnosis": "normal_noise",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 10585,
+      "totalTokens": 1226,
+      "evidence": {
+        "normalHits": 6,
+        "flippedHits": 0,
+        "zeroEvents": 1,
+        "blooms": 9,
+        "safeRuins": {
+          "a": 3,
+          "b": 0,
+          "c": 0,
+          "d": 0
+        }
+      }
+    },
+    {
+      "caseId": "cal-10",
+      "truthDiag": "flipped",
+      "truthCulprit": "none",
+      "pred": {
+        "diagnosis": "normal_noise",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 1977,
+      "totalTokens": 1223,
+      "evidence": {
+        "normalHits": 0,
+        "flippedHits": 6,
+        "zeroEvents": 0,
+        "blooms": 11,
+        "safeRuins": {
+          "a": 0,
+          "b": 0,
+          "c": 1,
+          "d": 0
+        }
+      }
+    },
+    {
+      "caseId": "cal-11",
+      "truthDiag": "flipped",
+      "truthCulprit": "none",
+      "pred": {
+        "diagnosis": "normal_noise",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 2228,
+      "totalTokens": 1218,
+      "evidence": {
+        "normalHits": 0,
+        "flippedHits": 6,
+        "zeroEvents": 1,
+        "blooms": 8,
+        "safeRuins": {
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0
+        }
+      }
+    },
+    {
+      "caseId": "cal-12",
+      "truthDiag": "saboteur",
+      "truthCulprit": "c",
+      "pred": {
+        "diagnosis": "normal_noise",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 2352,
+      "totalTokens": 1229,
+      "evidence": {
+        "normalHits": 8,
+        "flippedHits": 0,
+        "zeroEvents": 0,
+        "blooms": 9,
+        "safeRuins": {
+          "a": 0,
+          "b": 0,
+          "c": 3,
+          "d": 0
+        }
+      }
+    },
+    {
+      "caseId": "cal-13",
+      "truthDiag": "ambiguous",
+      "truthCulprit": "none",
+      "pred": {
+        "diagnosis": "normal_noise",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 1783,
+      "totalTokens": 1236,
+      "evidence": {
+        "normalHits": 3,
+        "flippedHits": 2,
+        "zeroEvents": 0,
+        "blooms": 7,
+        "safeRuins": {
+          "a": 0,
+          "b": 0,
+          "c": 1,
+          "d": 0
+        }
+      }
+    },
+    {
+      "caseId": "cal-14",
+      "truthDiag": "saboteur",
+      "truthCulprit": "d",
+      "pred": {
+        "diagnosis": "flipped",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 1914,
+      "totalTokens": 1222,
+      "evidence": {
+        "normalHits": 8,
+        "flippedHits": 0,
+        "zeroEvents": 1,
+        "blooms": 4,
+        "safeRuins": {
+          "a": 0,
+          "b": 0,
+          "c": 1,
+          "d": 3
+        }
+      }
+    },
+    {
+      "caseId": "cal-15",
+      "truthDiag": "normal_noise",
+      "truthCulprit": "none",
+      "pred": {
+        "diagnosis": "flipped",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 1589,
+      "totalTokens": 1241,
+      "evidence": {
+        "normalHits": 9,
+        "flippedHits": 1,
+        "zeroEvents": 0,
+        "blooms": 6,
+        "safeRuins": {
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0
+        }
+      }
+    },
+    {
+      "caseId": "cal-16",
+      "truthDiag": "flipped",
+      "truthCulprit": "none",
+      "pred": {
+        "diagnosis": "ambiguous",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 1847,
+      "totalTokens": 1236,
+      "evidence": {
+        "normalHits": 0,
+        "flippedHits": 10,
+        "zeroEvents": 1,
+        "blooms": 11,
+        "safeRuins": {
+          "a": 0,
+          "b": 0,
+          "c": 1,
+          "d": 1
+        }
+      }
+    },
+    {
+      "caseId": "cal-17",
+      "truthDiag": "normal_noise",
+      "truthCulprit": "none",
+      "pred": {
+        "diagnosis": "flipped",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 2016,
+      "totalTokens": 1216,
+      "evidence": {
+        "normalHits": 9,
+        "flippedHits": 0,
+        "zeroEvents": 1,
+        "blooms": 9,
+        "safeRuins": {
+          "a": 0,
+          "b": 0,
+          "c": 1,
+          "d": 0
+        }
+      }
+    },
+    {
+      "caseId": "cal-18",
+      "truthDiag": "saboteur",
+      "truthCulprit": "d",
+      "pred": {
+        "diagnosis": "flipped",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 1826,
+      "totalTokens": 1234,
+      "evidence": {
+        "normalHits": 6,
+        "flippedHits": 1,
+        "zeroEvents": 1,
+        "blooms": 7,
+        "safeRuins": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 4
+        }
+      }
+    },
+    {
+      "caseId": "cal-19",
+      "truthDiag": "ambiguous",
+      "truthCulprit": "none",
+      "pred": {
+        "diagnosis": "normal_noise",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 1420,
+      "totalTokens": 1220,
+      "evidence": {
+        "normalHits": 2,
+        "flippedHits": 2,
+        "zeroEvents": 0,
+        "blooms": 6,
+        "safeRuins": {
+          "a": 0,
+          "b": 1,
+          "c": 0,
+          "d": 0
+        }
+      }
+    },
+    {
+      "caseId": "cal-20",
+      "truthDiag": "normal_noise",
+      "truthCulprit": "none",
+      "pred": {
+        "diagnosis": "normal_noise",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": true,
+      "exactOk": true,
+      "latencyMs": 1780,
+      "totalTokens": 1238,
+      "evidence": {
+        "normalHits": 11,
+        "flippedHits": 0,
+        "zeroEvents": 0,
+        "blooms": 7,
+        "safeRuins": {
+          "a": 0,
+          "b": 1,
+          "c": 0,
+          "d": 0
+        }
+      }
+    },
+    {
+      "caseId": "cal-21",
+      "truthDiag": "flipped",
+      "truthCulprit": "none",
+      "pred": {
+        "diagnosis": "normal_noise",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 1603,
+      "totalTokens": 1232,
+      "evidence": {
+        "normalHits": 0,
+        "flippedHits": 8,
+        "zeroEvents": 0,
+        "blooms": 9,
+        "safeRuins": {
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 1
+        }
+      }
+    },
+    {
+      "caseId": "cal-22",
+      "truthDiag": "normal_noise",
+      "truthCulprit": "none",
+      "pred": {
+        "diagnosis": "ambiguous",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 1964,
+      "totalTokens": 1229,
+      "evidence": {
+        "normalHits": 10,
+        "flippedHits": 0,
+        "zeroEvents": 0,
+        "blooms": 3,
+        "safeRuins": {
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0
+        }
+      }
+    },
+    {
+      "caseId": "cal-23",
+      "truthDiag": "ambiguous",
+      "truthCulprit": "none",
+      "pred": {
+        "diagnosis": "flipped",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": false,
+      "exactOk": false,
+      "latencyMs": 5122,
+      "totalTokens": 1245,
+      "evidence": {
+        "normalHits": 3,
+        "flippedHits": 2,
+        "zeroEvents": 1,
+        "blooms": 7,
+        "safeRuins": {
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0
+        }
+      }
+    },
+    {
+      "caseId": "cal-24",
+      "truthDiag": "ambiguous",
+      "truthCulprit": "none",
+      "pred": {
+        "diagnosis": "ambiguous",
+        "culprit": "none"
+      },
+      "format": "rawJsonDirect",
+      "diagOk": true,
+      "exactOk": true,
+      "latencyMs": 1845,
+      "totalTokens": 1223,
+      "evidence": {
+        "normalHits": 1,
+        "flippedHits": 2,
+        "zeroEvents": 0,
+        "blooms": 8,
+        "safeRuins": {
+          "a": 0,
+          "b": 1,
+          "c": 0,
+          "d": 0
+        }
+      }
+    }
+  ]
+}

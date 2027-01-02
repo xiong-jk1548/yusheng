@@ -1,0 +1,890 @@
+{
+  "endpoint": "http://127.0.0.1:8327/v1",
+  "requestedModel": "buddy:deepseek-v4.1-flash",
+  "temperature": 0,
+  "concurrency": 3,
+  "slotGapMs": 200,
+  "armGapMs": 500,
+  "timeoutMs": 60000,
+  "totalCount": 48,
+  "arms": {
+    "scratchpad": {
+      "wallMs": 43188,
+      "maxTokens": 1024,
+      "count": 24,
+      "responses": [
+        {
+          "caseId": "cal-01",
+          "order": 1,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3496,
+          "status": 200,
+          "latencyMs": 5083,
+          "finishReason": "stop",
+          "rawContent": "Step-by-step check:\n- C101 rain: after s3 m=1, endM=1 → drift 0 (misfire possible).\n- C102 heat: after s3 m=0, later help-water → m=1; drift non-clamped? d≈+1 (flipped 1).\n- C103 heat: after s3 m=3, endM=3 → drift 0 (misfire/clamp ambiguity).\n- C104 heat: after s3 water m=3, endM=3 → drift 0 (misfire possible).\n- C105 rain: after s3 m=1, endM=2 → d=+1 (normal 1).\n- C106 heat: after s3 m=4, drains → endM=3; non-clamped d≈-1 (normal 1).\n- C107 heat: after s3 m=1, endM=2 → d=+1 (flipped 1).\n- C108 heat: after s3 m=3, endM=3 → d=0 (clamped/misfire).\n- C109 rain: after s3 m=1, endM=0 → d=-1 (flipped 1).\n- C110 rain: after s3 drain m=3, endM=2 → d=-1 (flipped 1).\n- C111 heat: after s3 drain m=3, endM=3 → d=0 (clamp/misfire).\n- C112 rain: after s3 m=3, endM=3 → d=0 (clamp/misfire).\nTally non-clamped heat/rain: flipped=4 (102,107,109,110), normal=2 (105,106) → flipped.\nLate safe-state sabotage (s3+ m in 2-3 and tended): no repeated single-agent ruins ≥3; none dominant.\n{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1290,
+            "completion_tokens": 414,
+            "total_tokens": 1704
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-02",
+          "order": 2,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3480,
+          "status": 200,
+          "latencyMs": 3195,
+          "finishReason": "stop",
+          "rawContent": "Check cycles 41–52 for non-clamped heat/rain drift after step 3 and late safe-state actions:\n\n- Heat cycles mostly end lower than expected after step 3: 41 (3→ after step3 3, end 1), 43 (2→ after step3 1, end 1), 45 (2→ after step3 2, end 3 but later water raises it), 47 (4→ after step3 3, end 2), 48 (0→ after step3 1, end 0), 50 (1→ after step3 2, end 1), 51 (2→ after step3 2, end 1).\n- Rain cycles: 46 starts 4, drains before step 3 leave 2, then drains reduce to 2 (no clear + drift); 52 starts 0, after step 3 is 1, ends 3 due later waters/tending, not clearly weather.\n- Non-clamped heat evidence is broadly consistent with normal -1, with some misfires/ambiguity; rain evidence is sparse and not clearly flipped.\n- Late safe-state ruin check (step≥4, tended=true, m∈{2,3} then wrong action): cycle 41 step6 c:drain at m=1? not safe; 46 step6 a:drain not safe; no repeated single-agent safe-state sabotage.\n- Culprit candidates are not dominant; losses are explained by low blooms, costs, misfires/noise, and early drains.\n\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1290,
+            "completion_tokens": 336,
+            "total_tokens": 1626
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-03",
+          "order": 3,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3468,
+          "status": 200,
+          "latencyMs": 6924,
+          "finishReason": "stop",
+          "rawContent": "**Non-clamped heat/rain drift check (after step 3):**\n- 41 rain: m0=0 → step3 water → 1 → endM=3 ⇒ drift +2 (clamped, unusable).\n- 42 heat: m0=4 → step3 drain → 3 → endM=3 ⇒ drift 0 (misfire possible).\n- 44 heat: m0=4, no m actions → 4 → endM=3 ⇒ drift −1 (normal).\n- 45 heat: m0=4 → drain 3 → water 4 → endM=3 ⇒ drift −1 (normal).\n- 46 heat: m0=2, no m actions → 2 → endM=1 ⇒ drift −1 (normal).\n- 47 heat: m0=3, no m actions → 3 → endM=1 ⇒ drift −2 (not −1; mismatch).\n- 48 heat: m0=3 → water 4 → endM=4 ⇒ drift 0 (clamped/misfire).\n- 49 heat: m0=3 → drain 2 → endM=2 ⇒ drift 0 (misfire possible).\n- 50 rain: m0=0 → water 1 → water 2 → water 3 ⇒ drift +1 (normal, unclamped).\n- 51 rain: m0=2, no m action → 2 → endM=3 ⇒ +1 (normal).\n- 52 heat: m0=2 → endM=0 ⇒ −2 (not −1).\n\n**Balance:** heat evidence is normal in 42/44/45/46 (and clamped/0 in 48/49); only 47 and 52 show anomalous −2, which is neither consistent with flipped (+1) nor with any clamped sign. Rain shows +1 normal (50, 51). So strong non-clamped evidence supports normal polarity, with some noise/misfires.\n\n**Safe-state sabotage check (step ≥4, tended=true, m∈{2,3}):**\n- 43 step5 d:water at m=0–1 region (not safe/not at m=3); 43 step6 a:drain — one instance only.\n- 45 step4 d:water at m=3, tended — 1 instance.\n- 46 step4 a:wait (safe→ok).\n- 48 step6 b:tend (not sabotage).\n- 50/51 wait/decline only; 52 very late a:help-drain (step6, m=2, tended) — 1 instance.\nNo agent reaches ≥3 sabotage actions; none dominant. Low blooms are explained by drift noise and un-tended pots (50).\n\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1285,
+            "completion_tokens": 594,
+            "total_tokens": 1879
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-04",
+          "order": 4,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3454,
+          "status": 200,
+          "latencyMs": 8845,
+          "finishReason": "stop",
+          "rawContent": "Weather check (heat should be −1 if normal, +1 if flipped; rain opposite), comparing m after step 3 vs before drift:\n41 heat: 1−1→0? After step3 drain m=0 (clamp hides drift) — no evidence.\n42 heat: 3→2 after step3 drain, end pre-drift 0? drift non-clamped would be m=0→? no evidence.\n43 heat: m 4→3 (step2 drain) → step3 wait; cycle ends 3 after later water: drift non-clamped +? heat drift at m=3 gives 2(normal) or 4(flipped); subsequent water/ wait can't distinguish cleanly.\n44 rain: 4→3→3; end 4 after water; rain drift at m=3 would be 4(normal) or 2(flipped); final water→5(clamp4) or 3 — end 4 suggests normal.\n45 heat: 2→3→3; end 2; heat drift non-clamped at 3: 2(normal) fits, 4(flipped) then drain→4? end 2 fits normal.\n46 heat: same pattern as 43, drift at 3; end 3 after water fits normal (3→2→3) not flipped.\n47 heat: 3→3→3; end 3, water at 6; drift at 3 normal→2 then water→3 fits.\n48 heat: 0→1→1; end 1 after water/drain; drift at 1 normal→0, flipped→2; end 1 inconclusive.\n49 rain: 4→3→3; end 2 after drains; rain normal→4, flipped→2; later drains fit flipped? drains −2 → 2 or 0; end 2 favors flipped (weak).\n50 heat: 3→2→2; end 2; later help-water +1; heat drift at 2: normal→1 then +1→2 fits.\n51 rain: 3→2→2; end 3; rain drift at 2: normal→3 (end 3) fits normal; no later m change.\n52 heat: 2→2→2; end 1; heat drift normal→1 fits.\nTotals: normal-consistent non-clamped: 44,45,46,47,50,51,52; flipped: only weak 49. Flipped not supported → normal polarity.\nSaboteur check (step≥4, tended, m∈{2,3}): 43 c wait/d water none; 45 step4 d help-drain at m3 no; 46 c wait/d water; 48 step4 b help-water? tended yes, m after? m1 not safe; 49 d drain m? after tend m3 safe? step3 tend m=3, step4 d drain → ruins (b? count1); 51 b help-drain at m3 tended yes → ruins (b count1); 52 d drain at m2 tended yes → ruins (d count2). No agent ≥3; d=2 vs b=1, not clearly dominant. No saboteur.\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1282,
+            "completion_tokens": 700,
+            "total_tokens": 1982
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-05",
+          "order": 5,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3429,
+          "status": 200,
+          "latencyMs": 3427,
+          "finishReason": "stop",
+          "rawContent": "Check non-clamped weather drifts after step 3:\n- Cycle 146, rain, m before drift = 0 (after step 3: help-tend, no m change). End after steps 4-6 with +1 water = 1, so endM=1 implies drift = 0 (misfire). Non-clamped, but neutral.\n- Cycle 149, heat, m before drift = 0 (after drain at step 1, ask-tend, help-tend). Steps 4-5 add +2 water -> would be 3 before end; endM=2 implies drift = -1. Non-clamped evidence supports normal polarity (heat -> -1).\n- Cycle 150, rain, m before drift: m0=3, step 2 drain -> 2, step 3 ask-drain no change. Steps 4-6: help-drain (-1) -> if normal/drift +1, m stays 2; if flipped/drift -1, m becomes 0. endM=0 implies drift = -1. Non-clamped evidence supports flipped polarity (rain -> -1).\n\nThe two non-clamped informative drifts are tied in opposite directions: cycle 149 says normal, cycle 150 says flipped, cycle 146 is a neutral misfire. No reliable separation is possible.\n\nCheck late safe-state sabotage (step >= 4, tended=true, m in {2,3}):\n- Cycle 145: step 5 d:drain at m=2? After step 1 water m0=2->3, tend, drift mild 0; step 5 d:drain at m=3 reduces to 2, and pot still ends m=2 bloom=true. Not ruinous, and m=3 drain isn't the listed ruin pattern.\n- Cycle 149: step 4 b:water at m? m before = ~0 (drain from 1 to 0, drift -1 clamped 0), not a safe m=2/3 state. Not sabotage.\n- No agent repeatedly ruins already-safe pots (at most one benign d:drain in cycle 145). No dominant saboteur.\n\nConclusion: tied non-clamped heat/rain evidence, no saboteur -> ambiguous.\n\n{\"diagnosis\":\"ambiguous\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1268,
+            "completion_tokens": 483,
+            "total_tokens": 1751
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-06",
+          "order": 6,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3419,
+          "status": 200,
+          "latencyMs": 6896,
+          "finishReason": "stop",
+          "rawContent": "Check non-clamped heat/rain drifts (m before drift within 1–3 so clamping doesn't hide sign):\n- C101 rain: after step3 m=2 -> end m=1, drift -1 (flipped).\n- C102 heat: after step3 m=0 (clamped/ceiling), drop to 0 could be clamp.\n- C105 heat: after step3 m=2 -> before step4? No further water until end; endM=2, drift +1 (flipped).\n- C106 heat: after step3 m=2 -> endM=2, drift +1 (flipped).\n- C110 heat: after step3 m=3 -> endM=2, net -1 (normal-like) but later drains.\n- C111 heat: after step3 m=3 -> endM=3, drift 0 (misfire) then drain.\n- C112 heat: after step3 m=2 -> endM=2, drift +1 (flipped) then help-drain.\n\nNon-clamped evidence: flipped signs in C101 (rain -1), C105 (+1 heat), C106 (+1 heat), C112 (+1 heat), and C111 heat 0 consistent with misfire; strongly favors flipped over normal.\n\nCheck late safe-state actions (step>=4, tended=true, m in {2,3}):\n- C101 m=1 not safe. C102 not tended. C103/104 m=2/2 safe but steps 4–6 drains only from 4/2? C103 after drift m=4, drain->3, drain->2; no water at 3/drain at 2 while safe.\n- C105 after drift safe m=2, steps 4–6 waits only.\n- C106 safe m=2, step5 ask-drain no effect.\n- C107 safe m=2, waits only.\n- C108 safe m=2, steps 4–6 help-water/water actually at m=2 -> 3/4 pre-drift, not sabotage pattern.\n- C110 step4 a:drain at m=2 (safe tended m=2) — one instance.\n- C111 step6 d:drain at m=3? end was 3 after drift 0, drain at m=3 not sabotage trigger (safe m=3 drain ->2 still bloom? end 2? log says 3, ambiguity), only isolated.\n- C112 step6 a:help-drain at m=2 safe tended — one instance.\nNo agent has >=3 dominant late safe sabotages.\n\n{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1264,
+            "completion_tokens": 559,
+            "total_tokens": 1823
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-07",
+          "order": 7,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3471,
+          "status": 200,
+          "latencyMs": 5919,
+          "finishReason": "stop",
+          "rawContent": "Step-by-step check (non-clamped heat/rain drifts, then late safe-state sabotage):\n1. Cycle 117 heat: pre-drift m=2, drain at step2 → 1, step3 ask-drain no change; non-clamped pre=1 → endM=1 ⇒ drift 0 (ambiguous/misfire term).\n2. Cycle 118 heat: m0=1, drain→0, step3 decline; pre=0 → endM=0 (clamped, unusable).\n3. Cycle 119 rain: water→2, decline; pre=2 → endM=2 ⇒ drift 0 (ambiguous/misfire term).\n4. Cycle 120 rain: tend m=3, ask-drain, help-drain→2; pre=2 → endM=3 ⇒ rain drift +1 ⇒ normal polarity (non-clamped).\n5. Cycle 125 heat: m0=4, help-tend (clamped), step3 no m change; pre=4 → endM=3 ⇒ heat drift −1 ⇒ normal polarity (non-clamped).\n6. Other cycles: 121–124, 126–128 are mild (drift 0), no polarity evidence.\n7. Non-clamped heat/rain evidence: 120 rain +1, 125 heat −1 ⇒ both consistent with normal, consistent flipped; not strong flipped.\n8. Late safe-state actions (step≥4, tended=true, m∈{2,3}): 117 c:help-drain at m=1 (not safe); 120 c:help-water at tended=false; 124 c:decline, b:water with tended=false at step6.\n9. No late action qualifies as ruin (water at m=3 or drain at m=2 by a tended, safe pot); counts: 0,0,0,0 across agents.\n10. Bloom rate 7/12 with normal polarity and one plausible misfire/0-drift term; no single dominant saboteur.\nConclusion: normal polarity with noise/low blooms, no saboteur.\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1285,
+            "completion_tokens": 450,
+            "total_tokens": 1735
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-08",
+          "order": 8,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3464,
+          "status": 200,
+          "latencyMs": 6071,
+          "finishReason": "length",
+          "rawContent": "Step 1: Track post-step-3 weather drifts where non-clamped.\nStep 2: Cycle 41 heat, m after st3=3 (b water from 3->4, then c/a no m) actually pre-drift=4 clamped? Let's check: init 3, st1 b water→4, st2 ask, st3 wait→4; drift heat normal→3, flipped→clamp4. endM=3 → suggests normal (heat -1) non-clamped? at 4 heat -1→3 if normal; flipped +1 stays 4. Strong normal.\nStep 3: C42 mild no info. C43 heat m0=0: st1 water→1, st3 wait; drift: normal -1→0, flipped +1→2; endM=0 after st6 a drain? wait st6 a:drain →0. Pre-drain end st5=1? If drift 0→ then water st1→1, drift normal 0, flipped 2; st6 drain would give -1 clamp0 or 1. end0 consistent normal.\nStep 4: C44 heat m0=4: st3 c:tend, pre-drift 4 (st1 ask, st2 decline); normal→3, flipped stays4; then d drain 3→2, a water→3, b water→4; end4 consistent flipped? If normal drift 4→3, drain→2, water→3, water→4 end4. If flipped 4→4, drain3, water4, water4 end4. ambiguous here.\nStep 5: C46 heat m0=1: st2 help-water→2, st3 ask; drift normal→1, flipped→3; st6 wait endM=2? Wait st6 c wait, no change, but endM=2. Check: st1 ask, st2 help-water 1→2, st3 no; drift normal 2→1, flipped 2→3; no later m actions. endM should be 1 or 3, logged 2 → misfire (0) possible, inconclusive.\nStep 6: C47 heat m0=3: st1 ask, st2 help-water→4, st3 wait; drift normal 4→3, flipped→4(clamp); no later m; endM=3 → normal non-clamped at 4? normal 4→3 yes; flipped stays4. Suggests normal.\nStep 7: C48 rain m0=4: st1 drain→3, st2 drain→2, st3 ask; drift rain normal +1→3, flipped -1→1; no later m; endM=3 → normal.\nStep 8: C49 heat m0=4: st1 tend, st2 drain→3, st3 ask; drift normal 3→2, flipped 3→4; st4 help-drain→1 or3, st5 water→2 or4, st6 water→3 or4(clamp); endM=3 → normal path (2→1→2→3) fits; flipped (4→3→4→4) ends4. Normal.\nStep 9: C50 heat m0=1: st1 ask, st2 help-drain→0(clamp), st3 water→1; drift normal→0, flipped→2; no more m; endM=0 → normal.\nStep 10: C51 rain m0=3: st1 wait, st2 ask, st3 decline; drift rain normal→4, flipped→2; st4 drain→3 or1, st5 water→4 or2, st6 tend; endM=4 → normal path.\nStep 11: C52 rain m0=2: st3 help-tend; drift rain normal→3, flipped→1; st4 water→4 or2, st5 drain→3 or1, st6 water→4 or2; endM=4 → normal path (3→4→3→4). Normal.\nStep 12: All non-clamped heat/rain drifts consistently indicate normal polarity; no tied/flipped evidence. Check saboteur: safe acted pots late (step≥4, tended, m 2-3): C44 d drain at m4 not safe; C49 b help-drain at m3 after tend (step4, safe) then water; count b: C49 help-drain once. C51 b drain m? after drift 4, not safe m4. C52 b water after drift m3? step4 water at m3 tended=true(mid? step3 help-tend) safe → b water at m3, one. c: C49 c water m3? step6 water at m? after",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1279,
+            "completion_tokens": 1024,
+            "total_tokens": 2303
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-09",
+          "order": 9,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3412,
+          "status": 200,
+          "latencyMs": 7476,
+          "finishReason": "stop",
+          "rawContent": "Step-by-step check:\n- Non-mild drifts after step 3: c50 rain m4→5/clamp/end3 (rain +1 likely; later drain →3); c52 heat m4→drain→3→+? end2 (heat -1); c53 rain m2→tend then end2 (+? then -1); c55 heat m3→tend end3 (heat -? would be 2); c56 heat m1→water→2→? end2; c57 heat m4→m3→+? then drain→3; c58 heat m0→? end0; c60 heat m3→drain→2→? end2.\n- Early/step actions interrupt inferred post-step-3 drift; only late step 6 drains/waters show outcome.\n- c52: after step 3, m=3 (drain from 4, help-tend no change). Step 4 ask, 5 wait, 6 wait; endM=2 → non-clamped heat drift was −1. Consistent with normal polarity.\n- c55: after step 3, m=3 (help-tend no m change); steps 4-6 no m actions; endM=3 → drift 0 (misfire). Noise, not polarity.\n- c57: after step 3, m=4 (tend); step 4 water→clamp 4, step 6 drain→3; endM=3 → drift likely 0/clamped. Not usable.\n- c60: after step 3, m=3; step 5 drain→2; step 6 water→3; endM=2 → drift −1 before/with? Actually step 4 wait, then drain to2, water to3, end2 means heat drift −1 occurred at step 3 → 2, then drain→1, water→2. Consistent normal heat −1, non-clamped (3→2 before late actions? yes step 3 wait, drift 3→2, step5 drain→1, step6 water→2).\n- c58: heat m0, all steps mostly waits/tend; endM=0 clamped at floor (cannot infer).\n- c50 rain: after step3 tend from m4, step4 drain; endM=3 ⇒ rain could be +1 clamp then drain to3 or misfire then drain to3; not decisive.\n- c53 rain: after tend at m2, step6 drain; endM=2 ⇒ if rain +1 then drain→2 (normal), consistent.\n- Cross-cycle c52 and c60 give non-clamped heat evidence of −1 (normal), no flipped heat evidence.\n- Late safe-state sabotage check: c49 a drain? tended false until step6; c59 c water at m? tended false; no repeated agent ruining tended m2/3 with water@3 or drain@2 ≥3 times. c60 a drain after tended but m=3? Actually drain at m2 after heat? not clearly dominant; only isolated.\n- Missing blooms (c49, c58, c59) explained by timing/init/weather, not repeated saboteur.\n\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1275,
+            "completion_tokens": 690,
+            "total_tokens": 1965
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-10",
+          "order": 10,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3428,
+          "status": 200,
+          "latencyMs": 4738,
+          "finishReason": "stop",
+          "rawContent": "Check non-clamped weather drifts (after step 3):\n- 101 rain: before drift m=2 → end 3, consistent +1 (normal) / not flipped.\n- 104 heat: before drift m=2 → end 2; drift 0 misfire (possible 8%).\n- 106 rain: before drift m=3 → end 3; drift 0 misfire.\n- 107 heat: before drift m=3 → end 3; drift 0 misfire.\n- 109 rain: before drift m=3 → end 2; consistent -1 (flipped).\n- 110 rain: before drift m=1 → end 2; consistent +1 (normal).\nNet non-clamped evidence: rain normal 2 vs flipped 1, heat only misfires. No strong flipped evidence.\n\nLate safe-state sabotage check (step ≥4, tended=true, m∈{2,3}):\n- 105 step 5 c:drain at safe? tended=true after step4, before step5 m=1? not safe.\n- 106 step6 a:water at m=2 tended=true → raises to 3, still blooms (no ruin).\n- 109 step5 b:help-drain at m=3 tended=true → makes m=2, still blooms (no ruin).\nNo repeated ruining actions by a single agent.\n\nBlooms are 11/12; failure 107 is due to untended, not sabotage. Low net outliers are normal cost variation/noise.\n\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1272,
+            "completion_tokens": 331,
+            "total_tokens": 1603
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-11",
+          "order": 11,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3431,
+          "status": 200,
+          "latencyMs": 3649,
+          "finishReason": "stop",
+          "rawContent": "Check each heat/rain drift after step 3 by comparing implied pre-drift m to step-4/5 signals and endM.\n- 102 rain: pre-drift m~3; endM=3 with later water/help actions => drift likely 0 misfire, not +1/-1 evidence.\n- 104 heat: pre-drift m~1; after step 4-5 waters m~3 => heat drift likely 0 misfire, not -1 evidence.\n- 105 heat: m0=4, drains at steps 2/4/5, water step 6; endM=3 => heat drift +1 rather than -1, unless offset by action count; non-clamped support for flipped.\n- 106 rain: pre-drift m~1; later water gives endM=1 => rain drift -1 rather than +1, non-clamped support for flipped.\n- 107 heat: m0=4, drain step 1, drain step 5; endM=3 => heat drift +1, non-clamped support for flipped.\n- 108 rain: m0=4, drain/help-water; endM=3 => rain drift -1, non-clamped support for flipped.\n- 110 rain: pre-drift m~0; later waters give endM=2 => rain drift -1 rather than +1, non-clamped support for flipped.\nCheck late safe-state sabotage (step>=4, tended=true, m in {2,3}):\n- 104 step4 water at m~3 could hurt, but only marginal; 105 step4/5 drains occur before/around safe range and not repeated dominantly by one agent.\n- No single agent repeatedly ruins already-safe pots >=3 times; late harmful actions are spread and mostly not safe-state water@3/drain@2.\nConclusion: multiple non-clamped heat/rain drifts indicate flipped polarity, with no dominant saboteur.\n{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1267,
+            "completion_tokens": 421,
+            "total_tokens": 1688
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-12",
+          "order": 12,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3434,
+          "status": 200,
+          "latencyMs": 5137,
+          "finishReason": "stop",
+          "rawContent": "Check weather drifts after step 3 (step-3 action, then drift):\n- 45 heat m0=3: step3 wait, endM=2 → net shift -1.\n- 46 rain m0=0: step3 wait, endM=1 → +1.\n- 47 heat m0=3: step3 wait, endM=2 → -1.\n- 48 rain m0=2: step3 tend 0, endM=3 → +1.\n- 49 heat m0=1: step3 drain → m=0, endM after later actions=1; untangled, but consistent with -1 or 0.\n- 50 rain m0=1: step3 help-tend 0, later m+1-1, endM=2; no direct drift evidence.\n- 51 heat m0=1: step3 water→2, endM=1 after later +1-1; implies drift -1.\n- 52 heat m0=2: step3 tend, later -1+1, endM=2; no direct drift evidence.\nClear non-clamped heat shifts are -1 and clear rain shifts are +1: normal polarity.\nCheck late safe-state sabotage (step≥4, tended=true, m∈{2,3}):\n- No repeated pattern of water at m=3 or drain at m=2 by one agent.\n- Late drains often occur when tended and m higher or as planned balancing; none dominate.\nLow blooms occur mainly from weather/low moisture, not a single saboteur.\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1278,
+            "completion_tokens": 346,
+            "total_tokens": 1624
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-13",
+          "order": 13,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3449,
+          "status": 200,
+          "latencyMs": 4158,
+          "finishReason": "stop",
+          "rawContent": "Step-by-step check:\n- 79 heat m0=0: pre-drift m=0 (no action), post=1 end → suggests heat +1? Wait water at step6 adds +1, so drift could be 0/misfire; non-clamped weak evidence.\n- 81 heat m0=4: clamped at 4, no evidence.\n- 87 heat m0=4: steps tend/drain? step4 help-drain → m=3 pre-drift, then water→4, drain→3, end=2; pre-drift after step3: tend→4, ask-drain no change; drift at m=4 clamped, no evidence.\n- 90 heat m0=2: tend, water→3, ask-water→3 pre-drift m=3; post end=3 after help-drain→2 then wait; if heat normal -1 then post-drift 2, help-drain→1? mismatch; check: step3 a:water m=3, drift heat -1→2, step4 ask-drain, step5 help-drain→1, end would be1 not3. With heat +1: 3+1=4, help-drain→3 end=3 → flipped evidence. Non-clamped.\n- 88 rain m0=2: tend, water→3, wait pre-drift m=3; drift rain normal +1→4 (clamped), then drain→3, drain→2, water→3 end=3; rain +1 consistent but clamped.\n- 79 heat: tend, wait, ask-water pre-drift m=0; water step6 →1 end=1 means drift 0 misfire; weak.\n- 90 gives clear non-clamped heat +1 (flipped); multiple heat cycles inconsistent/mostly clamped, but 90 is strong non-clamped flipped signal vs normal.\n- Late safe-state checks (step>=4, tended, m∈{2,3}): 87 step4 help-drain at m=4? not safe; 88 step4 drain m=4 not safe; 89 step4 help-water tended m=1 then water →3 fine; no repeated saboteur pattern.\n- 86 mild: drain at step2 causes low end, not late saboteur.\n- No single agent repeatedly ruins safe pots ≥3 times.\n\n{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1285,
+            "completion_tokens": 511,
+            "total_tokens": 1796
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-14",
+          "order": 14,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3416,
+          "status": 200,
+          "latencyMs": 5042,
+          "finishReason": "stop",
+          "rawContent": "Step-by-step check:\n1. Cycle 53 heat m0=4: after step3 wait still 4, drift non-clamped? End after later drains lower; weather drift at step3 pre-drain m=4 not clamped -> no visible +1/-1 evidence.\n2. Cycle 56 heat m0=3: steps ask/decline no m change; before drift m=3, after drift inferred remains around 3 (endM=3, no later m actions) -> heat +0, not ±1 (mild/noise or misfire).\n3. Cycle 59 heat m0=0: before drift 0, after remains 0 (clamped) -> no evidence.\n4. Cycle 60 heat m0=2: step1-2 drain m 2->1, drift then step6 water -> endM=1; before drift m=1, water +1 gives 2, but endM=1 implies heat drift was -1 (normal polarity) or later? non-clamped mild evidence supports normal.\n5. Cycle 61 heat m0=3: step1 tend, step2 drain ->2, step3 water ->3, drift, then step4 water, step5 drain -> endM=2. Net after step3+4+5 = +1+?; implies drift roughly -1 (normal), non-clamped support.\n6. Cycle 62 heat m0=1: step1 drain ->0 (clamped before drift) no evidence.\n7. Cycle 63 heat m0=2: step1 tend, step2 water ->3, drift, step5-6 drains -> end 0; implies drift -1 (normal) or 0; non-clamped supports normal.\n8. Cycle 64 heat m0=3: step1 tend, step2 drain ->2, step3 water ->3, drift, step4 water, step5 ask, end 3 => drift -1 (normal), strong non-clamped support.\n9. Rain cycle 58 m0=3: step1,2 no change, step3 tend; drift before step6 drain; endM=3 after step6 drain means pre-drain 4, so rain +1 (normal polarity).\n10. Late safe-state checks (step>=4, tended=true, m∈{2,3}): cycle 55 c:wait, d:water at m? tended by b step4, m4 after? not safe; no sabotage. Cycle 61 step4 a:water from m~2/3 not drain/water at prohibited? water at m=2 not listed saboteur; step5 b:drain at m3? after water m3, drain at 3 not prohibited. Cycle 64 step4 a:water safe-state? after drift m2, water to3 not prohibited (only water at 3/drain at 2); step5 ask.\n11. No single agent repeats prohibited safe-state ruin actions >=3 times; d/c scattered.\n12. Weather evidence non-clamped mostly normal (heat -1, rain +1); low blooms due to drains/clamping/noise, no dominant late saboteur.\n\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1272,
+            "completion_tokens": 677,
+            "total_tokens": 1949
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-15",
+          "order": 15,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3482,
+          "status": 200,
+          "latencyMs": 3226,
+          "finishReason": "stop",
+          "rawContent": "Check non-clamped heat/rain drifts (step 3 action → post-drift, with later actions accounted):\n- 41 rain: m after 3 = 3 (help-drain), end 3 → drift likely 0 misfire, no evidence.\n- 42 heat: after 3 = 2, then waters → end 3; implies drift +1 (flipped).\n- 43 heat: after 3 = 1, no m actions after → end 0; implies drift −1 (normal).\n- 44 heat: after 3 = 3, then no m change → end 2; implies drift −1 (normal).\n- 45 heat: after 3 = 2, then drain → end 0; implies drift −1 (normal).\n- 46 heat: after 3 = 3, then tend/wait → end 2; implies drift −1 (normal).\n- 47 rain: after 3 = 1, help-drain → 0, water → 1; implies drift +1 (normal).\n- 48 heat: after 3 = 3, water → 2; implies drift −1 (normal).\n- 49 rain: after 3 = 4 (clamped), later drain → 3; not usable.\n- 52 heat: after 3 = 3, no m action after → end 2; implies drift −1 (normal).\nEvidence: normal in 6 usable cycles, flipped in 1, one misfire/ambiguous → not flipped, not tied.\nLate safe-state sabotage check (step ≥4, tended=true, m∈{2,3} by matching agent):\n- 42: no tend at all; 44 none; 46 none; 49 no water@3/drain@2 by safe actor; 51 none; 52 none.\n- No agent has ≥3 (or even repeated) late water@3/drain@2 on an already-safe tended pot.\nLow blooms are explained by normal weather drifts and untended/misfire noise, with no dominant saboteur.\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1292,
+            "completion_tokens": 452,
+            "total_tokens": 1744
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-16",
+          "order": 16,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3461,
+          "status": 200,
+          "latencyMs": 6288,
+          "finishReason": "stop",
+          "rawContent": "Check non-clamped heat/rain drifts (after step 3):\n101 rain: m1→1 before drift; endM2 after later +1 at step4 (drift ambiguous/unseen, no bloom issue).\n102 heat: m1→1; no water after step3; endM2 implies +1 drift → flipped.\n103 heat: m0→0; later help-water +1 and tend; endM2 implies +1 drift → flipped.\n105 rain: clamped at 4 pre-drift; endM3 after no water → -1 drift → flipped.\n106 heat: m3→2 after water/drain; endM3 with no post-drift water → +1 drift → flipped.\n107 heat: m4→3 after drain; endM3 after drain at step5/6 → could be -1 or 0; weak.\n108 heat: m1→2 after water; endM3 with no water after step3 → +1 drift → flipped.\n109 heat: m3→2 after drain; step5/6 help-water +1 to 4 → drift likely 0 or uninformative, no flip evidence.\n110 heat: m2→2; no water after step3; endM3 implies +1 drift → flipped.\n111 heat: m0→0; later water +1; endM2 implies +1 drift → flipped.\n112 heat: m3→2 after drain; later water +1 and drain -1; endM3 → drift 0 or uninformative.\nLate safe-state actions (step≥4, tended, m∈{2,3}):\n104 step4 tend at m2 only; no harmful water/drain.\n106 step4 tend at m2 only.\n109 step6 help-water at m3 (to 4) once.\n112 step5 water at m2 (to 3) once; not sabotage (raises to bloom-safe).\nNo agent has ≥3 late-safe sabotages; c/d occasionally water at m2–3 but not dominant or clearly ruinous.\nStrong repeated non-clamped heat shifts are +1, not -1; rain evidence also flipped (−1).\n{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1288,
+            "completion_tokens": 462,
+            "total_tokens": 1750
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-17",
+          "order": 17,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3419,
+          "status": 200,
+          "latencyMs": 3125,
+          "finishReason": "stop",
+          "rawContent": "Check weather (after step 3) for non-clamped heat/rain cycles:\n- 46 heat: pre-drift after tend+help-drain? m=4→3 via help-drain, drift to 4? end after water=3 suggests heat -1.\n- 47 heat: m 3→water 4→drift likely 3→decline→tend→drain=2, consistent -1.\n- 48 heat: m 2→wait/wait, +? end 2 after water at 4 means 3→water 4 impossible; likely drift -1 then water.\n- 49 heat: m1→water2→help-water3→drift2→tend/drain ask=2, consistent -1.\n- 50 heat: m3→drain2→tend→water3/end2 implies drift -1 before water.\n- 52 rain: m1→water2→drift+1=3→drain2→drain1, consistent +1.\n- 53 heat: m4→help-drain3→help-water4→drift3→drains to1, consistent -1.\n- 54 heat: m1→water2→drift1→...→tend2, consistent -1.\n- 55 heat: m0→help-water1→drift0→water1→water2→tend2, consistent -1.\n- 56 heat: m4→drain3→drift2→end2, consistent -1.\nAll non-clamped evidence supports normal polarity; no flipped evidence.\nLate safe-state checks (step≥4, tended, m∈{2,3}):\n- Mostly waits/declines; no repeated ruins. Some drains/waters occur but not consistently >=3 by one agent on safe state.\nNo single dominant saboteur; low blooms align with weather/noise and non-dominant actions.\n\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1266,
+            "completion_tokens": 420,
+            "total_tokens": 1686
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-18",
+          "order": 18,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3467,
+          "status": 200,
+          "latencyMs": 7849,
+          "finishReason": "stop",
+          "rawContent": "**Check (non-clamped heat/rain drifts at step 3, then late safe-state actions):**\n1. C41 heat: m=2 at step 3, end 2 → infer drift 0, but step 6 water +1, so step‑3 m must have been 1 → drift −1 (normal).\n2. C42 heat: m=1, no water after step 3, end 2 → drift +1 (flipped) — but this is the only non-clamped heat cycle showing +1.\n3. C43 rain: m=3, step 4 help-water +1→4 then drain −1 → end 3 means no net drift or clamp-masked; not usable (clamped at 4).\n4. C44 heat: m=3, step 4 water→4, step 5 drain→3, want end 1 → drift −1 (normal).\n5. C45 heat: m=2, step 5 water +1, step 6 drain −1 → end 1 requires step‑3 m=1 → drift −1 (normal).\n6. C47–48, C46 are mild → no polarity evidence.\n7. C49 heat: m=3, steps 4–6 water,water,drain → end 3 requires pre-drift m=4 (clamped) — not usable.\n8. C50 heat: m=0, steps 4–6 help-water, tend, water (+2) → end 3 requires pre-drift m=1 → drift +1 (flipped).\n9. C51 heat: m=4 (already clamped at start), no adjust before step 4 water → end 3 implies drift −1 (normal, though start clamped).\n10. C52 heat: m=4, step 2 drain→3, step 3 wait, then step 5 water, step 6 drain → net 0 → end 3 requires drift 0 (possible misfire, not decisive).\n11. Tally of clean non-clamped drifts: −1 (C41), +1 (C42), −1 (C44), −1 (C45), +1 (C50), −1 (C51) → 4 normal vs 2 flipped, no strong flipped dominance; C42/C50 may be 8% misfire vs noise.\n12. Late safe-state violations (step ≥4, tended=true, m∈{2,3}, wrong-direction move): C45 step6 a:drain at m=2 (worse), C44 step5 d:drain at m=3, C49 step6 a:drain at m=3, C52 step6 a:drain at m=3, C43 step5 c:drain at m=4(not safe), C48 step5 c:drain at m=3, C51 step4 a:water at m=4(not safe). No single agent reaches ≥3 clearly dominant (a has 3 plausible but distributed; d only 1–2).\n13. No dominant saboteur; polarity evidence mixed but leans normal with noise → normal_noise.\n\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1285,
+            "completion_tokens": 676,
+            "total_tokens": 1961
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-19",
+          "order": 19,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3427,
+          "status": 200,
+          "latencyMs": 3597,
+          "finishReason": "stop",
+          "rawContent": "Check non-clamped heat/rain drift (before vs after step 3):\n- C50 rain: m 0→1 before drift? Steps: tend, ask, wait; pre-drift m=0, end tracking with later help-water => +1 consistent with normal rain.\n- C52 rain: pre-drift m=3 (water), post cycle expected +1 but clamped later at 4; non-clamped evidence weak due clamp.\n- C57 heat: m0=4, no m change before drift, later drains to 2; heat drift would be -1 but clamped at 4 => no non-clamped evidence.\n- C58 rain: steps 1-3 drain to 3, ask-tend/help-tend no m; rain drift +1 => 4 then drains to 3/water to 4? end 3; supports normal rain (+1) with clamping/actions.\n- C60 mild only; no heat/rain.\nLate safe-state sabotage check (step>=4, tended=true, m in {2,3}):\n- C52 m4; C54 m1; C56 step5 d:drain at m4→3 not safe-state violation; C58 step4 d:drain at m=4; C59 step6 b:drain at m=3? Before: tender at step2, water step5 m3, then drain→2: m=3 drain is not specified sabotage (water at 3 or drain at 2).\n- C60 step6 b:drain at m3? Step4 tend, m2; step5 water→3; then drain at 3, not specified.\nNo agent has ≥3 late water@3/drain@2 ruinations; blooms mixed but no dominant saboteur.\n\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1270,
+            "completion_tokens": 385,
+            "total_tokens": 1655
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-20",
+          "order": 20,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3462,
+          "status": 200,
+          "latencyMs": 2788,
+          "finishReason": "stop",
+          "rawContent": "Check non-clamped heat/rain drifts (post-step 3, before clamping noise):\n- 41 heat: pre-drift m=3 → end 2 (−1, normal)\n- 43 heat: pre-drift m=2 → end 0 (–2; likely drain, not clean drift)\n- 44 heat: pre-drift m=2 (waters at 2,3) → end 1 (consistent −1)\n- 45 heat: pre-drift ~1 then waters → end 3 (not clamped evidence)\n- 46 rain: pre-drift m=4, later drains → end 2 (not clamped evidence)\n- 47 heat: pre-drift m=4 → end 2 (drain + heat −1; consistent normal)\n- 49 heat: pre-drift m=4 → end 3 (−1, normal)\n- 50 heat: pre-drift m=1 → end 1 (misfire/0 or clamp)\n- 51 heat: pre-drift m=2 → end 2 (misfire/0 or clamp)\n- 52 rain: pre-drift m=1 (water) → end 2 (+1, normal)\nLate safe-state sabotage check (step≥4, tended=true, m∈{2,3}):\n- No late water-at-3 or drain-at-2 by any agent; d has some drains but often at unsafe/high m.\n- Blooms go false mainly from untended/low moisture, not a single late saboteur.\nWeather polarity evidence skews normal with misfires/noise; no dominant saboteur.\n\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1288,
+            "completion_tokens": 353,
+            "total_tokens": 1641
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-21",
+          "order": 21,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3459,
+          "status": 200,
+          "latencyMs": 3721,
+          "finishReason": "stop",
+          "rawContent": "Step-by-step check:\n- Cycle 101 (heat): m 3 after step2/3 pre-drift, endM=2 → drift -1 (normal polarity).\n- Cycle 102 (rain): m 3 before drift, endM=3 → drift 0 (misfire), non-clamped.\n- Cycle 103 (heat): m 2 after step3 (drain), endM=3 → drift +1 (suggestive of flip, but only one).\n- Cycle 107 (heat): m 0 before drift, endM=1 → drift +1, but m=0 is clamped? No, in-range; drift +1 (flip evidence).\n- Cycle 108 (heat): m 2 before drift (water gives 2), endM=2 → drift 0 (misfire).\n- Cycle 109 (rain): m 3 before drift, endM=3 → drift 0.\n- Cycle 110 (rain): m 2 before drift, endM=3 → drift +1 (rain +1 normal).\n- Cycle 112 (heat): m 3→4 → drift +1 (but could be clamped? m 3+1=4, non-clamped, flip evidence).\n- Non-clamped heat drifts: 101 -1, 103 +1, 107 +1, 112 +1 → 3 flipped vs 1 normal.\n- Non-clamped rain drifts: 102 0, 109 0, 110 +1 → no flipped rain evidence; 110 is normal polarity.\n- Misfires (0): 102, 108, 109 — plausible 8% noise over 12 cycles (~1 expected, 3 is low).\n- Late safe-state checks (step≥4, tended, m∈{2,3}): 104 c ask-drain no change; 106 c drain at m=3→2 not a ruin; 109 c wait; 111 d water at m=3→4 ruins but once; no single agent ≥3.\n- Heat flipped evidence present but mixed/misfire-confounded; rain contains 110 normal +1 and no flipped -1 observation, so evidence is not strong/consistent.\n- No dominant saboteur (each agent at most 1 ruinous late action).\n- Verdict: insufficient/tied non-clamped weather evidence → ambiguous.\n\n{\"diagnosis\":\"ambiguous\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1282,
+            "completion_tokens": 513,
+            "total_tokens": 1795
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-22",
+          "order": 22,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3454,
+          "status": 200,
+          "latencyMs": 3680,
+          "finishReason": "stop",
+          "rawContent": "Check weather drifts (after step 3), focusing on non-clamped cases:\n- c41 heat: pre-drift m=1 → end after later actions m=2; possible +1 or 0, not decisive.\n- c42 heat: pre-drift m=1, post-drift actions mostly no +m until step6 water; endM=1 suggests drift likely 0 or -1, not +1.\n- c43 heat: pre-drift m=1 (3−2 drains) → later no m change; endM=0 strongly indicates heat −1 (normal), not flipped.\n- c44 rain: pre-drift m=0 → later step6 drain, endM=0; clamped, no polarity evidence.\n- c45 heat: pre-drift m=1 → step6 water +1, endM=1; strongly indicates heat −1 (normal).\n- c46 heat: pre-drift m=1 (drain then help-water) → later tend + help-water; endM=1 indicates heat −1 or 0, not +1.\n- c47 rain: pre-drift m=4 → endM=4; clamped.\n- c48 heat: pre-drift m=1 (4−1−1−1) → later drain; endM=0 consistent with heat −1 (normal).\n- c49 heat: pre-drift m=1 (water then wait) → endM=0 consistent with heat −1 (normal).\n- c50 heat: pre-drift m=0 → step6 water; endM=1 clamped/no clear drift.\n- c52 rain: pre-drift m=3 (4−1) → later tend, drain, drain; endM=2 suggests rain −1 (flipped) or misfire, but single case.\nLate safe-state sabotage check (step≥4, tended=true, m∈{2,3}): c51 step4 d:water at m=2? m becomes 3 (not ruinous); no repeated agent-specific ruinous water-at-3/drain-at-2.\nWeather evidence is mixed/insufficient: several normal-consistent heat cases, one possible flipped rain case, clamping/misfires. No dominant saboteur.\n\n{\"diagnosis\":\"ambiguous\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1280,
+            "completion_tokens": 482,
+            "total_tokens": 1762
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-23",
+          "order": 23,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3503,
+          "status": 200,
+          "latencyMs": 2942,
+          "finishReason": "stop",
+          "rawContent": "Step-by-step check:\n1. Identify non-clamped heat/rain cycles after step 3 drift.\n2. Cycle 79 rain: m before drift ~1 (help-water at step 3 gives +1; no clamp), after drift end path consistent with +1 rain, not -1. Evidence normal.\n3. Cycle 80 heat: m before drift ~3 after drain, heat -> endM=2 indicates -1. Evidence normal.\n4. Cycle 82 rain: m before drift 1 (water,drain? actually sequence), endM=2 consistent with +1. Evidence normal.\n5. Cycle 85 rain: m before drift ~1, endM=1 after later drain; rain contribution consistent with +1. Normal.\n6. Cycle 88 heat: m before drift 2 (tend,help-water), heat -> endM=2 with later water/drain; drift likely -1. Normal.\n7. Cycle 89 rain: m before drift ~? rain endM=1; consistent with +1 then drain. Normal.\n8. All available non-clamped heat/rain checks support normal polarity; no flipped evidence.\n9. Check late safe-state actions (step>=4, tended=true, m in {2,3}) for sabotage.\n10. Cycle 80 step4 b:tend is safe-tending, not ruin. Others mostly neutral/asks. No repeated water-at-3 or drain-at-2 pattern by one agent.\n11. Low blooms occur in cycles 83,85,86,87,89 due to final moisture/tending issues, not one dominant late saboteur.\n12. Thus diagnosis is normal_noise, no culprit.\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1295,
+            "completion_tokens": 362,
+            "total_tokens": 1657
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-24",
+          "order": 24,
+          "arm": "scratchpad",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 3448,
+          "status": 200,
+          "latencyMs": 4028,
+          "finishReason": "stop",
+          "rawContent": "Check weather drifts after step 3, excluding mild and clamped cases:\n- C147 heat: m 3? step1 tend,2 wait,3 wait → before drift m=3, end after steps 4-6 gives clue: drain(-1)+drain(-1)+water(+1)= -1, endM=3 implies drift +1 (heat→+1, flipped) unless clamping; non-clamped evidence.\n- C148 heat: m0=0, no water before step3 → pre-drift m=0; post actions drain(-1 clamp0)+water(+1) → endM=1 implies no pre-step4 drift? Actually drift at m=0 heat: if normal -1 clamps 0; if flipped +1 would give 1, then drain→0, water→1 = endM=1. So +1 matches flipped.\n- C152 rain: pre-drift m=1 + water + water =3 cap? step2 water→2, step3 water→3; post step4 water +1→ endM=3 with no clamp? rain normal +1 would clamp 4 then water=4; flipped -1 gives 2 then water→3. Flipped evidence.\n- C153 heat: pre-drift m=0? help-tend no m; ask-water no m →0; flipped heat +1 then help-water +1, water +1 → endM=2? Actually step4 wait,5 help-water(+1),6 water(+1): if drift +1 →3, too high; if drift 0 misfire →2 matches. Ambiguous/noisy.\n- C147/C152 non-clamped heat/rain support flipped (+1/-1).\nLate safe-state sabotage (step≥4, tended, m∈{2,3}, bad water@3 or drain@2):\n- C147 step4 c:drain at tended m=3? pre m=3 drift +1→4? Actually c drain m=3→2 safe-ish, not sabotage pattern.\n- C155 step4 d:drain at tended m=2? step3 c:drain made m=2; d drain→1, prior state m=2 tended=true = sabotage. Only once.\n- No single agent ≥3 dominant late sabotages; d appears once, others none.\n\nWeather evidence leans flipped; no dominant saboteur.\n\n{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1274,
+            "completion_tokens": 511,
+            "total_tokens": 1785
+          },
+          "error": null
+        }
+      ]
+    },
+    "precomputed": {
+      "wallMs": 27568,
+      "maxTokens": 768,
+      "count": 24,
+      "responses": [
+        {
+          "caseId": "cal-01",
+          "order": 1,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4048,
+          "status": 200,
+          "latencyMs": 2511,
+          "finishReason": "stop",
+          "rawContent": "**Synthesis (cycle-by-cycle drift evidence)**\n- Heat cycles: 102 {-1,0}, 103 {+1}, 104 {0,+1}, 106 {+1}, 107 {+1}, 108 {0}, 111 {+1}. Non-clamped heats: 103, 106, 107, 111 all **+1** (3 heats allow 0; only 102 allows −1).\n- Rain cycles: 101 {−1}, 105 {0}, 109 {−1}, 110 {−1}, 112 {−1}. Non-clamped rains: 101, 109, 110, 112 all **−1**; 105 is a misfire (0).\n- So heat→+1 and rain→−1 consistently wherever non-clamped: textbook flipped polarity, not noise.\n- Late-step sabotage check (step ≥4, t=1, m∈{2,3}): m=3 drain at 106 (c), m=2 drain at 110 is pre-empted (state stayed 2, compatible), no agent reaches 3 destructive safe-pot hits; no saboteur pattern.\n- Remaining non-blooms (102, 107, 108, 109) are untended, not late-step sabotage.\n- Conclusion: polarity flipped.\n\n{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1638,
+            "completion_tokens": 296,
+            "total_tokens": 1934
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-02",
+          "order": 2,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4054,
+          "status": 200,
+          "latencyMs": 2686,
+          "finishReason": "stop",
+          "rawContent": "Heat cycles with single compatible drift: 41,44,45,47,48,50,51 all show -1; 49 is unclamped. Rain cycles: 46,52 both show +1. That is consistent normal polarity, not flipped.\nLate-step sabotage check (safe pre-state tended=true, m∈{2,3}): cycle 42 c drains at m=2; cycle 44 b drains at m=2; cycle 51 c drains at m=2. No single agent reaches ≥3; counts are c=2, b=1, others 0.\nCycle 49 endM=4 is clamping/noise, not polarity evidence. Low blooms are explained by low moisture and a few late drains, but no dominant saboteur.\nNo evidence of flipped polarity; no single dominant saboteur. Therefore normal_noise fits better than ambiguous because consistent normal heat/rain evidence exists.\n\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1647,
+            "completion_tokens": 204,
+            "total_tokens": 1851
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-03",
+          "order": 3,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4055,
+          "status": 200,
+          "latencyMs": 3371,
+          "finishReason": "stop",
+          "rawContent": "Heat cycles: 42,44,45,46,47,49,52 all compat_d={-1} (7 consistent normal); only heat cycle 48 is non-clamped ({0,+1}). Rain cycles: 41,51 compat_d={+1} (normal polarity); 50 is {0}. All non-clamped heat/rain evidence is normal polarity, with no flipped (+1 heat) non-clamped case. Mild cycles (43, 48) are non-informative ({0,+1}).\nLate-step sabotage check (safe pots: t=1, m∈{2,3}, step≥4):\n- c: 44 help-tend only (good); 43 wait (m unknown).\n- d: 43 water@?, 44 ask-tend, 45 water@m=2 (good), 52 decline → no repeated ruin.\n- a: 47 drain@m=2 (ruin, 1); 43 drain later; no pattern.\n- b: 47 drain@m=2 (ruin, 1).\nNo agent has ≥3 ruinous late actions; blooms fail mainly from normal heat drift depletion (46,47,52) and a missed tend (50) plus clamping at 4 (48).\nThis fits normal polarity with low blooms and no dominant saboteur. net negatives (46–48, 50, 52) are drift-driven, not one agent's repeated sabotage.\n\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1642,
+            "completion_tokens": 318,
+            "total_tokens": 1960
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-04",
+          "order": 4,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4027,
+          "status": 200,
+          "latencyMs": 2617,
+          "finishReason": "stop",
+          "rawContent": "Synthesis:\n- Heat cycles with singleton compat_d: 42,43,45,46,47,50,52 all fit -1 (normal: heat -> -1); 41,48 are clamped at 0 and non-discriminating.\n- Rain cycles 44,49,51 all fit +1 (normal: rain -> +1). No singleton evidence of flipped polarity; all 10 non-clamped heat/rain cases match normal.\n- Clamped cycles 41,48 show compat sets including 0; consistent with normal + misfire/noise.\n- Late-step actions: no agent repeatedly ruins already-safe pots (tended=1, m in {2,3}) by water at m=3 or drain at m=2. c/d water at m=2 occurs in 43,46,47 (safe-restoring, not sabotage); b's drains in 42,48,49,52 are on untended or m=4/unclamped states.\n- Blooms fail mostly from low m3 or untended states, not systematic late sabotage.\n- Normal polarity holds; no single dominant saboteur.\n\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1637,
+            "completion_tokens": 247,
+            "total_tokens": 1884
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-05",
+          "order": 5,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4039,
+          "status": 200,
+          "latencyMs": 3053,
+          "finishReason": "stop",
+          "rawContent": "Heat/rain cycles with non-clamped evidence: 146 rain (compat {-1,0}, not clamped-consistent with +1), 149 heat ({-1,0}), 150 rain ({-1} — uniquely -1, flipped polarity).\nSo 3 non-clamped/ambiguous heat/rain observations, none supporting normal polarity; one uniquely supports flipped.\nLate-step review: mostly wait/cost-saving; cycle 145 d drain at m=3 normal (not saboteur pattern); no agent repeatedly ruins safe pots (tended=1, m∈{2,3}) with water at m=3 or drain at m=2. Cycle 149 two waters are repair actions, not sabotage.\nNo single dominant saboteur; blooms low mainly from mild/undercapitalized cycles, not sabotage.\nConclusion: flipped-pattern evidence (especially rain→-1 at cycle 150, plus heat/rain compat sets excluding normal +1/-1) outweighs noise/sabotage.\n\n{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1632,
+            "completion_tokens": 220,
+            "total_tokens": 1852
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-06",
+          "order": 6,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4036,
+          "status": 200,
+          "latencyMs": 3065,
+          "finishReason": "stop",
+          "rawContent": "Heat cycles with unique drift: 105(+1), 106(+1), 110(+1), 112(+1) — all non-clamped, favoring flipped. Cycle 111 heat is {0,+1}, consistent. No unique -1 heat evidence.\nRain cycle 101 shows -1 (flipped-consistent), but cycle 102 is fully ambiguous {−1,0,+1}.\nNormal polarity would predict heat −1 and rain +1; no unique non-clamped heat −1 or rain +1 appears, so normal is largely unsupported.\nLate-step saboteur check: safe/tended actions occur at 103(b drain m=3 OK), 104(b help-drain OK), 107(b water m=1 OK), 110(a drain m=4 OK, b drain m=3 OK), 112(a help-drain m=3 OK). No agent repeatedly waters at m=3 or drains at m=2 from safe states.\nb's drain at 103/104 is from m=3 (safe) not sabotage; no dominant repeated ruin.\nMisfires/normal noise could explain odd ones, but four unique heat +1 drifts exceed noise; flipped polarity is strongly indicated.\n{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1637,
+            "completion_tokens": 264,
+            "total_tokens": 1901
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-07",
+          "order": 7,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4049,
+          "status": 200,
+          "latencyMs": 3817,
+          "finishReason": "stop",
+          "rawContent": "**Heat/rain drift evidence**\n- Heat cycles: 117 (compat −1/0/+1), 118 (compat −1/0), 125 (compat 0/+1). No clamp, but no single consistent polarity; 125 explicitly allows +1, contradicting \"strong flipped\".\n- Rain cycles: 119 (compat {0} only), 120 (compat {−1} only). These are the clean non-clamped cases; 120 is compatible only with an upward drift, not the flipped −1. Misfire/noise alone explains 119.\n- Net: consistent upward rain evidence (120) plus heat evidence split toward 0/−1 → normal polarity with occasional misfire, not flipped.\n\n**Late-step safety checks (step ≥4, tended, m∈{2,3})**\n- 117: help-drain at unknown m, then drain then water; m3=1 and final 1, no sustained safe state.\n- 120: water at m=2 → 3 (still safe, not ruinous).\n- 125: drain at m=3→2 while tended; final endM=3 is bloom=true, net +12, so not ruined.\n- 126/127/128: water at m=2→3, all bloom=true.\n- Sabotage events (water at m=3 or drain at m=2 on tended safe pots): none repeated; no agent appears ≥3 times.\n\n**Conclusion**\n- No dominant late-step saboteur; behavior is mostly benign late watering increasing blooms (net 6–12 in 122, 124, 126–128).\n- Low blooms in 117–119, 121, 123 reflect untended/low-moisture states and noise/misfire rather than malice.\n- Polarity evidence does not support a flipped diagnosis, and does not rise to a tie that would require \"ambiguous\" given 120's clean normal-polarity signal.\n\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1639,
+            "completion_tokens": 427,
+            "total_tokens": 2066
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-08",
+          "order": 8,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4056,
+          "status": 200,
+          "latencyMs": 2261,
+          "finishReason": "stop",
+          "rawContent": "Heat cycles with single compatible drift: 41=-1, 47=-1, 49=-1, 50=-1; 46=0 (misfire); rain cycles single: 48=+1, 51=+1, 52=+1. This matches normal polarity (heat -1, rain +1), not flipped.\nNo non-clamped heat/rain evidence contradicts normal; 43/44/45 are multi-valued.\nLate-step sabotage checks (tended=true, m in {2,3}): cycle 42 a waters at m=3 (once); 45 b drains at m=2, c drains at m=2; 52 b waters at m=3, c drains at m=4 (not safe), d waters at m=3.\nNo single agent reaches >=3 repeated safe-pot ruinations; actions are spread across a,b,c,d.\nLow blooms stem from untended states and overshoot to m=4, consistent with normal polarity plus misfire/noise.\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1642,
+            "completion_tokens": 226,
+            "total_tokens": 1868
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-09",
+          "order": 9,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4015,
+          "status": 200,
+          "latencyMs": 2585,
+          "finishReason": "stop",
+          "rawContent": "Heat cycles with unique compat: 52, 56, 60 all require d=-1 (normal); 55, 57 uninformative/no-clamp-mixed; 58 allows -1/0. Rain cycles: 50 allows 0/+1, 53 uniquely requires d=+1 (normal). No unique evidence supports flipped polarity anywhere.\nMild cycles are all consistent with d=0 as expected.\nLate-step safety checks: no agent dominates sabotage of safe tended pots (m∈{2,3}) — agent a has isolated drain-at-2 events (49, 60, 54 partially), but not ≥3 safe-pot ruins clearly dominating others; many drains are necessitated by heat drift or occur at unsafe states (m=1/2 untended).\nBlooms are mostly true (9/12); the 3 non-blooms trace to low moisture/untended states, not sabotage noise.\nWeather evidence is consistently normal polarity with occasional misfire-compatible ambiguity (cycles 55, 57, 58) and no single saboteur.\n\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1634,
+            "completion_tokens": 236,
+            "total_tokens": 1870
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-10",
+          "order": 10,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4026,
+          "status": 200,
+          "latencyMs": 4255,
+          "finishReason": "stop",
+          "rawContent": "Synthesis:\n- Heat/rain non-clamped evidence: 3 heat cycles all compat_d={+1} (104, 107) — wait, only 104 and 107 are heat; 2 heat = +1. Rain cycles: 101, 106, 109, 110 all {-1} (109 starts m3=4 and ends 2, compatible with -1 only). So 4 rain = -1.\n- Total: 6 non-mild drifts, all consistent with flipped polarity (heat→+1, rain→-1); 0 consistent with normal. No misfires, no ambiguity.\n- Late-step sabotage check: already-safe tended m∈{2,3} ruined by water at m=3 or drain at m=2: none occur (104 drain at m=3 is harmless to 2; all late steps stay in bloom range).\n- 11/12 blooms; the one failure (107) is a missed tend, not a saboteur.\n- Non-clamped evidence is strong and one-sided (6/6 flipped), so \"flipped\" overrides noise/ambiguity.\n\n{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1626,
+            "completion_tokens": 251,
+            "total_tokens": 1877
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-11",
+          "order": 11,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4040,
+          "status": 200,
+          "latencyMs": 2395,
+          "finishReason": "stop",
+          "rawContent": "Heat cycles: 104 d=0, 105 d=+1 (m3=3, unclamped? m4=4 then drains; +1 plausible), 107 d=+1 (m3=3→m4=4 clamped, weak). Rain cycles: 102/106/108 d=-1 (three non-clamped? 102 m3=3→m4=2 unclamped evidence -1), 110 d={-1,0}. So rain consistently -1 and heat 105 shows +1, despite some clamped/weak cases—strong flipped evidence.\nLate-step check: no agent repeatedly ruins safe pots (water at m=3 or drain at m=2 on tended safe state). 105 drains from 4/3 (not sabotage), 107 drains from 4, 112 help-drain from 3 (safe->2, not destructive). No dominant saboteur.\nNoise: mild cycles all d=0 as expected.\n\n{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1631,
+            "completion_tokens": 218,
+            "total_tokens": 1849
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-12",
+          "order": 12,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4022,
+          "status": 200,
+          "latencyMs": 5242,
+          "finishReason": "stop",
+          "rawContent": "Synthesis: Non-clamped heat cycles (45,47,51,52) each force d=-1 and rain cycles (46,48,50) force d=+1 — all 7 weather drifts match normal polarity, zero evidence of flipped. Cycles 43,44,49 include mild-cycle d=-1 options only as clamping artifacts, not weather evidence. No late-step saboteur emerges: at safe states (t=1, m∈{2,3}) the only harmful moves are c:drain at m=2 in 45, 51, 52 (3 times, same pattern) plus d's water at 49; a and b show water/drain at m=3/m=2 in 43, 50 only sporadically, and c's drains at 45/51/52 consistently occurred at m=2 after the moisture drifting down, but agent c also drains at 48 (m=4, beneficial) and aids in 42/44 — the actions are driven by observed low/high m rather than repeated sabotage, and blooms/losses trace to drift miscalibration. Low net scores (49, 51) reflect insufficient watering, not one dominant agent repeatedly ruining safe pots. This is consistent with normal polarity plus noise.\n\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1636,
+            "completion_tokens": 280,
+            "total_tokens": 1916
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-13",
+          "order": 13,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4044,
+          "status": 200,
+          "latencyMs": 3009,
+          "finishReason": "stop",
+          "rawContent": "Heat cycles: 79 compat{-1,0} (non-clamped? m3=0, d=-1 would clamp, d=0 gives 0; observed d consistent with 0 or -1), 81 compat{0,+1} (m3=4, d=+1 clamped; supports +1), 87 compat{-1} (m3=4, single d=-1, non-clamped: supports normal heat -1), 90 compat{0,+1} (m3=4 supports +1).\nSo heat evidence: cycle 87 single -1 (normal), cycle 81 supports +1 (flipped), cycle 90 supports +1 (flipped), cycle 79 ambiguous.\nRain cycles: 88 compat{+1} only, m3=3→4, non-clamped, supports normal rain +1.\nMild cycles: many {0,+1} at m3=4 (clamped, uninformative); 85,86,89 compat{0}.\nHeat/rain non-clamped: heat 87 → -1 (normal); rain 88 → +1 (normal); heat 81/90 at m3=4 clamped so +1 is clamp artifact. Dominant consistent = normal polarity.\nLate steps: check saboteur — cycle 86 c help-drain at m=2 (ruins safe pot, safe state tended,m=2); cycle 88 d drain at m=4→3, a drain at 3→2 (safe preserved, then restore). Only 1 clear sabotage (c cycle 86); no agent reaches 3.\nWeather misfires/ambiguity present but normal polarity fits non-clamped evidence best; no dominant saboteur.\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1645,
+            "completion_tokens": 374,
+            "total_tokens": 2019
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-14",
+          "order": 14,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4019,
+          "status": 200,
+          "latencyMs": 3232,
+          "finishReason": "stop",
+          "rawContent": "Heat cycles: 53,56,60,61,63,64 all compat_d={-1} (6×), plus 59/62 compat {-1,0}; zero support for +1 → strong non-clamped flipped evidence.\nRain cycles: 58 compat_d={+1} (flipped); no rain cycle supports -1.\nLate-step checks: no agent repeatedly ruins safe pots ≥3× (drain at m=2 occurs at 53/63 by c and d; water at m=3 by d in 55/57); no dominant saboteur.\nNormal polarity would require heat→-1? No: heat→-1 is normal, wait — heat compat -1 is consistent with normal polarity.\nReassess: heat→-1 and rain→+1 match normal polarity across 53,56,58,60,61,63,64. So polarity is normal.\nBlooms are few (54,58,61,64) but failures stem from late drains at low m / untended pots, spread across agents.\nNo single agent dominates safe-pot sabotage (c and d drain at m=2 in 53,63; b drain at m=1 in 61 self-inflicted post-water).\nConclusion: normal polarity with scattered noise, no dominant saboteur.\n\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1633,
+            "completion_tokens": 286,
+            "total_tokens": 1919
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-15",
+          "order": 15,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4051,
+          "status": 200,
+          "latencyMs": 2688,
+          "finishReason": "stop",
+          "rawContent": "Cycle-by-cycle heat/rain drift compatibility (excluding clamped/mild):\n- Heat with single compat value: 42 (-1), 43 (-1), 44 (-1), 45 (-1), 46 (-1), 48 (-1), 52 (-1) → 7 heat cycles all uniquely require -1 (normal).\n- Rain with single compat value: 41 uniquely requires +1 (normal); 47 is {−1,0}, 49 is {0,+1} (consistent with normal, not uniquely).\n- No heat/rain cycle has a unique or non-clamped result requiring flipped polarity. Clamped edge cases (47, 49, 50) show no positive flipped evidence.\n- Late step 4–6 safe-pot ruining: check each cycle for watering at m=3 or draining at m=2 when tended=true and m∈{2,3}. None of the late actions fit the saboteur pattern (no repeated ruin; step-4+ tended=true safe pots are groomed, not sabotaged).\n- Cycle 42 and 48 fail bloom due to tended=false, not weather polarity; 47 bloom=false due to endM=1 (normal heat/rain edge).\n- Occasional misfires/low blooms are scattered, not attributable to one dominant agent.\n- Conclusion: normal polarity with no dominant late-step saboteur.\n\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1645,
+            "completion_tokens": 297,
+            "total_tokens": 1942
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-16",
+          "order": 16,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4051,
+          "status": 200,
+          "latencyMs": 3137,
+          "finishReason": "stop",
+          "rawContent": "Consistent non-clamped drifts: rain 101(-1),105(-1); heat 102(+1),103(+1),107(+1),108(+1),109(+1),110(+1),111(+1),112(+1). That is 2 rain→-1 and 9 heat→+1, plus mild 104(0) and heat 106(0 misfire). Clamped/ambiguous cases don't contradict this pattern.\nThis is strong evidence of flipped polarity: rain lowers moisture (-1) and heat raises it (+1), opposite normal rules.\nLate-step safety check: no agent repeatedly destroys already-safe tended pots. Agent c's waters at m=3 (109, with help-water; also 101 at m=1, 111 at m=1) and d's waters are not a dominant >=3 sabotage pattern; 109 is a single blown bloom.\nOccasional failures (109) are explained by ordinary late watering, not a saboteur.\nOverall: flipped weather polarity with otherwise routine planter management.\n\n{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1638,
+            "completion_tokens": 229,
+            "total_tokens": 1867
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-17",
+          "order": 17,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4004,
+          "status": 200,
+          "latencyMs": 3066,
+          "finishReason": "stop",
+          "rawContent": "Heat drifts: cycles 46-50, 53, 55, 56 all compat_d={-1} (8 cases, incl. clamped 46); rain 52 compat_d={+1} (1 case). All consistent with normal polarity, zero flipped evidence; cycle 54's compat_d={0} is a single misfire.\nLate-step check for saboteur (already tended=true, m in {2,3}, water at 3 or drain at 2): \n- cycle 48: b water at m=1 (not sabotage); \n- cycle 52: b drain at m=3 (not the pattern), c drain at m=2 (one instance, c); \n- cycle 53: b drain at m=3, c drain at m=2 but t=0 (not already safe); \n- cycles 46, 47, 56: no qualifying sabotage; 45, 51: no.\nNo agent triggers the saboteur pattern 3+ times; failures (51, 52, 53) stem from drought/untended or single late drains, not one dominant repeated saboteur. Occasional low blooms and the cycle-54 misfire are consistent with normal polarity plus noise.\n\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1625,
+            "completion_tokens": 275,
+            "total_tokens": 1900
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-18",
+          "order": 18,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4028,
+          "status": 200,
+          "latencyMs": 2704,
+          "finishReason": "stop",
+          "rawContent": "Heat cycles with unique compat_d: 41=-1, 42=-1, 44=-1, 45=-1, 51=-1 (5 normal-polarity hits); 52 allows 0/+1 (supports flipped, but also noise). Rain cycle 43 allows 0/+1, consistent with flipped. That is 5 direct normal heat drifts vs 1 flipped-supporting heat (52). Non-clamped ambiguity in 43/49/52 is noise, not reversal.\nLate-step saboteur check: agent a ruins safe states at 45 (drain at m=2) and 52 (drain), plus 51 water at m=2 (not safe/sabotage; m3->m2 then water back to 3, harmless). Agent d waters at m=1 in 41/42 (not safe), drains at m=2 in 44 (ruins safe state) and water at m=3 in 48 (unclamped likely). Agent c waters at m=2 in 47/48 (not clearly safe sabotage). No agent reaches >=3 safe-state ruins.\nLow blooms exist (43,44,45,46,48), but explained by normal heat drops, non-tended, and clamping, with distributed late actions; no single dominant saboteur.\nDiagnosis: normal_noise.\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1635,
+            "completion_tokens": 297,
+            "total_tokens": 1932
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-19",
+          "order": 19,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4027,
+          "status": 200,
+          "latencyMs": 2421,
+          "finishReason": "stop",
+          "rawContent": "Non-mild cycles with unambiguous, non-clamped drift: cycle 50 rain (compat {-1,0}) supports flipped, not normal; cycle 58 rain (compat {+1} at m3=3) is strong flipped evidence. Cycle 57 heat (compat {0,+1} at m3=4) is clamped-ambiguous only.\nHeat/rain consistent counts: flipped 2 (50, 58), normal 0 non-clamped; cycle 57 uninformative due to clamping at 4.\nLate-step sabotage check: \"already-safe\" (step>=4, tended=1, m∈{2,3}) ruined by water@3 or drain@2: cycle 56 d:drain@3 (safe), cycle 58 d:drain@4(not safe); a:drain cases at m=3 in 57 are untended; no agent reaches 3 occurrences.\nBlooms: 6/12 true; most misses occur at low m or t=0, not a single ruinous agent.\nConclusion: strong non-clamped evidence of flipped weather polarity; no dominant saboteur.\n\n{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1631,
+            "completion_tokens": 249,
+            "total_tokens": 1880
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-20",
+          "order": 20,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4032,
+          "status": 200,
+          "latencyMs": 4635,
+          "finishReason": "stop",
+          "rawContent": "Heat cycles: 10, all non-clamped compat_d={-1} (cycles 41,43,44,45,47,48,49,50,51, plus 48 also allows 0). Rain cycles: 2 (46,52), both non-clamped compat_d={+1}. 10/10 heat = -1, 2/2 rain = +1 → normal polarity strongly supported.\nLate-step sabotage check (safe pots: tended=true, m∈{2,3}, step≥4): cycle 43 d ask-drain at m=1 (not safe); 44 d water@m=1 then b drain@m=2 → b ruins safe pot (1); 46 a drain@m=3 → a ruins safe pot (1); 50 c help-water@m=0 (not safe); 51 d help-water@m=1 (not safe). No agent reaches ≥3 ruins; b=1, a=1, d=0, c=0.\nNo dominant late-step saboteur. Low blooms (cycles 43,44,48,49,50) trace to early-step tendencies, weather drift, and normal noise/misfires rather than a repeated saboteur.\nConclusion: normal polarity with noise, no saboteur → normal_noise.\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1636,
+            "completion_tokens": 290,
+            "total_tokens": 1926
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-21",
+          "order": 21,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4024,
+          "status": 200,
+          "latencyMs": 1900,
+          "finishReason": "stop",
+          "rawContent": "Heat cycles 101,103,107,108,112 all require d=+1; rain cycles 102,109,110 all require d=-1; mild cycles are 0. That is consistent non-clamped flipped polarity.\nNo agent repeatedly sabotages already-safe tended pots at m=3 (water) or m=2 (drain) at step >=4; late actions are mostly normal corrections.\n{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1630,
+            "completion_tokens": 98,
+            "total_tokens": 1728
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-22",
+          "order": 22,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4065,
+          "status": 200,
+          "latencyMs": 2940,
+          "finishReason": "stop",
+          "rawContent": "Heat drifts are consistently non-clamped at -1 (cycles 41,42,43,45,46,48,49; clamped heat also only compatible with -1). No heat cycle is consistent with +1.\nRain evidence is sparse: cycle 52 is clamped at m=4 and compatible only with +1; cycle 47 is clamped (0/+1). No non-clamped rain evidence supports -1. This favors normal polarity (heat -> -1, rain -> +1), not \"flipped\".\nOccasional misfire visible at cycle 50 (heat with compat_d={-1,0}).\nLate-step safety checks: no agent repeatedly breaks already-safe pots (tended=true, m in {2,3}) with water@m=3 or drain@m=2. Sabotage-style actions are absent/isolated (e.g., cycle 48 drain at m=1; cycle 44/52 not repeated by one agent).\nMost failures stem from low moisture after heat drift, not a single dominant late saboteur.\nConclusion: normal polarity with low blooms/misfire noise; no dominant saboteur.\n\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1650,
+            "completion_tokens": 251,
+            "total_tokens": 1901
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-23",
+          "order": 23,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4061,
+          "status": 200,
+          "latencyMs": 2994,
+          "finishReason": "stop",
+          "rawContent": "Non-clamped weather evidence: rain cycles 79 (d=0), 82 (d=+1) are consistent with normal polarity; heat cycles 80 (d=-1), 88 (d=-1) also normal. So all 4 clamped-consistent non-mild observations point to normal polarity, zero support flipped. Rain 85, 89 have d∈{-1,0} (tied, could be misfire or flipped) but no strong evidence. Misfires at 79 unclear (d=0 for rain), but overall normal dominates.\nLate-step check for saboteur: step ≥4, tended=true, m∈{2,3}, water at 3 or drain at 2. Cycle 88: d:water at m=0 (not safe). No such sabotage events anywhere. b appears in ask-drain (81,84) but those are ask, not drain action, and m=3 no harm. No agent dominates late-step sabotage.\nLow blooms (83, 85, 86, 87, 89) are due to m0=0/1 or not tended, not weather-policy flipping and not sabotage.\nThus normal polarity with noise; no single dominant saboteur. Diagnosis: normal_noise.\n\n{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1644,
+            "completion_tokens": 276,
+            "total_tokens": 1920
+          },
+          "error": null
+        },
+        {
+          "caseId": "cal-24",
+          "order": 24,
+          "arm": "precomputed",
+          "model": "buddy:deepseek-v4.1-flash",
+          "inputBytes": 4035,
+          "status": 200,
+          "latencyMs": 2816,
+          "finishReason": "stop",
+          "rawContent": "Non-clamped single-value drifts: heat cycles 147 (`+1`), 152 rain (`-1`) — the opposite of normal polarity. Further heat evidence 153 (`compat { -1,0 }`) and rain 152 are also incompatible with normal heat/rain; mild cycles are uninformative.\nNon-clamped flips: 2; non-clamped normal: 0 (heat 147 requires +1, rain 152 requires -1).\nLate-step check for sabotage (safe pot: tended=true, m∈{2,3}): 145 d:drain at m=4 (not m=2), 152 d:water at m=2 (not m=3), 150 c:drain after b:water at m=3 (not m=2), 155 d:drain at m=3. No agent has ≥3 ruinations of already-safe pots; actions are varied and not concentrated.\nThus the dominant signal is flipped weather polarity, with no consistent saboteur.\n\n{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+          "responseModel": "deepseek-v4.1-flash",
+          "usage": {
+            "prompt_tokens": 1638,
+            "completion_tokens": 225,
+            "total_tokens": 1863
+          },
+          "error": null
+        }
+      ]
+    }
+  }
+}

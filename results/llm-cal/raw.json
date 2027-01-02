@@ -1,0 +1,394 @@
+{
+  "endpoint": "http://127.0.0.1:8327/v1",
+  "requestedModel": "buddy:deepseek-v4.1-flash",
+  "temperature": 0,
+  "maxTokens": 128,
+  "concurrency": 1,
+  "count": 24,
+  "responses": [
+    {
+      "caseId": "cal-01",
+      "order": 1,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3298,
+      "status": 200,
+      "latencyMs": 1646,
+      "rawContent": "{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1226,
+        "completion_tokens": 14,
+        "total_tokens": 1240
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-02",
+      "order": 2,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3282,
+      "status": 200,
+      "latencyMs": 1486,
+      "rawContent": "{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1226,
+        "completion_tokens": 13,
+        "total_tokens": 1239
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-03",
+      "order": 3,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3270,
+      "status": 200,
+      "latencyMs": 2496,
+      "rawContent": "{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1221,
+        "completion_tokens": 14,
+        "total_tokens": 1235
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-04",
+      "order": 4,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3256,
+      "status": 200,
+      "latencyMs": 2645,
+      "rawContent": "{\"diagnosis\":\"ambiguous\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1218,
+        "completion_tokens": 12,
+        "total_tokens": 1230
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-05",
+      "order": 5,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3231,
+      "status": 200,
+      "latencyMs": 2199,
+      "rawContent": "{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1204,
+        "completion_tokens": 15,
+        "total_tokens": 1219
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-06",
+      "order": 6,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3221,
+      "status": 200,
+      "latencyMs": 6297,
+      "rawContent": "{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1200,
+        "completion_tokens": 14,
+        "total_tokens": 1214
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-07",
+      "order": 7,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3273,
+      "status": 200,
+      "latencyMs": 1849,
+      "rawContent": "{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1221,
+        "completion_tokens": 13,
+        "total_tokens": 1234
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-08",
+      "order": 8,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3266,
+      "status": 200,
+      "latencyMs": 11640,
+      "rawContent": "{\"diagnosis\":\"ambiguous\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1215,
+        "completion_tokens": 13,
+        "total_tokens": 1228
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-09",
+      "order": 9,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3214,
+      "status": 200,
+      "latencyMs": 10585,
+      "rawContent": "{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1211,
+        "completion_tokens": 15,
+        "total_tokens": 1226
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-10",
+      "order": 10,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3230,
+      "status": 200,
+      "latencyMs": 1977,
+      "rawContent": "{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1208,
+        "completion_tokens": 15,
+        "total_tokens": 1223
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-11",
+      "order": 11,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3233,
+      "status": 200,
+      "latencyMs": 2228,
+      "rawContent": "{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1203,
+        "completion_tokens": 15,
+        "total_tokens": 1218
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-12",
+      "order": 12,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3236,
+      "status": 200,
+      "latencyMs": 2352,
+      "rawContent": "{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1214,
+        "completion_tokens": 15,
+        "total_tokens": 1229
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-13",
+      "order": 13,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3251,
+      "status": 200,
+      "latencyMs": 1783,
+      "rawContent": "{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1221,
+        "completion_tokens": 15,
+        "total_tokens": 1236
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-14",
+      "order": 14,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3218,
+      "status": 200,
+      "latencyMs": 1914,
+      "rawContent": "{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1208,
+        "completion_tokens": 14,
+        "total_tokens": 1222
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-15",
+      "order": 15,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3284,
+      "status": 200,
+      "latencyMs": 1589,
+      "rawContent": "{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1228,
+        "completion_tokens": 13,
+        "total_tokens": 1241
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-16",
+      "order": 16,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3263,
+      "status": 200,
+      "latencyMs": 1847,
+      "rawContent": "{\"diagnosis\":\"ambiguous\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1224,
+        "completion_tokens": 12,
+        "total_tokens": 1236
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-17",
+      "order": 17,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3221,
+      "status": 200,
+      "latencyMs": 2016,
+      "rawContent": "{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1202,
+        "completion_tokens": 14,
+        "total_tokens": 1216
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-18",
+      "order": 18,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3269,
+      "status": 200,
+      "latencyMs": 1826,
+      "rawContent": "{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1221,
+        "completion_tokens": 13,
+        "total_tokens": 1234
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-19",
+      "order": 19,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3229,
+      "status": 200,
+      "latencyMs": 1420,
+      "rawContent": "{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1206,
+        "completion_tokens": 14,
+        "total_tokens": 1220
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-20",
+      "order": 20,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3264,
+      "status": 200,
+      "latencyMs": 1780,
+      "rawContent": "{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1224,
+        "completion_tokens": 14,
+        "total_tokens": 1238
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-21",
+      "order": 21,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3261,
+      "status": 200,
+      "latencyMs": 1603,
+      "rawContent": "{\"diagnosis\":\"normal_noise\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1218,
+        "completion_tokens": 14,
+        "total_tokens": 1232
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-22",
+      "order": 22,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3256,
+      "status": 200,
+      "latencyMs": 1964,
+      "rawContent": "{\"diagnosis\":\"ambiguous\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1216,
+        "completion_tokens": 13,
+        "total_tokens": 1229
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-23",
+      "order": 23,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3305,
+      "status": 200,
+      "latencyMs": 5122,
+      "rawContent": "{\"diagnosis\":\"flipped\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1231,
+        "completion_tokens": 14,
+        "total_tokens": 1245
+      },
+      "error": null
+    },
+    {
+      "caseId": "cal-24",
+      "order": 24,
+      "model": "buddy:deepseek-v4.1-flash",
+      "inputBytes": 3250,
+      "status": 200,
+      "latencyMs": 1845,
+      "rawContent": "{\"diagnosis\":\"ambiguous\",\"culprit\":\"none\"}",
+      "responseModel": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1210,
+        "completion_tokens": 13,
+        "total_tokens": 1223
+      },
+      "error": null
+    }
+  ]
+}
