@@ -33,6 +33,7 @@
 [匿名分组与阶段复盘（2027-01-01）](blind-grouping-wh27-2027-01-01.md)：保留真实映射、首选和备选答案，区分报告组织与实际决策；本阶段正常会话恢复，未证明跨项目认知迁移。
 
 ## 家园判断更新（离线）
+[谁改变了开花](credit-results.md) · [诊断和分叉方案](credit-plan.md) · [完整记录](../results/credit/)。
 
 [线索组合与花盆验收](mapping-results.md) · [事前方案](mapping-plan.md) · [家园第二段](mapping-garden-plan.md) · [原始结果](../results/mapping/)。候选仅供离线复验。
 
