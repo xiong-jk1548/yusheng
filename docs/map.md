@@ -25,8 +25,9 @@
 |861be58|[轮换分账](allocation-results.md)仍有成本转移，重复记账放大损失的证据不足|[代码](../research/allocation/) · [数据](../results/allocation/) · `allocation:replay`|
 |f4e8367|[学习器与反馈交叉](factor-results.md)中原表在三种目标下均领先|[代码](../research/factor/) · [数据](../results/factor/) · `factor:replay`|
 |f1c1c39|[经验共享范围](spill-results.md)中分区胜全局，未过替换原表的门槛|[代码](../research/spill/) · [数据](../results/spill/) · `spill:replay`|
+|7962fb9|[同起点持续更新](fork-results.md)固定经历各胜一半，闭环未过升级线|[代码](../research/fork/) · [数据](../results/fork/) · `fork:replay`|
 
-**停止点。** [本轮判据](spill-plan.md)要求分区相对原表和全局均平均多 .5/轮、至少14/20胜、两段净值均高于原表且开花率降幅各不超过2个百分点。未通过，保留原表。下一步可匹配分区起点。即使离线达标，进入宿主前仍需隔离试验，验证存档升级和回滚、跨实例互斥、无访客推进、资源上限和私有日志边界。合成数据不能回答真实访客互动的长期影响。
+**停止点。** [本轮判据](fork-plan.md)要求同经历诊断和实际闭环同时通过。未通过，保留原表。即使离线达标，进入宿主前仍需隔离试验，验证存档升级和回滚、跨实例互斥、无访客推进、资源上限和私有日志边界。合成数据不能回答真实访客互动的长期影响。
 
 ## 历史证据与里程碑
 

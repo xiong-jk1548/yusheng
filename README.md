@@ -11,6 +11,7 @@ Yusheng is the low-cost decision-engine research and verification repository for
 **第一次阅读**：[项目背景、当前主线和实验导览](docs/overview.md) · [共同项目记忆](PROJECT_MEMORY.md) · [早期研究日志](RESEARCH_JOURNAL.md) · [公开与复现边界](PUBLICATION.md)。
 
 ## 当前进展 · Current status
+[同一起点，分别更新](docs/fork-results.md) · 分区在相同经历下未稳定胜过全局，闭环未达到替换原表的条件。
 
 **[仓库地图与里程碑](docs/map.md)** · [本地轻代理](docs/nursery.md) · [共享宿主接口](docs/shared-home.md) · [原表为何占优](docs/factor-results.md) · [历史证据](docs/overview.md)
 **[一次经历影响哪里](docs/spill-results.md)** · 分区减少部分干扰，也失去远邻收益。新种子闭环未过替换原表的判据。
