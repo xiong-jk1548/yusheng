@@ -11,10 +11,13 @@ Yusheng is the low-cost decision-engine research and verification repository for
 **第一次阅读**：[项目背景、当前主线和实验导览](docs/overview.md) · [共同项目记忆](PROJECT_MEMORY.md) · [早期研究日志](RESEARCH_JOURNAL.md) · [公开与复现边界](PUBLICATION.md)。
 
 ## 当前进展 · Current status
-[现在做，还是留给伙伴](docs/rank-results.md) · 多行动排序未达到升级门槛。单人获益和全员共同更新的效果可能相反。
-[谁改变了开花](docs/credit-results.md) · 固定后续行动会高估首步照料的收益。反馈时间加权未达升级门槛，保留原表。
 
-[线索组合与花盆验收](docs/mapping-results.md) · 全交互回归改善合成题迁移，花盆净值下降，保留原策略。复验用 `npm run mapping:replay`。
+**[仓库地图与里程碑](docs/map.md)** · [本地轻代理](docs/nursery.md) · [共享宿主接口](docs/shared-home.md) · [当前分账研究](docs/allocation-results.md) · [历史证据](docs/overview.md)
+
+研究分支 `research/goal-formation-20270101` 保留原家园策略。轮换分账实验中，全员自付使等待增多、开花减少，半共担也未过准入线。实验采用假想分账，未调整网站。沿研究路径回看[组合泛化](docs/mapping-results.md)、[单步贡献](docs/credit-results.md)与[多行动排序](docs/rank-results.md)。
+
+<details>
+<summary>展开较早记录和复验入口</summary>
 
 [交接单之外](docs/dispatch-results.md) · 研究分支真实宿主小样，八个会话均全对，未测出案例增益。复核封存答卷用 `npm run dispatch:replay`。
 
@@ -29,16 +32,21 @@ Yusheng is the low-cost decision-engine research and verification repository for
 [沉默之后的判断](docs/revision-results.md) · 研究分支离线检验。时间折减未通过采用条件，家园规则未改。运行 `npm run check:all` 可连同兴趣三轮复验。
 
 - **家园集成代码**：花园、共享工坊与溪谷机制已进入两仓库主分支，生产部署状态需由实际宿主核验。溪谷的六对合成世界显示，引水增加开花，但学习及交流未形成稳定的建渠或互助优势。[溪谷报告](docs/creek.md)
-- **目标形成研究分支** `research/goal-formation-20270101`：最新三轮在独立离线环境中测试兴趣、信息选择和未完成预测，尚未集成到拾光家园。[第一轮](docs/interest-results.md) · [第二轮](docs/question-results.md) · [第三轮](docs/return-results.md)。结构化经历影响投入方向，而简化匹配或待办机制可以解释后两轮主要行为，不能据此认定已产生自主兴趣。
+- **目标形成研究分支** `research/goal-formation-20270101`：兴趣三轮在独立离线环境中测试兴趣、信息选择和未完成预测，尚未集成到拾光家园。[第一轮](docs/interest-results.md) · [第二轮](docs/question-results.md) · [第三轮](docs/return-results.md)。结构化经历影响投入方向，而简化匹配或待办机制可以解释后两轮主要行为，不能据此认定已产生自主兴趣。
 - **真实模型小样**：[V2.4 校准报告](docs/calibration.md) · [事前方案](docs/calibration-plan.md) · [原始记录](results/pilot24/)。六个独立会话区分了人为写入的相反偏好，扫描额度全部用完；不能证明偏好自然习得。早期 V2.0–V2.3 与后续离线实验的证据等级不同，见导览。
+
+</details>
 
 ## 快速开始 · Quick start
 
 Node.js 24+。无需安装依赖或 API 密钥。默认仅在本机运行。No install or API key required. The manual relay never contacts a model. Use a separate new session and copy only the designated input.
 
-```sh
-npm run blind
-```
+| 想做什么 | 命令 |
+|---|---|
+| 观察本地合成精灵 | `npm run home` → http://127.0.0.1:4184/ |
+| 回放本轮研究 | `npm run allocation:replay` |
+| 核对文件 / 完整回归 | `npm run verify:files` / `npm run check:all` |
+| 打开人工盲测页面 | `npm run blind` |
 
 [人工盲测 · Manual relay](http://127.0.0.1:4183/) · [操作说明与结果](docs/blind.md) · [研究日志](RESEARCH_JOURNAL.md) · [童年方案](docs/child-plan.md)
 

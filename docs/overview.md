@@ -1,6 +1,6 @@
 # 余生 · 项目背景与研究导览
 
-更新：2027-01-01。本文是阅读入口，依据各轮公开报告整理，不替代实验原始材料。
+[仓库地图与里程碑](map.md) · 更新于 2027-01-02。本文是阅读入口，依据各轮公开报告整理，不替代实验原始材料。
 
 ## 项目背景
 
@@ -33,6 +33,9 @@
 [匿名分组与阶段复盘（2027-01-01）](blind-grouping-wh27-2027-01-01.md)：保留真实映射、首选和备选答案，区分报告组织与实际决策；本阶段正常会话恢复，未证明跨项目认知迁移。
 
 ## 家园判断更新（离线）
+
+[轮换与利益分配](allocation-results.md) · [事前判据](allocation-plan.md) · [原始轨迹](../results/allocation/)。候选未通过，原引擎保留。
+
 [多行动排序与个人成本](rank-results.md) · [主方案](rank-plan.md) · [补充方案](rank-social-plan.md) · [记录](../results/rank/)。
 [谁改变了开花](credit-results.md) · [诊断和分叉方案](credit-plan.md) · [完整记录](../results/credit/)。
 
@@ -46,7 +49,7 @@
 
 [暂缓之后的方案](probe-plan.md) · [结果与限制](probe-results.md) · [逐拍轨迹](../results/probe-traces.json)。额外读数在反转时优于遮蔽，但暂缓触发没有超过固定早查。`npm run check:all` 已含本轮。
 
-[事前审阅和方案](revision-plan.md) · [首轮报告](revision-results.md) · [逐拍数据](../results/revision-traces.json)。额外折减在反转中增加正确选择，但稳定时也损失有效判断。未接入家园。Linux 完整复验用 `npm run check:all`，原 `check` 不含兴趣三轮及本轮重放。
+[事前审阅和方案](revision-plan.md) · [首轮报告](revision-results.md) · [逐拍数据](../results/revision-traces.json)。额外折减在反转中增加正确选择，但稳定时也损失有效判断。未接入家园。完整复验用 `npm run check:all`，原 `check` 不含兴趣三轮及本轮重放。
 
 ## 成熟模型的适时调用
 
@@ -80,6 +83,7 @@ npm run creek:replay
 npm run interest:replay
 npm run question:replay
 npm run return:replay
-sha256sum -c SHA256SUMS
+npm run verify:files
+npm run check:all
 ```
-后三个重放命令在目标形成研究分支可用。重放核对保存的数据，并重新执行离线模型，不会再次请求在线大模型。早期真实模型人工转接与盲测见 [README](../README.md) 及 [blind.md](blind.md)。请区分原始结果、事后诊断、下一步提议与工程验收；不把统计差值或测试通过数量解释成智慧等级。公开仓库不含私有会话、凭据或用户数据，见 [PUBLICATION.md](../PUBLICATION.md)。
+完整复验已包含上列专项。重放核对保存的数据，并重新执行离线模型，不会再次请求在线大模型。早期真实模型人工转接与盲测见 [README](../README.md) 及 [blind.md](blind.md)。请区分原始结果、事后诊断、下一步提议与工程验收；不把统计差值或测试通过数量解释成智慧等级。公开仓库不含私有会话、凭据或用户数据，见 [PUBLICATION.md](../PUBLICATION.md)。

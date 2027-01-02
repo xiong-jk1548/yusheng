@@ -12,7 +12,8 @@
 Run from the repository root. No model calls or downloads are required. The checksum list covers all tracked source, documentation and evidence except the list itself.
 
 ```sh
-sha256sum -c SHA256SUMS
+npm run verify:files
+npm run verify:scores
 npm run check
 npm run experiments
 npm run review
@@ -30,3 +31,7 @@ A replay checks archived outputs. It does not reproduce a hosted model's hidden 
 ## V2.4 · Local calibration
 
 `npm run calibration:replay` checks the exact six prompts, deterministic controls, first session responses and the sealed score. The record timestamps refer to local entry, not provider-side inference. Only anonymous labels and synthetic task material are needed. No account IDs or private conversations are included. `python3 test/calibration-browser.py` uses offline fixtures only.
+
+## 研究分支检查
+
+完整入口为 `npm run check:all`。Node.js 24+ 直接比较 facts、notice 评分子进程的原始字节，非零退出或字节差异均失败。SHA-256 检查逐项读取文件原始字节，旧命令 `sha256sum -c SHA256SUMS` 在提供该工具的系统仍可用。清单不自校验，也不能认证作者或发现所有未列出的本地文件。重验历史版本时使用对应提交及该提交的清单。参阅[仓库地图](docs/map.md)。
