@@ -2,17 +2,17 @@
 
 - **基线提交**：`7356ad35b414af216f44ac7079f9ee0cfc3b6cde`
 - **工作分支**：`research/td-advantage-20270102`（未改动 `main` 或其他分支，未修改 `src/` 或任何既有封存 `results/`）
-- **当前验证状态**：`npm test` **`185/185`** 通过，新增文件全纯 LF 行尾，零 API Key 残留。
+- **当前验证状态**：已完成 **8 轮隔离实验**，`npm test` 全部通过（见第 4 节复现指令），新增文件全纯 LF 行尾，零 API Key 残留。
 
 ## 1. 结论摘要
 
-本阶段按“先小模型、后大模型”顺序完成了 **7 轮严格隔离、事前设门控、新种子零重叠** 的对照实验，核心结论如下：
+本阶段按“先小模型、后大模型”顺序完成了 **8 轮严格隔离、事前设门控、新种子零重叠** 的对照实验，核心结论如下：
 
 1. **阶段一（单花盆 `garden` 小模型）**：原线性 `LO` 崩塌主因是混杂基线偏移而非“表优于线性”。引入去偏优势 `V(s)+A(s,a)` + 去 `jfree` + 拆 `help-*`（`L_adv_MC`）立即拉升 `+1.736/轮`（20/0 胜）；叠加 50% TD / 50% 去沉没成本 `G_remaining` 与访问频次衰减探索（`Adv_TDL_decay`）在全新种子上达成 **`coupled all 7.676` vs `TO 5.761`（`+1.915`，20/0 胜）**，稳态 **`8.627`** 反超固定 22% 探索物理规则 `Heur_22 (7.845)`。但“删除后段 `act:sp:late` 可降低 `safeRuin`”假设被证伪（`6.93% → 7.53%`），按门控纪律不改 `src/garden.mjs`。
 2. **阶段二（耦合世界 `ecology + creek` 小模型）**：先证实延迟建渠净结算修复（`creditOnly`）首次在花园开花数上显著击败冻结组 `frozen`（`165.3` vs `155.2`，`+10.15`，`p=0.0414`），并暴露“主回合强制回复挤占生产”的新反噬（开渠腰斩至 `6.1/7.0`）。随后改为**不占生产回合的异步侧通道 `side_note`**，**首次在完整耦合世界上通过全部三项事前门控（`pass = true`）**：纯侧通道显著提升采石（`61.5` vs `53.9`，`+7.60`，`p=0.0192`）、开渠（`26.1` vs `23.3`）、渠水实耗（`79.5` vs `69.0`）；相对原版 `silent` 开渠 `26.1` vs `16.6`（20/0 胜）、渠水实耗 `79.5` vs `55.5`（17/3 胜）、他人用水 `43.3` vs `31.7`（15/4 胜）；断流负对照验证强因果性（开渠 `+13.00`，20/0 胜）。诚实副作用为局部采集拥挤导致 `empty` 上升（`26.7 → 36.3`）。
-3. **阶段三（本地大模型 `buddy:deepseek-v4.1-flash` 标定与迁移）**：完成难度标定（无草稿直出 `8.3%` 跌穿地板 → `scratchpad 41.7%` 通过全部事前标定门控）后，在全新种子 `20001+`（`n = 32`）上做等字节预算（`rules 1116B` vs `archive 1170B`，比值 `0.9538`）三臂对照。结果证伪了“直接注入错题叙事档案”：**`archive`（`14/32 = 43.8%`）与无历史基线 `neutral`（`14/32 = 43.8%`）打平（`p = 1.0000`），而纯抽象静态 4 步规程 `rules` 显著跃升至 `22/32 (68.8%)`（`+8` 题，`mcnemarP = 0.0386` 同时击败 `neutral` 和 `archive`），并首次打破 `saboteur = 0`（`0/136 → 3/3` 全真类，抓对 2 凶手）**。
+3. **阶段三（本地大模型 `buddy:deepseek-v4.1-flash` 标定、迁移与闭环规则提炼）**：完成难度标定（无草稿直出 `8.3%` 跌穿地板 → `scratchpad 41.7%` 通过全部事前标定门控）后，在全新种子 `20001+`（`n = 32`）上做等字节预算（`rules 1116B` vs `archive 1170B`，比值 `0.9538`）三臂对照，证伪了“直接注入错题叙事档案”（`archive 14/32 = 43.8%` 与 `neutral 14/32` 打平，`p = 1.0000`；`rules 22/32 = 68.8%`, `p = 0.0386`）。紧接着在零预设、零人工改写且全新种子 `30001+`（`n = 32`）的第 8 轮 `llm-distill` 中，**模型自主从 `llm-cal2` 错题提炼出的可执行规程 `distilled`（`1,241 B`）达成 `21/32 (65.6%)`（`polarity = 16/16`, `ambiguous = 5/8` 精确度 `83.3%`），显著击败 `neutral 13/32 (40.6%)`（`+8` 题，`p = 0.0215`）并追平/小幅领先手工 `rules 18/32 (56.3%)`（`+3` 题，`p = 0.4531`），全部三项事前门控通过（`verdict = "self_distill_validated"`）。**
 
-## 2. 七轮隔离实验全局总览
+## 2. 八轮隔离实验全局总览
 
 | 轮次 | 实验目录 | 种子 / 规模 | 关键对照结果 | 事前门控 | 报告 |
 | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -23,13 +23,14 @@
 | 5 | `research/llm-cal/` | 24 题（4 类 × 6，`direct_json`，并发 1） | `valid 24/24`，但 `exact 2/24 (8.3%)` 跌穿地板，`saboteur` 预测 `0/24` | `calibrated = false` | [llm-cal-results.md](llm-cal-results.md) |
 | 6 | `research/llm-cal2/` | 同 24 题（48 次请求，并发 3） | `scratchpad 10/24 (41.7%, p=0.0215)` 通过标定；`precomputed 12/24 (50.0%)` 极性 `12/12` 但 `saboteur/ambiguous` 均 `0/6` | **`scratchpad calibrated = true`** | [llm-cal2-results.md](llm-cal2-results.md) |
 | 7 | `research/llm-transfer/` | `20001+`（32 题 × 3 臂 = 96 请求，并发 2） | `neutral 14/32`、`archive 14/32`（`p=1.0`）、**`rules 22/32 (68.8%, p=0.0386)`** | `verdict = "no_transfer_gain"` | [llm-transfer-results.md](llm-transfer-results.md) |
+| 8 | `research/llm-distill/` | `30001+`（1 次提炼 + 32 题 × 3 臂 = 96 请求，并发 2） | `neutral 13/32`、**`distilled 21/32 (65.6%, p=0.0215)`**、`rules 18/32 (56.3%)` | **`verdict = "self_distill_validated"`** | [llm-distill-results.md](llm-distill-results.md) |
 
 ## 3. 核心科学发现与证伪记录
 
 ### 3.1 已被强证据支持的规律
 - **单步自举在多人非平稳共享环境易滞后，混合去沉没成本剩余回报更稳**：`td` 与 `td2` 交叉复现了 `Adv_TDL_decay` 相比 `TO` 与纯 `Adv_TD_decay` 的压倒性优势（`20/0` 胜）。
 - **多 Agent 通信增益取决于“是否挤占生产回合”**：主回合强制回复造成“开会过多综合征”，改为异步侧通道并严守私有信息隔离后，通信从净负变成全门控净正。
-- **在零思考 token Flash 模型上，可执行规程显著优于错题叙事档案**：`llm-transfer` 中 `rules` 在更短字节数（`1,116 B` vs `1,170 B`）下以 `+8` 题（`p = 0.0386`）同时击败 `neutral` 与 `archive`，主要机制是诱导模型逐轮执行结构化核算（均值 `659` completion tok/题 vs `584` / `508`）并明确触发弃权与毁花审计。
+- **在零思考 token Flash 模型上，经验必须蒸馏为可执行规程才能产生迁移增益**：`llm-transfer` 证实直接塞原始错题故事（`archive`）与无历史打平（`14/32`），而 `llm-distill` 证实由模型自己把错题蒸馏为带复核步骤的可执行规程（`distilled`）可在全新题集上显著击败基线（`21/32` vs `13/32`，`p = 0.0215`），追平手工规程（`18/32`）。
 
 ### 3.2 已被证伪或主动放弃的假设
 - 纯 1-step Expected SARSA（`T_TD` / `Adv_TD`）直接替换 `src/garden.mjs`；
@@ -40,11 +41,11 @@
 
 ## 4. 关键证据边界与复现指令
 
-- **已实际验证**：全部 7 轮沙箱代码均含逐字节 `verify` 回放与对应单测；`td`/`creek-td`/`creek-side` 均与原生 `src/garden.mjs` / `results/creek.json` 默认种子逐拍或逐字段 100% 一致；大模型实验均严格记录真实 HTTP 200 回执与 `usage` 且零密钥落盘。
+- **已实际验证**：全部 8 轮沙箱代码均含逐字节 `verify` 回放与对应单测；`td`/`creek-td`/`creek-side` 均与原生 `src/garden.mjs` / `results/creek.json` 默认种子逐拍或逐字段 100% 一致；大模型实验均严格记录真实 HTTP 200 回执与 `usage` 且零密钥落盘。
 - **未验证/遗留问题**：
   - `creek-side` 的局部采集拥挤（`empty 26.7 → 36.3`）与跨模块体力机会成本尚待配额化或隔离消融；
-  - 大模型实验仅测单一本地模型 `buddy:deepseek-v4.1-flash`，尚未验证原生 reasoning 模型；
-  - 尚未检验**“让模型自己从历史错题中提炼可执行规程”**的闭环能力——这正是紧接着启动的第 8 轮实验 `research/llm-distill/`。
+  - `llm-distill` 的 `distilled` 臂 `saboteur` 仍为 `0/8`（手工 `rules` 两轮合计 `3/16`），复杂多角色毁花计数仍受限于零思考 token Flash 模型的单轮推理上限；
+  - 尚未测试多轮迭代自提炼或在带原生 reasoning 的模型家族上复验。
 
 常用离线复验命令（在仓库根目录执行，均不触碰联网或生产源码）：
 
@@ -56,5 +57,6 @@ node research/creek-side/run.mjs verify; node research/creek-side/score.mjs veri
 node research/llm-cal/generate.mjs verify; node research/llm-cal/score.mjs verify
 node research/llm-cal2/prompts.mjs verify; node research/llm-cal2/score.mjs verify
 node research/llm-transfer/generate.mjs verify; node research/llm-transfer/score.mjs verify
+node research/llm-distill/generate.mjs verify; node research/llm-distill/score.mjs verify
 npm test
 ```
