@@ -1,0 +1,498 @@
+[
+  {
+    "i": 0,
+    "records": [
+      [
+        "A",
+        9,
+        5,
+        null
+      ],
+      [
+        "B",
+        6,
+        5,
+        false
+      ],
+      [
+        "A",
+        5,
+        2,
+        false
+      ],
+      [
+        "A",
+        3,
+        7,
+        false
+      ]
+    ],
+    "baseline": 7,
+    "candidate": 10
+  },
+  {
+    "i": 1,
+    "records": [
+      [
+        "A",
+        1,
+        1,
+        false
+      ],
+      [
+        "A",
+        7,
+        4,
+        null
+      ],
+      [
+        "A",
+        2,
+        6,
+        false
+      ],
+      [
+        "B",
+        8,
+        5,
+        false
+      ]
+    ],
+    "baseline": 11,
+    "candidate": 9
+  },
+  {
+    "i": 2,
+    "records": [
+      [
+        "B",
+        3,
+        1,
+        false
+      ],
+      [
+        "A",
+        6,
+        6,
+        false
+      ],
+      [
+        "B",
+        4,
+        2,
+        false
+      ],
+      [
+        "B",
+        9,
+        7,
+        null
+      ]
+    ],
+    "baseline": 8,
+    "candidate": 13
+  },
+  {
+    "i": 3,
+    "records": [
+      [
+        "B",
+        4,
+        9,
+        false
+      ],
+      [
+        "B",
+        2,
+        9,
+        false
+      ],
+      [
+        "A",
+        6,
+        3,
+        false
+      ],
+      [
+        "B",
+        9,
+        3,
+        null
+      ]
+    ],
+    "baseline": 12,
+    "candidate": 6
+  },
+  {
+    "i": 4,
+    "records": [
+      [
+        "A",
+        7,
+        5,
+        null
+      ],
+      [
+        "A",
+        1,
+        8,
+        false
+      ],
+      [
+        "B",
+        1,
+        5,
+        false
+      ],
+      [
+        "A",
+        5,
+        3,
+        false
+      ]
+    ],
+    "baseline": 8,
+    "candidate": 10
+  },
+  {
+    "i": 5,
+    "records": [
+      [
+        "B",
+        7,
+        5,
+        false
+      ],
+      [
+        "A",
+        6,
+        2,
+        null
+      ],
+      [
+        "A",
+        2,
+        1,
+        false
+      ],
+      [
+        "A",
+        3,
+        6,
+        false
+      ]
+    ],
+    "baseline": 11,
+    "candidate": 7
+  },
+  {
+    "i": 6,
+    "records": [
+      [
+        "B",
+        3,
+        5,
+        false
+      ],
+      [
+        "A",
+        8,
+        5,
+        false
+      ],
+      [
+        "B",
+        9,
+        7,
+        null
+      ],
+      [
+        "B",
+        6,
+        1,
+        false
+      ]
+    ],
+    "baseline": 6,
+    "candidate": 12
+  },
+  {
+    "i": 7,
+    "records": [
+      [
+        "A",
+        1,
+        3,
+        false
+      ],
+      [
+        "B",
+        1,
+        1,
+        false
+      ],
+      [
+        "B",
+        4,
+        1,
+        null
+      ],
+      [
+        "B",
+        2,
+        7,
+        false
+      ]
+    ],
+    "baseline": 10,
+    "candidate": 4
+  },
+  {
+    "i": 8,
+    "records": [
+      [
+        "A",
+        4,
+        1,
+        false
+      ],
+      [
+        "B",
+        4,
+        6,
+        false
+      ],
+      [
+        "A",
+        3,
+        4,
+        false
+      ],
+      [
+        "A",
+        6,
+        8,
+        null
+      ]
+    ],
+    "baseline": 7,
+    "candidate": 14
+  },
+  {
+    "i": 9,
+    "records": [
+      [
+        "A",
+        3,
+        8,
+        false
+      ],
+      [
+        "B",
+        2,
+        4,
+        false
+      ],
+      [
+        "A",
+        6,
+        4,
+        null
+      ],
+      [
+        "A",
+        2,
+        1,
+        false
+      ]
+    ],
+    "baseline": 12,
+    "candidate": 8
+  },
+  {
+    "i": 10,
+    "records": [
+      [
+        "B",
+        5,
+        2,
+        false
+      ],
+      [
+        "B",
+        3,
+        1,
+        false
+      ],
+      [
+        "A",
+        8,
+        3,
+        false
+      ],
+      [
+        "B",
+        8,
+        9,
+        null
+      ]
+    ],
+    "baseline": 5,
+    "candidate": 12
+  },
+  {
+    "i": 11,
+    "records": [
+      [
+        "B",
+        2,
+        8,
+        false
+      ],
+      [
+        "B",
+        6,
+        4,
+        null
+      ],
+      [
+        "A",
+        8,
+        4,
+        false
+      ],
+      [
+        "B",
+        1,
+        5,
+        false
+      ]
+    ],
+    "baseline": 12,
+    "candidate": 8
+  },
+  {
+    "i": 12,
+    "records": [
+      [
+        "A",
+        7,
+        9,
+        null
+      ],
+      [
+        "A",
+        4,
+        2,
+        false
+      ],
+      [
+        "B",
+        4,
+        6,
+        false
+      ],
+      [
+        "A",
+        3,
+        3,
+        false
+      ]
+    ],
+    "baseline": 8,
+    "candidate": 15
+  },
+  {
+    "i": 13,
+    "records": [
+      [
+        "A",
+        5,
+        8,
+        false
+      ],
+      [
+        "A",
+        1,
+        5,
+        false
+      ],
+      [
+        "A",
+        9,
+        1,
+        null
+      ],
+      [
+        "B",
+        5,
+        4,
+        false
+      ]
+    ],
+    "baseline": 12,
+    "candidate": 5
+  },
+  {
+    "i": 14,
+    "records": [
+      [
+        "B",
+        6,
+        5,
+        null
+      ],
+      [
+        "B",
+        2,
+        3,
+        false
+      ],
+      [
+        "B",
+        3,
+        4,
+        false
+      ],
+      [
+        "A",
+        7,
+        5,
+        false
+      ]
+    ],
+    "baseline": 9,
+    "candidate": 10
+  },
+  {
+    "i": 15,
+    "records": [
+      [
+        "B",
+        6,
+        8,
+        false
+      ],
+      [
+        "A",
+        5,
+        4,
+        false
+      ],
+      [
+        "B",
+        1,
+        2,
+        false
+      ],
+      [
+        "B",
+        8,
+        3,
+        null
+      ]
+    ],
+    "baseline": 12,
+    "candidate": 7
+  }
+]
